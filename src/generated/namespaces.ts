@@ -1,0 +1,2384 @@
+/* eslint-disable */
+// Auto-generated typed domain namespaces for the Posttu SDK.
+// Run `npm run generate` to regenerate.
+
+import type { PosttuHttpMethod, PosttuPaths } from "./openapi";
+
+export interface PosttuRequestOptions {
+	/** Additional headers merged with the request headers. */
+	headers?: Record<string, string>;
+	/** Optional AbortSignal to cancel the request. */
+	signal?: AbortSignal;
+	/** Per-request timeout override in milliseconds. */
+	timeoutMs?: number;
+	/** Per-request maximum retry count override. */
+	maxRetries?: number;
+}
+
+export interface RawRequest {
+	method: PosttuHttpMethod;
+	path: string;
+	params?: Record<string, string>;
+	query?: unknown;
+	body?: unknown;
+	options?: PosttuRequestOptions;
+}
+
+export type RawRequestExecutor = <TResponse>(request: RawRequest) => Promise<TResponse>;
+
+export interface PostsNamespace {
+	/** List posts (`POST /api/v1/posts`) */
+	list: (body?: PosttuPaths["POST /api/v1/posts"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/posts"]["response"]>;
+	/** Create a post (`POST /api/v1/posts/create`) */
+	create: (body: PosttuPaths["POST /api/v1/posts/create"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/posts/create"]["response"]>;
+	/** Get a post by ID (`GET /api/v1/posts/{id}`) */
+	get: (id: string, options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/posts/{id}"]["response"]>;
+	/** Update a post by ID (`PATCH /api/v1/posts/{id}`) */
+	update: (id: string, body?: PosttuPaths["PATCH /api/v1/posts/{id}"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["PATCH /api/v1/posts/{id}"]["response"]>;
+	/** Delete a post (`DELETE /api/v1/posts/{id}`) */
+	delete: (id: string, options?: PosttuRequestOptions) => Promise<PosttuPaths["DELETE /api/v1/posts/{id}"]["response"]>;
+	/** Update a post (`POST /api/v1/posts/update`) */
+	updatePost: (body: PosttuPaths["POST /api/v1/posts/update"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/posts/update"]["response"]>;
+	/** Approve posts (`POST /api/v1/posts/approve`) */
+	approve: (body: PosttuPaths["POST /api/v1/posts/approve"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/posts/approve"]["response"]>;
+	/** Reject posts (`POST /api/v1/posts/reject`) */
+	reject: (body: PosttuPaths["POST /api/v1/posts/reject"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/posts/reject"]["response"]>;
+	/** Move post to draft (`PATCH /api/v1/posts/draft`) */
+	draft: (body: PosttuPaths["PATCH /api/v1/posts/draft"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["PATCH /api/v1/posts/draft"]["response"]>;
+	/** Bulk upload posts (`POST /api/v1/posts/bulk`) */
+	bulk: (body: PosttuPaths["POST /api/v1/posts/bulk"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/posts/bulk"]["response"]>;
+	/** Get bulk upload status (`GET /api/v1/posts/bulk/status`) */
+	bulkStatus: (query: PosttuPaths["GET /api/v1/posts/bulk/status"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/posts/bulk/status"]["response"]>;
+}
+
+export interface CalendarNamespace {
+	/** Get calendar schedule (`POST /api/v1/calendar`) */
+	list: (body?: PosttuPaths["POST /api/v1/calendar"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/calendar"]["response"]>;
+}
+
+export interface MediaNamespace {
+	/** Finalize uploaded media (`POST /api/v1/media/finalize`) */
+	finalize: (body: PosttuPaths["POST /api/v1/media/finalize"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/media/finalize"]["response"]>;
+}
+
+export interface TagsNamespace {
+	/** List tags (`GET /api/v1/tags`) */
+	list: (query?: PosttuPaths["GET /api/v1/tags"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/tags"]["response"]>;
+	/** Create a tag (`POST /api/v1/tags`) */
+	create: (body: PosttuPaths["POST /api/v1/tags"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/tags"]["response"]>;
+	/** Update a tag (`PATCH /api/v1/tags/{id}`) */
+	update: (id: string, body: PosttuPaths["PATCH /api/v1/tags/{id}"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["PATCH /api/v1/tags/{id}"]["response"]>;
+	/** Delete a tag (`DELETE /api/v1/tags/{id}`) */
+	delete: (id: string, options?: PosttuRequestOptions) => Promise<PosttuPaths["DELETE /api/v1/tags/{id}"]["response"]>;
+	/** Add or remove a tag on an item (`PATCH /api/v1/tags/item`) */
+	updateItem: (body: PosttuPaths["PATCH /api/v1/tags/item"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["PATCH /api/v1/tags/item"]["response"]>;
+}
+
+export interface InboxNamespace {
+	/** List inbox items (`GET /api/v1/inbox`) */
+	list: (query?: PosttuPaths["GET /api/v1/inbox"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/inbox"]["response"]>;
+	/** Mark as read (`PATCH /api/v1/inbox/mark-read`) */
+	markRead: (body: PosttuPaths["PATCH /api/v1/inbox/mark-read"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["PATCH /api/v1/inbox/mark-read"]["response"]>;
+	/** Pin or unpin (`PATCH /api/v1/inbox/update-pin`) */
+	updatePin: (body: PosttuPaths["PATCH /api/v1/inbox/update-pin"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["PATCH /api/v1/inbox/update-pin"]["response"]>;
+	/** Set priority (`PATCH /api/v1/inbox/update-priority`) */
+	updatePriority: (body: PosttuPaths["PATCH /api/v1/inbox/update-priority"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["PATCH /api/v1/inbox/update-priority"]["response"]>;
+	/** Archive or unarchive (`PATCH /api/v1/inbox/update-archived`) */
+	updateArchived: (body: PosttuPaths["PATCH /api/v1/inbox/update-archived"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["PATCH /api/v1/inbox/update-archived"]["response"]>;
+	/** Send a comment (`POST /api/v1/inbox/send-comment`) */
+	sendComment: (body: PosttuPaths["POST /api/v1/inbox/send-comment"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/inbox/send-comment"]["response"]>;
+	/** Send a direct message (`POST /api/v1/inbox/send-message`) */
+	sendMessage: (body: PosttuPaths["POST /api/v1/inbox/send-message"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/inbox/send-message"]["response"]>;
+	/** Send a mass message (`POST /api/v1/inbox/send-mass-message`) */
+	sendMassMessage: (body: PosttuPaths["POST /api/v1/inbox/send-mass-message"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/inbox/send-mass-message"]["response"]>;
+	/** Get message history (`POST /api/v1/inbox/message-history`) */
+	messageHistory: (body: PosttuPaths["POST /api/v1/inbox/message-history"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/inbox/message-history"]["response"]>;
+	/** Delete an inbox item or comment (`POST /api/v1/inbox/delete-item`) */
+	deleteItem: (body: PosttuPaths["POST /api/v1/inbox/delete-item"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/inbox/delete-item"]["response"]>;
+	/** Hide or unhide an inbox item (`POST /api/v1/inbox/hide-item`) */
+	hideItem: (body: PosttuPaths["POST /api/v1/inbox/hide-item"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/inbox/hide-item"]["response"]>;
+	/** Report an inbox item (`POST /api/v1/inbox/report-item`) */
+	reportItem: (body: PosttuPaths["POST /api/v1/inbox/report-item"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/inbox/report-item"]["response"]>;
+	/** Like an inbox item or comment (`POST /api/v1/inbox/like-item`) */
+	likeItem: (body?: PosttuPaths["POST /api/v1/inbox/like-item"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/inbox/like-item"]["response"]>;
+	/** Unlike an inbox item or comment (`POST /api/v1/inbox/unlike-item`) */
+	unlikeItem: (body?: PosttuPaths["POST /api/v1/inbox/unlike-item"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/inbox/unlike-item"]["response"]>;
+}
+
+export interface ListeningNamespace {
+	/** List tracked keywords (`GET /api/v1/inbox/listening/keywords`) */
+	listKeywords: (options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/inbox/listening/keywords"]["response"]>;
+	/** Create tracked keyword (`POST /api/v1/inbox/listening/keywords`) */
+	createKeyword: (body: PosttuPaths["POST /api/v1/inbox/listening/keywords"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/inbox/listening/keywords"]["response"]>;
+	/** Get tracked keyword (`GET /api/v1/inbox/listening/keywords/{id}`) */
+	getKeyword: (id: string, options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/inbox/listening/keywords/{id}"]["response"]>;
+	/** Update tracked keyword (`PATCH /api/v1/inbox/listening/keywords/{id}`) */
+	updateKeyword: (id: string, body?: PosttuPaths["PATCH /api/v1/inbox/listening/keywords/{id}"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["PATCH /api/v1/inbox/listening/keywords/{id}"]["response"]>;
+	/** Delete tracked keyword (`DELETE /api/v1/inbox/listening/keywords/{id}`) */
+	deleteKeyword: (id: string, options?: PosttuRequestOptions) => Promise<PosttuPaths["DELETE /api/v1/inbox/listening/keywords/{id}"]["response"]>;
+	/** Get listening analytics (`GET /api/v1/inbox/listening/analytics`) */
+	analytics: (query?: PosttuPaths["GET /api/v1/inbox/listening/analytics"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/inbox/listening/analytics"]["response"]>;
+}
+
+export interface WorkflowsNamespace {
+	/** List available workflow pieces (`GET /api/v1/workflow/pieces`) */
+	listPieces: (query?: PosttuPaths["GET /api/v1/workflow/pieces"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/workflow/pieces"]["response"]>;
+	/** Get single workflow piece details (`GET /api/v1/workflow/pieces/{pieceName}`) */
+	getPiece: (pieceName: string, options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/workflow/pieces/{pieceName}"]["response"]>;
+	/** List piece connections (`GET /api/v1/workflow/connections`) */
+	listConnections: (query?: PosttuPaths["GET /api/v1/workflow/connections"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/workflow/connections"]["response"]>;
+	/** List workflows (`GET /api/v1/workflow`) */
+	list: (query?: PosttuPaths["GET /api/v1/workflow"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/workflow"]["response"]>;
+	/** Create a workflow (`POST /api/v1/workflow`) */
+	create: (body: PosttuPaths["POST /api/v1/workflow"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/workflow"]["response"]>;
+	/** Get a workflow (`GET /api/v1/workflow/{id}`) */
+	get: (id: string, options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/workflow/{id}"]["response"]>;
+	/** Update a workflow (`PATCH /api/v1/workflow/{id}`) */
+	update: (id: string, body: PosttuPaths["PATCH /api/v1/workflow/{id}"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["PATCH /api/v1/workflow/{id}"]["response"]>;
+	/** Delete a workflow (`DELETE /api/v1/workflow/{id}`) */
+	delete: (id: string, options?: PosttuRequestOptions) => Promise<PosttuPaths["DELETE /api/v1/workflow/{id}"]["response"]>;
+	/** Publish a workflow draft (`POST /api/v1/workflow/{id}/publish`) */
+	publish: (id: string, body?: PosttuPaths["POST /api/v1/workflow/{id}/publish"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/workflow/{id}/publish"]["response"]>;
+	/** Activate or deactivate a workflow (`POST /api/v1/workflow/{id}/active`) */
+	setActive: (id: string, body: PosttuPaths["POST /api/v1/workflow/{id}/active"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/workflow/{id}/active"]["response"]>;
+	/** Get workflow webhook URL (`GET /api/v1/workflow/{id}/webhook`) */
+	getWebhook: (id: string, options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/workflow/{id}/webhook"]["response"]>;
+	/** Set workflow trigger (`POST /api/v1/workflow/{id}/trigger`) */
+	trigger: (id: string, body: PosttuPaths["POST /api/v1/workflow/{id}/trigger"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/workflow/{id}/trigger"]["response"]>;
+	/** Upsert a workflow step (`POST /api/v1/workflow/{id}/step`) */
+	addStep: (id: string, body: PosttuPaths["POST /api/v1/workflow/{id}/step"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/workflow/{id}/step"]["response"]>;
+	/** Delete a workflow step (`DELETE /api/v1/workflow/{id}/step/{stepId}`) */
+	deleteStep: (id: string, stepId: string, options?: PosttuRequestOptions) => Promise<PosttuPaths["DELETE /api/v1/workflow/{id}/step/{stepId}"]["response"]>;
+	/** Test run a workflow (`POST /api/v1/workflow/{id}/test`) */
+	test: (id: string, body: PosttuPaths["POST /api/v1/workflow/{id}/test"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/workflow/{id}/test"]["response"]>;
+	/** Get workflow runs (`GET /api/v1/workflow/{id}/runs`) */
+	listRuns: (id: string, query?: PosttuPaths["GET /api/v1/workflow/{id}/runs"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/workflow/{id}/runs"]["response"]>;
+	/** Get run details (`GET /api/v1/workflow/runs/{runId}`) */
+	getRun: (runId: string, options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/workflow/runs/{runId}"]["response"]>;
+	/** Cancel a running workflow (`POST /api/v1/workflow/runs/{runId}/cancel`) */
+	cancelRun: (runId: string, options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/workflow/runs/{runId}/cancel"]["response"]>;
+}
+
+export interface ProfileNamespace {
+	/** Resolve a cross-platform profile overview (`POST /api/v1/profile/overview`) */
+	overview: (body: PosttuPaths["POST /api/v1/profile/overview"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/profile/overview"]["response"]>;
+}
+
+export interface OnlyfansNamespace {
+	/** Get user (`POST /api/v1/onlyfans/me`) */
+	me: (body: PosttuPaths["POST /api/v1/onlyfans/me"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/me"]["response"]>;
+	/** List OnlyFans media vaults (`POST /api/v1/onlyfans/vault`) */
+	vault: (body: PosttuPaths["POST /api/v1/onlyfans/vault"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/vault"]["response"]>;
+	/** Get vault album (`POST /api/v1/onlyfans/vault/album`) */
+	vaultAlbum: (body: PosttuPaths["POST /api/v1/onlyfans/vault/album"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/vault/album"]["response"]>;
+	/** List OnlyFans lists (`POST /api/v1/onlyfans/lists`) */
+	lists: (body: PosttuPaths["POST /api/v1/onlyfans/lists"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/lists"]["response"]>;
+	/** Get users in a list (`POST /api/v1/onlyfans/list/users`) */
+	listUsers: (body: PosttuPaths["POST /api/v1/onlyfans/list/users"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/list/users"]["response"]>;
+	/** Get chat users (`POST /api/v1/onlyfans/chat/users`) */
+	chatUsers: (body: PosttuPaths["POST /api/v1/onlyfans/chat/users"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/chat/users"]["response"]>;
+	/** Get the authenticated OnlyFans creator profile (`POST /api/v1/onlyfans/account/me`) */
+	accountMe: (body: PosttuPaths["POST /api/v1/onlyfans/account/me"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/account/me"]["response"]>;
+	/** Get OnlyFans subscriber counts (`GET /api/v1/onlyfans/subscribers/count`) */
+	subscribersCount: (query: PosttuPaths["GET /api/v1/onlyfans/subscribers/count"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/onlyfans/subscribers/count"]["response"]>;
+	/** Get an OnlyFans post (`POST /api/v1/onlyfans/posts/get`) */
+	postsGet: (body: PosttuPaths["POST /api/v1/onlyfans/posts/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/posts/get"]["response"]>;
+	/** Update an OnlyFans post (`POST /api/v1/onlyfans/posts/update`) */
+	postsUpdate: (body: PosttuPaths["POST /api/v1/onlyfans/posts/update"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/posts/update"]["response"]>;
+	/** Delete an OnlyFans post (`POST /api/v1/onlyfans/posts/delete`) */
+	postsDelete: (body: PosttuPaths["POST /api/v1/onlyfans/posts/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/posts/delete"]["response"]>;
+	/** Get OnlyFans media by IDs (`POST /api/v1/onlyfans/media/get`) */
+	mediaGet: (body: PosttuPaths["POST /api/v1/onlyfans/media/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/media/get"]["response"]>;
+	/** List OnlyFans vault folder media (`POST /api/v1/onlyfans/vault/folders`) */
+	vaultFolders: (body: PosttuPaths["POST /api/v1/onlyfans/vault/folders"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/vault/folders"]["response"]>;
+	/** List OnlyFans conversations (`POST /api/v1/onlyfans/conversations`) */
+	conversations: (body: PosttuPaths["POST /api/v1/onlyfans/conversations"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/conversations"]["response"]>;
+	/** Get the OnlyFans inbox overview (`POST /api/v1/onlyfans/conversations/inbox`) */
+	conversationsInbox: (body: PosttuPaths["POST /api/v1/onlyfans/conversations/inbox"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/conversations/inbox"]["response"]>;
+	/** Get OnlyFans conversation messages (`POST /api/v1/onlyfans/conversations/messages`) */
+	conversationsMessages: (body: PosttuPaths["POST /api/v1/onlyfans/conversations/messages"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/conversations/messages"]["response"]>;
+	/** List OnlyFans conversation users (`POST /api/v1/onlyfans/conversations/users`) */
+	conversationsUsers: (body: PosttuPaths["POST /api/v1/onlyfans/conversations/users"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/conversations/users"]["response"]>;
+	/** Send an OnlyFans direct message (`POST /api/v1/onlyfans/conversations/message/send`) */
+	conversationsMessageSend: (body: PosttuPaths["POST /api/v1/onlyfans/conversations/message/send"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/conversations/message/send"]["response"]>;
+	/** Send an OnlyFans mass message broadcast (`POST /api/v1/onlyfans/broadcasts`) */
+	broadcasts: (body: PosttuPaths["POST /api/v1/onlyfans/broadcasts"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/broadcasts"]["response"]>;
+	/** List users in OnlyFans lists (`POST /api/v1/onlyfans/lists/members`) */
+	listsMembers: (body: PosttuPaths["POST /api/v1/onlyfans/lists/members"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/lists/members"]["response"]>;
+	/** Add a fan to an OnlyFans list (`POST /api/v1/onlyfans/lists/members/add`) */
+	listsMembersAdd: (body: PosttuPaths["POST /api/v1/onlyfans/lists/members/add"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/lists/members/add"]["response"]>;
+	/** Remove a fan from an OnlyFans list (`POST /api/v1/onlyfans/lists/members/remove`) */
+	listsMembersRemove: (body: PosttuPaths["POST /api/v1/onlyfans/lists/members/remove"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/lists/members/remove"]["response"]>;
+	/** Update an OnlyFans fan record (`POST /api/v1/onlyfans/fans/update`) */
+	fansUpdate: (body: PosttuPaths["POST /api/v1/onlyfans/fans/update"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/fans/update"]["response"]>;
+	/** List blocked OnlyFans fans (`POST /api/v1/onlyfans/fans/blocked`) */
+	fansBlocked: (body: PosttuPaths["POST /api/v1/onlyfans/fans/blocked"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/fans/blocked"]["response"]>;
+	/** List restricted OnlyFans fans (`POST /api/v1/onlyfans/fans/restricted`) */
+	fansRestricted: (body: PosttuPaths["POST /api/v1/onlyfans/fans/restricted"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/fans/restricted"]["response"]>;
+	/** Block an OnlyFans fan (`POST /api/v1/onlyfans/fans/block`) */
+	fansBlock: (body: PosttuPaths["POST /api/v1/onlyfans/fans/block"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/fans/block"]["response"]>;
+	/** Restrict an OnlyFans fan (`POST /api/v1/onlyfans/fans/restrict`) */
+	fansRestrict: (body: PosttuPaths["POST /api/v1/onlyfans/fans/restrict"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/fans/restrict"]["response"]>;
+	/** List OnlyFans subscribers (`POST /api/v1/onlyfans/subscriptions`) */
+	subscriptions: (body: PosttuPaths["POST /api/v1/onlyfans/subscriptions"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/subscriptions"]["response"]>;
+}
+
+export interface FanslyNamespace {
+	/** Generate Fansly permissions payload (`POST /api/v1/fansly/account/permissions`) */
+	accountPermissions: (body?: PosttuPaths["POST /api/v1/fansly/account/permissions"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/account/permissions"]["response"]>;
+	/** Get the authenticated Fansly creator profile (`POST /api/v1/fansly/account/me`) */
+	accountMe: (body: PosttuPaths["POST /api/v1/fansly/account/me"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/account/me"]["response"]>;
+	/** List Fansly tip goals (`POST /api/v1/fansly/tip-goals`) */
+	tipGoals: (body: PosttuPaths["POST /api/v1/fansly/tip-goals"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/tip-goals"]["response"]>;
+	/** Create a Fansly tip goal (`POST /api/v1/fansly/tip-goals/create`) */
+	tipGoalsCreate: (body: PosttuPaths["POST /api/v1/fansly/tip-goals/create"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/tip-goals/create"]["response"]>;
+	/** Block a Fansly user (`POST /api/v1/fansly/fans/block`) */
+	fansBlock: (body: PosttuPaths["POST /api/v1/fansly/fans/block"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/fans/block"]["response"]>;
+	/** Unblock a Fansly user (`POST /api/v1/fansly/fans/unblock`) */
+	fansUnblock: (body: PosttuPaths["POST /api/v1/fansly/fans/unblock"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/fans/unblock"]["response"]>;
+	/** Mute a Fansly user (`POST /api/v1/fansly/fans/mute`) */
+	fansMute: (body: PosttuPaths["POST /api/v1/fansly/fans/mute"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/fans/mute"]["response"]>;
+	/** Unmute a Fansly user (`POST /api/v1/fansly/fans/unmute`) */
+	fansUnmute: (body: PosttuPaths["POST /api/v1/fansly/fans/unmute"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/fans/unmute"]["response"]>;
+	/** Mark a Fansly user as VIP (`POST /api/v1/fansly/fans/vip`) */
+	fansVip: (body: PosttuPaths["POST /api/v1/fansly/fans/vip"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/fans/vip"]["response"]>;
+	/** Remove VIP from a Fansly user (`POST /api/v1/fansly/fans/unvip`) */
+	fansUnvip: (body: PosttuPaths["POST /api/v1/fansly/fans/unvip"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/fans/unvip"]["response"]>;
+	/** Report a Fansly user (`POST /api/v1/fansly/fans/report`) */
+	fansReport: (body: PosttuPaths["POST /api/v1/fansly/fans/report"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/fans/report"]["response"]>;
+	/** List Fansly followers (`POST /api/v1/fansly/followers`) */
+	followers: (body: PosttuPaths["POST /api/v1/fansly/followers"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/followers"]["response"]>;
+	/** Delete a Fansly post (`POST /api/v1/fansly/posts/delete`) */
+	postsDelete: (body: PosttuPaths["POST /api/v1/fansly/posts/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/posts/delete"]["response"]>;
+	/** List Fansly posts (`POST /api/v1/fansly/posts/list`) */
+	postsList: (body: PosttuPaths["POST /api/v1/fansly/posts/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/posts/list"]["response"]>;
+	/** Create a Fansly post comment (`POST /api/v1/fansly/posts/comments/create`) */
+	postsCommentsCreate: (body: PosttuPaths["POST /api/v1/fansly/posts/comments/create"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/posts/comments/create"]["response"]>;
+	/** Delete a Fansly post comment (`POST /api/v1/fansly/posts/comments/delete`) */
+	postsCommentsDelete: (body: PosttuPaths["POST /api/v1/fansly/posts/comments/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/posts/comments/delete"]["response"]>;
+	/** Edit a Fansly post (`POST /api/v1/fansly/posts/edit`) */
+	postsEdit: (body: PosttuPaths["POST /api/v1/fansly/posts/edit"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/posts/edit"]["response"]>;
+	/** Create a Fansly post reply (`POST /api/v1/fansly/posts/reply/create`) */
+	postsReplyCreate: (body: PosttuPaths["POST /api/v1/fansly/posts/reply/create"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/posts/reply/create"]["response"]>;
+	/** Schedule a Fansly post (`POST /api/v1/fansly/posts/schedule`) */
+	postsSchedule: (body: PosttuPaths["POST /api/v1/fansly/posts/schedule"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/posts/schedule"]["response"]>;
+	/** List scheduled Fansly posts (`POST /api/v1/fansly/posts/scheduled/list`) */
+	postsScheduledList: (body: PosttuPaths["POST /api/v1/fansly/posts/scheduled/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/posts/scheduled/list"]["response"]>;
+	/** Cancel a scheduled Fansly post (`POST /api/v1/fansly/posts/scheduled/cancel`) */
+	postsScheduledCancel: (body: PosttuPaths["POST /api/v1/fansly/posts/scheduled/cancel"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/posts/scheduled/cancel"]["response"]>;
+	/** Get the Fansly home timeline (`POST /api/v1/fansly/posts/timeline/home`) */
+	postsTimelineHome: (body: PosttuPaths["POST /api/v1/fansly/posts/timeline/home"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/posts/timeline/home"]["response"]>;
+	/** Get a Fansly list timeline (`POST /api/v1/fansly/posts/timeline/list`) */
+	postsTimelineList: (body: PosttuPaths["POST /api/v1/fansly/posts/timeline/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/posts/timeline/list"]["response"]>;
+	/** Like a Fansly post (`POST /api/v1/fansly/posts/like`) */
+	postsLike: (body: PosttuPaths["POST /api/v1/fansly/posts/like"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/posts/like"]["response"]>;
+	/** Unlike a Fansly post (`POST /api/v1/fansly/posts/unlike`) */
+	postsUnlike: (body: PosttuPaths["POST /api/v1/fansly/posts/unlike"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/posts/unlike"]["response"]>;
+	/** List Fansly media vaults (`POST /api/v1/fansly/vault`) */
+	vault: (body: PosttuPaths["POST /api/v1/fansly/vault"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/vault"]["response"]>;
+	/** List Fansly vault album media (`POST /api/v1/fansly/vault/folders`) */
+	vaultFolders: (body: PosttuPaths["POST /api/v1/fansly/vault/folders"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/vault/folders"]["response"]>;
+	/** Get Fansly media by IDs (`POST /api/v1/fansly/media/get`) */
+	mediaGet: (body: PosttuPaths["POST /api/v1/fansly/media/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/media/get"]["response"]>;
+	/** Delete Fansly media (`POST /api/v1/fansly/media/delete`) */
+	mediaDelete: (body: PosttuPaths["POST /api/v1/fansly/media/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/media/delete"]["response"]>;
+	/** Create a Fansly vault album (`POST /api/v1/fansly/vault/folders/create`) */
+	vaultFoldersCreate: (body: PosttuPaths["POST /api/v1/fansly/vault/folders/create"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/vault/folders/create"]["response"]>;
+	/** List Fansly walls (`POST /api/v1/fansly/walls`) */
+	walls: (body: PosttuPaths["POST /api/v1/fansly/walls"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/walls"]["response"]>;
+	/** Create a Fansly wall (`POST /api/v1/fansly/walls/create`) */
+	wallsCreate: (body: PosttuPaths["POST /api/v1/fansly/walls/create"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/walls/create"]["response"]>;
+	/** Reorder Fansly walls (`POST /api/v1/fansly/walls/order`) */
+	wallsOrder: (body: PosttuPaths["POST /api/v1/fansly/walls/order"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/walls/order"]["response"]>;
+	/** Delete a Fansly wall (`POST /api/v1/fansly/walls/delete`) */
+	wallsDelete: (body: PosttuPaths["POST /api/v1/fansly/walls/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/walls/delete"]["response"]>;
+	/** Add a post to Fansly walls (`POST /api/v1/fansly/walls/posts/add`) */
+	wallsPostsAdd: (body: PosttuPaths["POST /api/v1/fansly/walls/posts/add"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/walls/posts/add"]["response"]>;
+	/** Remove a post from a Fansly wall (`POST /api/v1/fansly/walls/posts/remove`) */
+	wallsPostsRemove: (body: PosttuPaths["POST /api/v1/fansly/walls/posts/remove"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/walls/posts/remove"]["response"]>;
+	/** Get unread Fansly messages (`POST /api/v1/fansly/conversations/unread-count`) */
+	conversationsUnreadCount: (body: PosttuPaths["POST /api/v1/fansly/conversations/unread-count"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/conversations/unread-count"]["response"]>;
+	/** Acknowledge Fansly messages (`POST /api/v1/fansly/conversations/messages/ack`) */
+	conversationsMessagesAck: (body: PosttuPaths["POST /api/v1/fansly/conversations/messages/ack"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/conversations/messages/ack"]["response"]>;
+	/** List Fansly conversations (`POST /api/v1/fansly/conversations/messages`) */
+	conversationsMessages: (body: PosttuPaths["POST /api/v1/fansly/conversations/messages"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/conversations/messages"]["response"]>;
+	/** Get Fansly chat messages (`POST /api/v1/fansly/conversations/message`) */
+	conversationsMessage: (body: PosttuPaths["POST /api/v1/fansly/conversations/message"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/conversations/message"]["response"]>;
+	/** Announce typing in a Fansly chat (`POST /api/v1/fansly/conversations/typing`) */
+	conversationsTyping: (body: PosttuPaths["POST /api/v1/fansly/conversations/typing"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/conversations/typing"]["response"]>;
+	/** Send a Fansly direct message (`POST /api/v1/fansly/conversations/message/send`) */
+	conversationsMessageSend: (body: PosttuPaths["POST /api/v1/fansly/conversations/message/send"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/conversations/message/send"]["response"]>;
+	/** Delete a Fansly message (`POST /api/v1/fansly/conversations/message/delete`) */
+	conversationsMessageDelete: (body: PosttuPaths["POST /api/v1/fansly/conversations/message/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/conversations/message/delete"]["response"]>;
+	/** Get a Fansly message (`POST /api/v1/fansly/conversations/message/get`) */
+	conversationsMessageGet: (body: PosttuPaths["POST /api/v1/fansly/conversations/message/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/conversations/message/get"]["response"]>;
+	/** Get Fansly messages in batch (`POST /api/v1/fansly/conversations/messages/batch`) */
+	conversationsMessagesBatch: (body: PosttuPaths["POST /api/v1/fansly/conversations/messages/batch"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/conversations/messages/batch"]["response"]>;
+	/** Unlock a Fansly message (`POST /api/v1/fansly/conversations/message/unlock`) */
+	conversationsMessageUnlock: (body: PosttuPaths["POST /api/v1/fansly/conversations/message/unlock"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/conversations/message/unlock"]["response"]>;
+	/** Like a Fansly message (`POST /api/v1/fansly/conversations/message/like`) */
+	conversationsMessageLike: (body: PosttuPaths["POST /api/v1/fansly/conversations/message/like"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/conversations/message/like"]["response"]>;
+	/** Unlike a Fansly message (`POST /api/v1/fansly/conversations/message/unlike`) */
+	conversationsMessageUnlike: (body: PosttuPaths["POST /api/v1/fansly/conversations/message/unlike"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/conversations/message/unlike"]["response"]>;
+	/** Announce typing in a Fansly group (`POST /api/v1/fansly/conversations/typing/announce`) */
+	conversationsTypingAnnounce: (body: PosttuPaths["POST /api/v1/fansly/conversations/typing/announce"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/conversations/typing/announce"]["response"]>;
+	/** List scheduled Fansly broadcasts (`POST /api/v1/fansly/broadcasts/list`) */
+	broadcastsList: (body: PosttuPaths["POST /api/v1/fansly/broadcasts/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/broadcasts/list"]["response"]>;
+	/** Edit a scheduled Fansly broadcast (`POST /api/v1/fansly/broadcasts/update`) */
+	broadcastsUpdate: (body: PosttuPaths["POST /api/v1/fansly/broadcasts/update"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/broadcasts/update"]["response"]>;
+	/** Cancel a scheduled Fansly broadcast (`POST /api/v1/fansly/broadcasts/cancel`) */
+	broadcastsCancel: (body: PosttuPaths["POST /api/v1/fansly/broadcasts/cancel"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/broadcasts/cancel"]["response"]>;
+	/** List Fansly subscribers (`POST /api/v1/fansly/subscribers`) */
+	subscribers: (body: PosttuPaths["POST /api/v1/fansly/subscribers"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/subscribers"]["response"]>;
+	/** Get Fansly subscriber details (`POST /api/v1/fansly/subscribers/details`) */
+	subscribersDetails: (body: PosttuPaths["POST /api/v1/fansly/subscribers/details"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/subscribers/details"]["response"]>;
+	/** Update a Fansly subscriber (`POST /api/v1/fansly/subscribers/update`) */
+	subscribersUpdate: (body: PosttuPaths["POST /api/v1/fansly/subscribers/update"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/subscribers/update"]["response"]>;
+	/** Create a Fansly subscriber note (`POST /api/v1/fansly/fans/notes/create`) */
+	fansNotesCreate: (body: PosttuPaths["POST /api/v1/fansly/fans/notes/create"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/fans/notes/create"]["response"]>;
+	/** Delete a Fansly subscriber note (`POST /api/v1/fansly/fans/notes/delete`) */
+	fansNotesDelete: (body: PosttuPaths["POST /api/v1/fansly/fans/notes/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/fans/notes/delete"]["response"]>;
+	/** Add a subscriber to a Fansly list (`POST /api/v1/fansly/lists/members/add`) */
+	listsMembersAdd: (body: PosttuPaths["POST /api/v1/fansly/lists/members/add"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/lists/members/add"]["response"]>;
+	/** Remove a subscriber from a Fansly list (`POST /api/v1/fansly/lists/members/remove`) */
+	listsMembersRemove: (body: PosttuPaths["POST /api/v1/fansly/lists/members/remove"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/lists/members/remove"]["response"]>;
+	/** List Fansly subscriptions (`POST /api/v1/fansly/subscriptions/active`) */
+	subscriptionsActive: (body: PosttuPaths["POST /api/v1/fansly/subscriptions/active"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/subscriptions/active"]["response"]>;
+	/** List Fansly subscriber lists (`POST /api/v1/fansly/subscribers/lists`) */
+	subscribersLists: (body: PosttuPaths["POST /api/v1/fansly/subscribers/lists"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/subscribers/lists"]["response"]>;
+	/** List Fansly subscription tiers (`POST /api/v1/fansly/subscriptions/tiers`) */
+	subscriptionsTiers: (body: PosttuPaths["POST /api/v1/fansly/subscriptions/tiers"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/subscriptions/tiers"]["response"]>;
+	/** Create a Fansly subscription tier (`POST /api/v1/fansly/subscriptions/tiers/create`) */
+	subscriptionsTiersCreate: (body: PosttuPaths["POST /api/v1/fansly/subscriptions/tiers/create"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/subscriptions/tiers/create"]["response"]>;
+	/** Edit a Fansly subscription tier (`POST /api/v1/fansly/subscriptions/tiers/edit`) */
+	subscriptionsTiersEdit: (body: PosttuPaths["POST /api/v1/fansly/subscriptions/tiers/edit"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/subscriptions/tiers/edit"]["response"]>;
+	/** Delete a Fansly subscription tier (`POST /api/v1/fansly/subscriptions/tiers/delete`) */
+	subscriptionsTiersDelete: (body: PosttuPaths["POST /api/v1/fansly/subscriptions/tiers/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/subscriptions/tiers/delete"]["response"]>;
+	/** Get the Fansly wallet (`POST /api/v1/fansly/wallet`) */
+	wallet: (body: PosttuPaths["POST /api/v1/fansly/wallet"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/wallet"]["response"]>;
+	/** List Fansly wallets (`POST /api/v1/fansly/wallet/list`) */
+	walletList: (body: PosttuPaths["POST /api/v1/fansly/wallet/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/wallet/list"]["response"]>;
+	/** List Fansly wallet transactions (`POST /api/v1/fansly/wallet/transactions`) */
+	walletTransactions: (body: PosttuPaths["POST /api/v1/fansly/wallet/transactions"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/wallet/transactions"]["response"]>;
+	/** Refund a Fansly transaction (`POST /api/v1/fansly/wallet/refund`) */
+	walletRefund: (body: PosttuPaths["POST /api/v1/fansly/wallet/refund"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/wallet/refund"]["response"]>;
+	/** Get Fansly earnings summary (`POST /api/v1/fansly/earnings/summary`) */
+	earningsSummary: (body: PosttuPaths["POST /api/v1/fansly/earnings/summary"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/earnings/summary"]["response"]>;
+	/** List Fansly earnings transactions (`POST /api/v1/fansly/earnings/transactions`) */
+	earningsTransactions: (body: PosttuPaths["POST /api/v1/fansly/earnings/transactions"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/earnings/transactions"]["response"]>;
+	/** Get Fansly earnings stats (`POST /api/v1/fansly/earnings/stats`) */
+	earningsStats: (body: PosttuPaths["POST /api/v1/fansly/earnings/stats"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/earnings/stats"]["response"]>;
+	/** Get Fansly monthly earnings stats (`POST /api/v1/fansly/earnings/stats/monthly`) */
+	earningsStatsMonthly: (body: PosttuPaths["POST /api/v1/fansly/earnings/stats/monthly"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/earnings/stats/monthly"]["response"]>;
+	/** Query Fansly analytics (`POST /api/v1/fansly/analytics`) */
+	analytics: (body: PosttuPaths["POST /api/v1/fansly/analytics"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/analytics"]["response"]>;
+	/** Get Fansly media offer stats (`POST /api/v1/fansly/analytics/media-offer`) */
+	analyticsMediaOffer: (body: PosttuPaths["POST /api/v1/fansly/analytics/media-offer"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/analytics/media-offer"]["response"]>;
+	/** Get Fansly media offer stats (new) (`POST /api/v1/fansly/analytics/media-offer/new`) */
+	analyticsMediaOfferNew: (body: PosttuPaths["POST /api/v1/fansly/analytics/media-offer/new"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/analytics/media-offer/new"]["response"]>;
+	/** Get Fansly broadcast stats (`POST /api/v1/fansly/analytics/broadcast`) */
+	analyticsBroadcast: (body: PosttuPaths["POST /api/v1/fansly/analytics/broadcast"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/analytics/broadcast"]["response"]>;
+	/** Get Fansly media stats (`POST /api/v1/fansly/analytics/media`) */
+	analyticsMedia: (body: PosttuPaths["POST /api/v1/fansly/analytics/media"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/analytics/media"]["response"]>;
+	/** List Fansly account lists (`POST /api/v1/fansly/lists`) */
+	lists: (body: PosttuPaths["POST /api/v1/fansly/lists"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/lists"]["response"]>;
+	/** Create a Fansly list (`POST /api/v1/fansly/lists/create`) */
+	listsCreate: (body: PosttuPaths["POST /api/v1/fansly/lists/create"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/lists/create"]["response"]>;
+	/** Search Fansly users (`POST /api/v1/fansly/fans/search`) */
+	fansSearch: (body: PosttuPaths["POST /api/v1/fansly/fans/search"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/fans/search"]["response"]>;
+	/** Search Fansly users in account interactions (`POST /api/v1/fansly/fans/search/account`) */
+	fansSearchAccount: (body: PosttuPaths["POST /api/v1/fansly/fans/search/account"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/fans/search/account"]["response"]>;
+}
+
+export interface FanvueNamespace {
+	/** Get the authenticated Fanvue creator profile (`POST /api/v1/fanvue/account/me`) */
+	accountMe: (body: PosttuPaths["POST /api/v1/fanvue/account/me"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/account/me"]["response"]>;
+	/** Get a Fanvue account overview (`POST /api/v1/fanvue/account/overview`) */
+	accountOverview: (body: PosttuPaths["POST /api/v1/fanvue/account/overview"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/account/overview"]["response"]>;
+	/** Get the Fanvue account record (`POST /api/v1/fanvue/account`) */
+	account: (body: PosttuPaths["POST /api/v1/fanvue/account"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/account"]["response"]>;
+	/** Get Fanvue account health (`POST /api/v1/fanvue/account/health`) */
+	accountHealth: (body: PosttuPaths["POST /api/v1/fanvue/account/health"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/account/health"]["response"]>;
+	/** List Fanvue account warnings (`POST /api/v1/fanvue/account/warnings`) */
+	accountWarnings: (body: PosttuPaths["POST /api/v1/fanvue/account/warnings"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/account/warnings"]["response"]>;
+	/** List flagged Fanvue media (`POST /api/v1/fanvue/account/media/flagged`) */
+	accountMediaFlagged: (body: PosttuPaths["POST /api/v1/fanvue/account/media/flagged"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/account/media/flagged"]["response"]>;
+	/** Block a Fanvue user (`POST /api/v1/fanvue/fans/block`) */
+	fansBlock: (body: PosttuPaths["POST /api/v1/fanvue/fans/block"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/fans/block"]["response"]>;
+	/** Unblock a Fanvue user (`POST /api/v1/fanvue/fans/unblock`) */
+	fansUnblock: (body: PosttuPaths["POST /api/v1/fanvue/fans/unblock"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/fans/unblock"]["response"]>;
+	/** Mute a Fanvue user (`POST /api/v1/fanvue/fans/mute`) */
+	fansMute: (body: PosttuPaths["POST /api/v1/fanvue/fans/mute"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/fans/mute"]["response"]>;
+	/** Unmute a Fanvue user (`POST /api/v1/fanvue/fans/unmute`) */
+	fansUnmute: (body: PosttuPaths["POST /api/v1/fanvue/fans/unmute"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/fans/unmute"]["response"]>;
+	/** Update the Fanvue subscription price (`POST /api/v1/fanvue/subscriptions/price`) */
+	subscriptionsPrice: (body: PosttuPaths["POST /api/v1/fanvue/subscriptions/price"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/subscriptions/price"]["response"]>;
+	/** Get unread Fanvue counts (`POST /api/v1/fanvue/conversations/unread-count`) */
+	conversationsUnreadCount: (body: PosttuPaths["POST /api/v1/fanvue/conversations/unread-count"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/conversations/unread-count"]["response"]>;
+	/** List Fanvue notifications (`POST /api/v1/fanvue/account/notifications`) */
+	accountNotifications: (body: PosttuPaths["POST /api/v1/fanvue/account/notifications"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/account/notifications"]["response"]>;
+	/** List Fanvue subscribers (`POST /api/v1/fanvue/subscribers`) */
+	subscribers: (body: PosttuPaths["POST /api/v1/fanvue/subscribers"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/subscribers"]["response"]>;
+	/** Get a Fanvue subscriber (`POST /api/v1/fanvue/subscribers/get`) */
+	subscribersGet: (body: PosttuPaths["POST /api/v1/fanvue/subscribers/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/subscribers/get"]["response"]>;
+	/** List Fanvue followers (`POST /api/v1/fanvue/followers`) */
+	followers: (body: PosttuPaths["POST /api/v1/fanvue/followers"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/followers"]["response"]>;
+	/** User subscribers online (`POST /api/v1/fanvue/subscribers/online`) */
+	subscribersOnline: (body: PosttuPaths["POST /api/v1/fanvue/subscribers/online"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/subscribers/online"]["response"]>;
+	/** User blocked (`POST /api/v1/fanvue/fans/blocked`) */
+	fansBlocked: (body: PosttuPaths["POST /api/v1/fanvue/fans/blocked"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/fans/blocked"]["response"]>;
+	/** Create a Fanvue post (`POST /api/v1/fanvue/posts/create`) */
+	postsCreate: (body: PosttuPaths["POST /api/v1/fanvue/posts/create"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/posts/create"]["response"]>;
+	/** Comment on a Fanvue post (`POST /api/v1/fanvue/posts/comments/create`) */
+	postsCommentsCreate: (body: PosttuPaths["POST /api/v1/fanvue/posts/comments/create"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/posts/comments/create"]["response"]>;
+	/** Delete a Fanvue post comment (`POST /api/v1/fanvue/posts/comments/delete`) */
+	postsCommentsDelete: (body: PosttuPaths["POST /api/v1/fanvue/posts/comments/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/posts/comments/delete"]["response"]>;
+	/** List Fanvue posts (`POST /api/v1/fanvue/posts/list`) */
+	postsList: (body: PosttuPaths["POST /api/v1/fanvue/posts/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/posts/list"]["response"]>;
+	/** Posts get (`POST /api/v1/fanvue/posts/get`) */
+	postsGet: (body: PosttuPaths["POST /api/v1/fanvue/posts/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/posts/get"]["response"]>;
+	/** Posts delete (`POST /api/v1/fanvue/posts/delete`) */
+	postsDelete: (body: PosttuPaths["POST /api/v1/fanvue/posts/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/posts/delete"]["response"]>;
+	/** Posts update (`POST /api/v1/fanvue/posts/update`) */
+	postsUpdate: (body: PosttuPaths["POST /api/v1/fanvue/posts/update"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/posts/update"]["response"]>;
+	/** Posts pin (`POST /api/v1/fanvue/posts/pin`) */
+	postsPin: (body: PosttuPaths["POST /api/v1/fanvue/posts/pin"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/posts/pin"]["response"]>;
+	/** Posts unpin (`POST /api/v1/fanvue/posts/unpin`) */
+	postsUnpin: (body: PosttuPaths["POST /api/v1/fanvue/posts/unpin"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/posts/unpin"]["response"]>;
+	/** Posts repost (`POST /api/v1/fanvue/posts/repost`) */
+	postsRepost: (body: PosttuPaths["POST /api/v1/fanvue/posts/repost"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/posts/repost"]["response"]>;
+	/** Posts comments (`POST /api/v1/fanvue/posts/comments`) */
+	postsComments: (body: PosttuPaths["POST /api/v1/fanvue/posts/comments"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/posts/comments"]["response"]>;
+	/** Posts likes (`POST /api/v1/fanvue/posts/likes`) */
+	postsLikes: (body: PosttuPaths["POST /api/v1/fanvue/posts/likes"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/posts/likes"]["response"]>;
+	/** Posts tips (`POST /api/v1/fanvue/posts/tips`) */
+	postsTips: (body: PosttuPaths["POST /api/v1/fanvue/posts/tips"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/posts/tips"]["response"]>;
+	/** List Fanvue chats (`POST /api/v1/fanvue/conversations/list`) */
+	conversationsList: (body: PosttuPaths["POST /api/v1/fanvue/conversations/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/conversations/list"]["response"]>;
+	/** List Fanvue chat messages (`POST /api/v1/fanvue/conversations/messages`) */
+	conversationsMessages: (body: PosttuPaths["POST /api/v1/fanvue/conversations/messages"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/conversations/messages"]["response"]>;
+	/** Send a Fanvue direct message (`POST /api/v1/fanvue/conversations/message/send`) */
+	conversationsMessageSend: (body: PosttuPaths["POST /api/v1/fanvue/conversations/message/send"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/conversations/message/send"]["response"]>;
+	/** Mark a Fanvue chat as read (`POST /api/v1/fanvue/conversations/read`) */
+	conversationsRead: (body: PosttuPaths["POST /api/v1/fanvue/conversations/read"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/conversations/read"]["response"]>;
+	/** Mark a Fanvue chat as unread (`POST /api/v1/fanvue/conversations/unread`) */
+	conversationsUnread: (body: PosttuPaths["POST /api/v1/fanvue/conversations/unread"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/conversations/unread"]["response"]>;
+	/** Create a Fanvue chat (`POST /api/v1/fanvue/conversations/create`) */
+	conversationsCreate: (body: PosttuPaths["POST /api/v1/fanvue/conversations/create"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/conversations/create"]["response"]>;
+	/** Get a Fanvue chat (`POST /api/v1/fanvue/conversations/get`) */
+	conversationsGet: (body: PosttuPaths["POST /api/v1/fanvue/conversations/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/conversations/get"]["response"]>;
+	/** Get a Fanvue chat message (`POST /api/v1/fanvue/conversations/message/get`) */
+	conversationsMessageGet: (body: PosttuPaths["POST /api/v1/fanvue/conversations/message/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/conversations/message/get"]["response"]>;
+	/** Delete a Fanvue chat message (`POST /api/v1/fanvue/conversations/message/delete`) */
+	conversationsMessageDelete: (body: PosttuPaths["POST /api/v1/fanvue/conversations/message/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/conversations/message/delete"]["response"]>;
+	/** Batch-fetch Fanvue chat messages (`POST /api/v1/fanvue/conversations/messages/batch`) */
+	conversationsMessagesBatch: (body: PosttuPaths["POST /api/v1/fanvue/conversations/messages/batch"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/conversations/messages/batch"]["response"]>;
+	/** Get Fanvue chat message media (`POST /api/v1/fanvue/conversations/message/media`) */
+	conversationsMessageMedia: (body: PosttuPaths["POST /api/v1/fanvue/conversations/message/media"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/conversations/message/media"]["response"]>;
+	/** List Fanvue chat media (`POST /api/v1/fanvue/conversations/media`) */
+	conversationsMedia: (body: PosttuPaths["POST /api/v1/fanvue/conversations/media"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/conversations/media"]["response"]>;
+	/** List Fanvue message statuses (`POST /api/v1/fanvue/conversations/messages/statuses`) */
+	conversationsMessagesStatuses: (body: PosttuPaths["POST /api/v1/fanvue/conversations/messages/statuses"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/conversations/messages/statuses"]["response"]>;
+	/** Send a Fanvue typing indicator (`POST /api/v1/fanvue/conversations/typing`) */
+	conversationsTyping: (body: PosttuPaths["POST /api/v1/fanvue/conversations/typing"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/conversations/typing"]["response"]>;
+	/** Send a Fanvue mass message (`POST /api/v1/fanvue/broadcasts/send`) */
+	broadcastsSend: (body: PosttuPaths["POST /api/v1/fanvue/broadcasts/send"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/broadcasts/send"]["response"]>;
+	/** List Fanvue mass messages (`POST /api/v1/fanvue/broadcasts/list`) */
+	broadcastsList: (body: PosttuPaths["POST /api/v1/fanvue/broadcasts/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/broadcasts/list"]["response"]>;
+	/** Update a Fanvue mass message (`POST /api/v1/fanvue/broadcasts/update`) */
+	broadcastsUpdate: (body: PosttuPaths["POST /api/v1/fanvue/broadcasts/update"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/broadcasts/update"]["response"]>;
+	/** Delete a Fanvue mass message (`POST /api/v1/fanvue/broadcasts/delete`) */
+	broadcastsDelete: (body: PosttuPaths["POST /api/v1/fanvue/broadcasts/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/broadcasts/delete"]["response"]>;
+	/** Insights earnings (`POST /api/v1/fanvue/earnings`) */
+	earnings: (body: PosttuPaths["POST /api/v1/fanvue/earnings"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/earnings"]["response"]>;
+	/** Insights earnings percentile (`POST /api/v1/fanvue/earnings/percentile`) */
+	earningsPercentile: (body: PosttuPaths["POST /api/v1/fanvue/earnings/percentile"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/earnings/percentile"]["response"]>;
+	/** Insights fans bulk (`POST /api/v1/fanvue/fans/bulk`) */
+	fansBulk: (body: PosttuPaths["POST /api/v1/fanvue/fans/bulk"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/fans/bulk"]["response"]>;
+	/** Insights fans batch (`POST /api/v1/fanvue/fans/batch`) */
+	fansBatch: (body: PosttuPaths["POST /api/v1/fanvue/fans/batch"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/fans/batch"]["response"]>;
+	/** Insights fans profiles batch (`POST /api/v1/fanvue/fans/profiles/batch`) */
+	fansProfilesBatch: (body: PosttuPaths["POST /api/v1/fanvue/fans/profiles/batch"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/fans/profiles/batch"]["response"]>;
+	/** Insights fans retention (`POST /api/v1/fanvue/fans/retention`) */
+	fansRetention: (body: PosttuPaths["POST /api/v1/fanvue/fans/retention"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/fans/retention"]["response"]>;
+	/** Insights spending (`POST /api/v1/fanvue/earnings/spending`) */
+	earningsSpending: (body: PosttuPaths["POST /api/v1/fanvue/earnings/spending"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/earnings/spending"]["response"]>;
+	/** Insights subscribers (`POST /api/v1/fanvue/subscribers/insights`) */
+	subscribersInsights: (body: PosttuPaths["POST /api/v1/fanvue/subscribers/insights"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/subscribers/insights"]["response"]>;
+	/** Insights subscribers top spenders (`POST /api/v1/fanvue/subscribers/top-spenders`) */
+	subscribersTopSpenders: (body: PosttuPaths["POST /api/v1/fanvue/subscribers/top-spenders"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/subscribers/top-spenders"]["response"]>;
+	/** Insights subscribers unsubscribe reasons (`POST /api/v1/fanvue/subscribers/unsubscribe-reasons`) */
+	subscribersUnsubscribeReasons: (body: PosttuPaths["POST /api/v1/fanvue/subscribers/unsubscribe-reasons"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/subscribers/unsubscribe-reasons"]["response"]>;
+	/** Insights earnings summary (`POST /api/v1/fanvue/earnings/summary`) */
+	earningsSummary: (body: PosttuPaths["POST /api/v1/fanvue/earnings/summary"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/earnings/summary"]["response"]>;
+	/** Insights fans (`POST /api/v1/fanvue/fans/insights`) */
+	fansInsights: (body: PosttuPaths["POST /api/v1/fanvue/fans/insights"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/fans/insights"]["response"]>;
+	/** Tools template create (`POST /api/v1/fanvue/templates/create`) */
+	templatesCreate: (body: PosttuPaths["POST /api/v1/fanvue/templates/create"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/templates/create"]["response"]>;
+	/** Tools template get (`POST /api/v1/fanvue/templates/get`) */
+	templatesGet: (body: PosttuPaths["POST /api/v1/fanvue/templates/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/templates/get"]["response"]>;
+	/** Tools template list (`POST /api/v1/fanvue/templates/list`) */
+	templatesList: (body: PosttuPaths["POST /api/v1/fanvue/templates/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/templates/list"]["response"]>;
+	/** Tools template delete (`POST /api/v1/fanvue/templates/delete`) */
+	templatesDelete: (body: PosttuPaths["POST /api/v1/fanvue/templates/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/templates/delete"]["response"]>;
+	/** Tools template folders (`POST /api/v1/fanvue/templates/folders`) */
+	templatesFolders: (body: PosttuPaths["POST /api/v1/fanvue/templates/folders"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/templates/folders"]["response"]>;
+	/** Tools automations (`POST /api/v1/fanvue/automations`) */
+	automations: (body: PosttuPaths["POST /api/v1/fanvue/automations"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/automations"]["response"]>;
+	/** Tools automations upsert (`POST /api/v1/fanvue/automations/upsert`) */
+	automationsUpsert: (body: PosttuPaths["POST /api/v1/fanvue/automations/upsert"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/automations/upsert"]["response"]>;
+	/** Tools automations delete (`POST /api/v1/fanvue/automations/delete`) */
+	automationsDelete: (body: PosttuPaths["POST /api/v1/fanvue/automations/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/automations/delete"]["response"]>;
+	/** Tools lists create (`POST /api/v1/fanvue/lists/create`) */
+	listsCreate: (body: PosttuPaths["POST /api/v1/fanvue/lists/create"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/lists/create"]["response"]>;
+	/** Tools lists (`POST /api/v1/fanvue/lists`) */
+	lists: (body: PosttuPaths["POST /api/v1/fanvue/lists"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/lists"]["response"]>;
+	/** Tools lists update (`POST /api/v1/fanvue/lists/update`) */
+	listsUpdate: (body: PosttuPaths["POST /api/v1/fanvue/lists/update"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/lists/update"]["response"]>;
+	/** Tools lists delete (`POST /api/v1/fanvue/lists/delete`) */
+	listsDelete: (body: PosttuPaths["POST /api/v1/fanvue/lists/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/lists/delete"]["response"]>;
+	/** Tools lists members (`POST /api/v1/fanvue/lists/members`) */
+	listsMembers: (body: PosttuPaths["POST /api/v1/fanvue/lists/members"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/lists/members"]["response"]>;
+	/** Tools lists members add (`POST /api/v1/fanvue/lists/members/add`) */
+	listsMembersAdd: (body: PosttuPaths["POST /api/v1/fanvue/lists/members/add"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/lists/members/add"]["response"]>;
+	/** Tools lists members remove (`POST /api/v1/fanvue/lists/members/remove`) */
+	listsMembersRemove: (body: PosttuPaths["POST /api/v1/fanvue/lists/members/remove"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/lists/members/remove"]["response"]>;
+	/** Tools smart lists (`POST /api/v1/fanvue/lists/smart`) */
+	listsSmart: (body: PosttuPaths["POST /api/v1/fanvue/lists/smart"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/lists/smart"]["response"]>;
+	/** Tools smart lists members (`POST /api/v1/fanvue/lists/smart/members`) */
+	listsSmartMembers: (body: PosttuPaths["POST /api/v1/fanvue/lists/smart/members"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/lists/smart/members"]["response"]>;
+	/** Media get uuid (`POST /api/v1/fanvue/media/get`) */
+	mediaGet: (body: PosttuPaths["POST /api/v1/fanvue/media/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/media/get"]["response"]>;
+	/** Media delete (`POST /api/v1/fanvue/media/delete`) */
+	mediaDelete: (body: PosttuPaths["POST /api/v1/fanvue/media/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/media/delete"]["response"]>;
+	/** Media update (`POST /api/v1/fanvue/media/update`) */
+	mediaUpdate: (body: PosttuPaths["POST /api/v1/fanvue/media/update"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/media/update"]["response"]>;
+	/** Media entitled (`POST /api/v1/fanvue/media/entitled`) */
+	mediaEntitled: (body: PosttuPaths["POST /api/v1/fanvue/media/entitled"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/media/entitled"]["response"]>;
+	/** Media grant (`POST /api/v1/fanvue/media/grant`) */
+	mediaGrant: (body: PosttuPaths["POST /api/v1/fanvue/media/grant"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/media/grant"]["response"]>;
+	/** Media upload session create (`POST /api/v1/fanvue/media/upload-sessions/create`) */
+	mediaUploadSessionsCreate: (body: PosttuPaths["POST /api/v1/fanvue/media/upload-sessions/create"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/media/upload-sessions/create"]["response"]>;
+	/** Media upload session complete (`POST /api/v1/fanvue/media/upload-sessions/complete`) */
+	mediaUploadSessionsComplete: (body: PosttuPaths["POST /api/v1/fanvue/media/upload-sessions/complete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/media/upload-sessions/complete"]["response"]>;
+	/** Media upload session part url (`POST /api/v1/fanvue/media/upload-sessions/part-url`) */
+	mediaUploadSessionsPartUrl: (body: PosttuPaths["POST /api/v1/fanvue/media/upload-sessions/part-url"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/media/upload-sessions/part-url"]["response"]>;
+	/** Media links create (`POST /api/v1/fanvue/media/links/create`) */
+	mediaLinksCreate: (body: PosttuPaths["POST /api/v1/fanvue/media/links/create"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/media/links/create"]["response"]>;
+	/** Media links (`POST /api/v1/fanvue/media/links`) */
+	mediaLinks: (body: PosttuPaths["POST /api/v1/fanvue/media/links"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/media/links"]["response"]>;
+	/** Media links delete (`POST /api/v1/fanvue/media/links/delete`) */
+	mediaLinksDelete: (body: PosttuPaths["POST /api/v1/fanvue/media/links/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/media/links/delete"]["response"]>;
+	/** Media links purchase status (`POST /api/v1/fanvue/media/links/purchase-status`) */
+	mediaLinksPurchaseStatus: (body: PosttuPaths["POST /api/v1/fanvue/media/links/purchase-status"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/media/links/purchase-status"]["response"]>;
+	/** List Fanvue vault folders (`POST /api/v1/fanvue/vault`) */
+	vault: (body: PosttuPaths["POST /api/v1/fanvue/vault"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/vault"]["response"]>;
+	/** List Fanvue vault folder media (`POST /api/v1/fanvue/vault/media`) */
+	vaultMedia: (body: PosttuPaths["POST /api/v1/fanvue/vault/media"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/vault/media"]["response"]>;
+	/** Bulk-fetch Fanvue vault media (`POST /api/v1/fanvue/vault/media/bulk`) */
+	vaultMediaBulk: (body: PosttuPaths["POST /api/v1/fanvue/vault/media/bulk"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/vault/media/bulk"]["response"]>;
+	/** Create a Fanvue vault folder (`POST /api/v1/fanvue/vault/folders/create`) */
+	vaultFoldersCreate: (body: PosttuPaths["POST /api/v1/fanvue/vault/folders/create"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/vault/folders/create"]["response"]>;
+	/** Vault folder get (`POST /api/v1/fanvue/vault/folders/get`) */
+	vaultFoldersGet: (body: PosttuPaths["POST /api/v1/fanvue/vault/folders/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/vault/folders/get"]["response"]>;
+	/** Vault folder rename (`POST /api/v1/fanvue/vault/folders/rename`) */
+	vaultFoldersRename: (body: PosttuPaths["POST /api/v1/fanvue/vault/folders/rename"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/vault/folders/rename"]["response"]>;
+	/** Vault folder delete (`POST /api/v1/fanvue/vault/folders/delete`) */
+	vaultFoldersDelete: (body: PosttuPaths["POST /api/v1/fanvue/vault/folders/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/vault/folders/delete"]["response"]>;
+	/** Vault folder media attach (`POST /api/v1/fanvue/vault/folders/media/attach`) */
+	vaultFoldersMediaAttach: (body: PosttuPaths["POST /api/v1/fanvue/vault/folders/media/attach"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/vault/folders/media/attach"]["response"]>;
+	/** Vault folder media detach (`POST /api/v1/fanvue/vault/folders/media/detach`) */
+	vaultFoldersMediaDetach: (body: PosttuPaths["POST /api/v1/fanvue/vault/folders/media/detach"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/vault/folders/media/detach"]["response"]>;
+	/** Vault folder media update (`POST /api/v1/fanvue/vault/folders/media/update`) */
+	vaultFoldersMediaUpdate: (body: PosttuPaths["POST /api/v1/fanvue/vault/folders/media/update"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/vault/folders/media/update"]["response"]>;
+	/** List Fanvue collections (`POST /api/v1/fanvue/collections`) */
+	collections: (body: PosttuPaths["POST /api/v1/fanvue/collections"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/collections"]["response"]>;
+	/** Collections create (`POST /api/v1/fanvue/collections/create`) */
+	collectionsCreate: (body: PosttuPaths["POST /api/v1/fanvue/collections/create"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/collections/create"]["response"]>;
+	/** Collections rename (`POST /api/v1/fanvue/collections/rename`) */
+	collectionsRename: (body: PosttuPaths["POST /api/v1/fanvue/collections/rename"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/collections/rename"]["response"]>;
+	/** Collections delete (`POST /api/v1/fanvue/collections/delete`) */
+	collectionsDelete: (body: PosttuPaths["POST /api/v1/fanvue/collections/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/collections/delete"]["response"]>;
+}
+
+export interface TwitterNamespace {
+	/** Get the authenticated X creator profile (`POST /api/v1/twitter/account/me`) */
+	accountMe: (body: PosttuPaths["POST /api/v1/twitter/account/me"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/twitter/account/me"]["response"]>;
+	/** Look up an X user (`POST /api/v1/twitter/profile`) */
+	profile: (body: PosttuPaths["POST /api/v1/twitter/profile"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/twitter/profile"]["response"]>;
+	/** List X DM conversations (`POST /api/v1/twitter/conversations`) */
+	conversations: (body: PosttuPaths["POST /api/v1/twitter/conversations"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/twitter/conversations"]["response"]>;
+	/** List X conversation messages (`POST /api/v1/twitter/conversations/messages`) */
+	conversationsMessages: (body: PosttuPaths["POST /api/v1/twitter/conversations/messages"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/twitter/conversations/messages"]["response"]>;
+	/** Send an X direct message (`POST /api/v1/twitter/conversations/message/send`) */
+	conversationsMessageSend: (body: PosttuPaths["POST /api/v1/twitter/conversations/message/send"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/twitter/conversations/message/send"]["response"]>;
+	/** List X conversations with a user (`POST /api/v1/twitter/conversations/by-user`) */
+	conversationsByUser: (body: PosttuPaths["POST /api/v1/twitter/conversations/by-user"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/twitter/conversations/by-user"]["response"]>;
+	/** Get tweets (`POST /api/v1/twitter/posts/get`) */
+	postsGet: (body: PosttuPaths["POST /api/v1/twitter/posts/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/twitter/posts/get"]["response"]>;
+	/** List X posts (`POST /api/v1/twitter/posts/list`) */
+	postsList: (body: PosttuPaths["POST /api/v1/twitter/posts/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/twitter/posts/list"]["response"]>;
+	/** Delete X posts (`POST /api/v1/twitter/posts/delete`) */
+	postsDelete: (body: PosttuPaths["POST /api/v1/twitter/posts/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/twitter/posts/delete"]["response"]>;
+	/** Reply to an X post (`POST /api/v1/twitter/posts/comments/create`) */
+	postsCommentsCreate: (body: PosttuPaths["POST /api/v1/twitter/posts/comments/create"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/twitter/posts/comments/create"]["response"]>;
+	/** Delete an X comment (`POST /api/v1/twitter/posts/comments/delete`) */
+	postsCommentsDelete: (body: PosttuPaths["POST /api/v1/twitter/posts/comments/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/twitter/posts/comments/delete"]["response"]>;
+	/** Like an X post (`POST /api/v1/twitter/posts/like`) */
+	postsLike: (body: PosttuPaths["POST /api/v1/twitter/posts/like"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/twitter/posts/like"]["response"]>;
+	/** Unlike an X post (`POST /api/v1/twitter/posts/unlike`) */
+	postsUnlike: (body: PosttuPaths["POST /api/v1/twitter/posts/unlike"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/twitter/posts/unlike"]["response"]>;
+	/** Repost an X post (`POST /api/v1/twitter/posts/repost`) */
+	postsRepost: (body: PosttuPaths["POST /api/v1/twitter/posts/repost"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/twitter/posts/repost"]["response"]>;
+	/** Unrepost an X post (`POST /api/v1/twitter/posts/unrepost`) */
+	postsUnrepost: (body: PosttuPaths["POST /api/v1/twitter/posts/unrepost"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/twitter/posts/unrepost"]["response"]>;
+}
+
+export interface InstagramNamespace {
+	/** Get the authenticated Instagram creator profile (`POST /api/v1/instagram/account/me`) */
+	accountMe: (body: PosttuPaths["POST /api/v1/instagram/account/me"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/instagram/account/me"]["response"]>;
+	/** List Instagram DM conversations (`POST /api/v1/instagram/conversations`) */
+	conversations: (body: PosttuPaths["POST /api/v1/instagram/conversations"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/instagram/conversations"]["response"]>;
+	/** List Instagram conversation messages (`POST /api/v1/instagram/conversations/messages`) */
+	conversationsMessages: (body: PosttuPaths["POST /api/v1/instagram/conversations/messages"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/instagram/conversations/messages"]["response"]>;
+	/** Send an Instagram DM (`POST /api/v1/instagram/conversations/message/send`) */
+	conversationsMessageSend: (body: PosttuPaths["POST /api/v1/instagram/conversations/message/send"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/instagram/conversations/message/send"]["response"]>;
+	/** Query Instagram account analytics (`POST /api/v1/instagram/analytics`) */
+	analytics: (body: PosttuPaths["POST /api/v1/instagram/analytics"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/instagram/analytics"]["response"]>;
+	/** Get Instagram content performance metrics (`POST /api/v1/instagram/analytics/content`) */
+	analyticsContent: (body: PosttuPaths["POST /api/v1/instagram/analytics/content"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/instagram/analytics/content"]["response"]>;
+	/** Get Instagram follower growth metrics (`POST /api/v1/instagram/analytics/follower-growth`) */
+	analyticsFollowerGrowth: (body: PosttuPaths["POST /api/v1/instagram/analytics/follower-growth"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/instagram/analytics/follower-growth"]["response"]>;
+	/** Get Instagram profile activity metrics (`POST /api/v1/instagram/analytics/profile-activity`) */
+	analyticsProfileActivity: (body: PosttuPaths["POST /api/v1/instagram/analytics/profile-activity"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/instagram/analytics/profile-activity"]["response"]>;
+	/** Get an Instagram post (`POST /api/v1/instagram/posts/get`) */
+	postsGet: (body: PosttuPaths["POST /api/v1/instagram/posts/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/instagram/posts/get"]["response"]>;
+	/** List Instagram posts (`POST /api/v1/instagram/posts/list`) */
+	postsList: (body: PosttuPaths["POST /api/v1/instagram/posts/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/instagram/posts/list"]["response"]>;
+	/** Create an Instagram comment (`POST /api/v1/instagram/posts/comments/create`) */
+	postsCommentsCreate: (body: PosttuPaths["POST /api/v1/instagram/posts/comments/create"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/instagram/posts/comments/create"]["response"]>;
+	/** Delete an Instagram comment (`POST /api/v1/instagram/posts/comments/delete`) */
+	postsCommentsDelete: (body: PosttuPaths["POST /api/v1/instagram/posts/comments/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/instagram/posts/comments/delete"]["response"]>;
+	/** Hide an Instagram comment (`POST /api/v1/instagram/posts/comments/hide`) */
+	postsCommentsHide: (body: PosttuPaths["POST /api/v1/instagram/posts/comments/hide"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/instagram/posts/comments/hide"]["response"]>;
+	/** Get an Instagram comment (`POST /api/v1/instagram/posts/comments/get`) */
+	postsCommentsGet: (body: PosttuPaths["POST /api/v1/instagram/posts/comments/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/instagram/posts/comments/get"]["response"]>;
+	/** List Instagram comment replies (`POST /api/v1/instagram/posts/comments/replies`) */
+	postsCommentsReplies: (body: PosttuPaths["POST /api/v1/instagram/posts/comments/replies"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/instagram/posts/comments/replies"]["response"]>;
+	/** Get the Instagram publishing limit (`POST /api/v1/instagram/posts/publishing-limit`) */
+	postsPublishingLimit: (body: PosttuPaths["POST /api/v1/instagram/posts/publishing-limit"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/instagram/posts/publishing-limit"]["response"]>;
+	/** Get Instagram post analytics (`POST /api/v1/instagram/posts/analytics`) */
+	postsAnalytics: (body: PosttuPaths["POST /api/v1/instagram/posts/analytics"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/instagram/posts/analytics"]["response"]>;
+	/** Get raw Instagram media fields (`POST /api/v1/instagram/posts/media`) */
+	postsMedia: (body: PosttuPaths["POST /api/v1/instagram/posts/media"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/instagram/posts/media"]["response"]>;
+	/** Get Instagram post metrics (`POST /api/v1/instagram/posts/metrics`) */
+	postsMetrics: (body: PosttuPaths["POST /api/v1/instagram/posts/metrics"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/instagram/posts/metrics"]["response"]>;
+}
+
+export interface LinkedinNamespace {
+	/** Get the authenticated LinkedIn member profile (`POST /api/v1/linkedin/account/me`) */
+	accountMe: (body: PosttuPaths["POST /api/v1/linkedin/account/me"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/linkedin/account/me"]["response"]>;
+	/** Get a LinkedIn profile page overview (`POST /api/v1/linkedin/account/overview`) */
+	accountOverview: (body: PosttuPaths["POST /api/v1/linkedin/account/overview"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/linkedin/account/overview"]["response"]>;
+	/** Get LinkedIn posts (`POST /api/v1/linkedin/posts/get`) */
+	postsGet: (body: PosttuPaths["POST /api/v1/linkedin/posts/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/linkedin/posts/get"]["response"]>;
+	/** List LinkedIn posts (`POST /api/v1/linkedin/posts/list`) */
+	postsList: (body: PosttuPaths["POST /api/v1/linkedin/posts/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/linkedin/posts/list"]["response"]>;
+	/** Delete LinkedIn posts (`POST /api/v1/linkedin/posts/delete`) */
+	postsDelete: (body: PosttuPaths["POST /api/v1/linkedin/posts/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/linkedin/posts/delete"]["response"]>;
+	/** Update a LinkedIn post (`POST /api/v1/linkedin/posts/update`) */
+	postsUpdate: (body: PosttuPaths["POST /api/v1/linkedin/posts/update"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/linkedin/posts/update"]["response"]>;
+	/** Reshare a LinkedIn post (`POST /api/v1/linkedin/posts/reshare`) */
+	postsReshare: (body: PosttuPaths["POST /api/v1/linkedin/posts/reshare"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/linkedin/posts/reshare"]["response"]>;
+	/** Get LinkedIn post overview metrics (`POST /api/v1/linkedin/posts/overview`) */
+	postsOverview: (body: PosttuPaths["POST /api/v1/linkedin/posts/overview"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/linkedin/posts/overview"]["response"]>;
+	/** Create a LinkedIn comment (`POST /api/v1/linkedin/posts/comments/create`) */
+	postsCommentsCreate: (body: PosttuPaths["POST /api/v1/linkedin/posts/comments/create"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/linkedin/posts/comments/create"]["response"]>;
+	/** Delete a LinkedIn comment (`POST /api/v1/linkedin/posts/comments/delete`) */
+	postsCommentsDelete: (body: PosttuPaths["POST /api/v1/linkedin/posts/comments/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/linkedin/posts/comments/delete"]["response"]>;
+	/** List LinkedIn post comments (`POST /api/v1/linkedin/posts/comments/get`) */
+	postsCommentsGet: (body: PosttuPaths["POST /api/v1/linkedin/posts/comments/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/linkedin/posts/comments/get"]["response"]>;
+	/** List LinkedIn comment replies (`POST /api/v1/linkedin/posts/comments/replies`) */
+	postsCommentsReplies: (body: PosttuPaths["POST /api/v1/linkedin/posts/comments/replies"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/linkedin/posts/comments/replies"]["response"]>;
+	/** Update a LinkedIn comment (`POST /api/v1/linkedin/posts/comments/update`) */
+	postsCommentsUpdate: (body: PosttuPaths["POST /api/v1/linkedin/posts/comments/update"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/linkedin/posts/comments/update"]["response"]>;
+	/** Get LinkedIn media by URN (`POST /api/v1/linkedin/media/get`) */
+	mediaGet: (body: PosttuPaths["POST /api/v1/linkedin/media/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/linkedin/media/get"]["response"]>;
+	/** Get LinkedIn organizations by URN (`POST /api/v1/linkedin/organizations/get`) */
+	organizationsGet: (body: PosttuPaths["POST /api/v1/linkedin/organizations/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/linkedin/organizations/get"]["response"]>;
+	/** Find a LinkedIn organization by vanity name (`POST /api/v1/linkedin/organizations/find`) */
+	organizationsFind: (body: PosttuPaths["POST /api/v1/linkedin/organizations/find"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/linkedin/organizations/find"]["response"]>;
+	/** Find a LinkedIn organization by parent URN (`POST /api/v1/linkedin/organizations/find/parent`) */
+	organizationsFindParent: (body: PosttuPaths["POST /api/v1/linkedin/organizations/find/parent"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/linkedin/organizations/find/parent"]["response"]>;
+	/** Get LinkedIn organization follower counts (`POST /api/v1/linkedin/organizations/followers/count`) */
+	organizationsFollowersCount: (body: PosttuPaths["POST /api/v1/linkedin/organizations/followers/count"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/linkedin/organizations/followers/count"]["response"]>;
+	/** Request a LinkedIn organization role (`POST /api/v1/linkedin/organizations/role/request`) */
+	organizationsRoleRequest: (body: PosttuPaths["POST /api/v1/linkedin/organizations/role/request"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/linkedin/organizations/role/request"]["response"]>;
+}
+
+export interface TiktokNamespace {
+	/** Get the authenticated TikTok profile (`POST /api/v1/tiktok/account/me`) */
+	accountMe: (body: PosttuPaths["POST /api/v1/tiktok/account/me"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/tiktok/account/me"]["response"]>;
+	/** List TikTok posts (`POST /api/v1/tiktok/posts/list`) */
+	postsList: (body: PosttuPaths["POST /api/v1/tiktok/posts/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/tiktok/posts/list"]["response"]>;
+	/** List all TikTok posts (`POST /api/v1/tiktok/posts/list/all`) */
+	postsListAll: (body: PosttuPaths["POST /api/v1/tiktok/posts/list/all"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/tiktok/posts/list/all"]["response"]>;
+	/** Delete TikTok posts (`POST /api/v1/tiktok/posts/delete`) */
+	postsDelete: (body: PosttuPaths["POST /api/v1/tiktok/posts/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/tiktok/posts/delete"]["response"]>;
+	/** Create a TikTok comment (`POST /api/v1/tiktok/posts/comments/create`) */
+	postsCommentsCreate: (body: PosttuPaths["POST /api/v1/tiktok/posts/comments/create"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/tiktok/posts/comments/create"]["response"]>;
+	/** Delete a TikTok comment (`POST /api/v1/tiktok/posts/comments/delete`) */
+	postsCommentsDelete: (body: PosttuPaths["POST /api/v1/tiktok/posts/comments/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/tiktok/posts/comments/delete"]["response"]>;
+	/** List TikTok video comments (`POST /api/v1/tiktok/posts/comments/list`) */
+	postsCommentsList: (body: PosttuPaths["POST /api/v1/tiktok/posts/comments/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/tiktok/posts/comments/list"]["response"]>;
+	/** Get TikTok hashtag suggestions (`POST /api/v1/tiktok/hashtags/suggestions`) */
+	hashtagsSuggestions: (body: PosttuPaths["POST /api/v1/tiktok/hashtags/suggestions"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/tiktok/hashtags/suggestions"]["response"]>;
+	/** List mentioned TikTok posts (`POST /api/v1/tiktok/mentions/posts`) */
+	mentionsPosts: (body: PosttuPaths["POST /api/v1/tiktok/mentions/posts"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/tiktok/mentions/posts"]["response"]>;
+	/** Get a mentioned TikTok post (`POST /api/v1/tiktok/mentions/post`) */
+	mentionsPost: (body: PosttuPaths["POST /api/v1/tiktok/mentions/post"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/tiktok/mentions/post"]["response"]>;
+	/** List TikTok mention keywords (`POST /api/v1/tiktok/mentions/keywords`) */
+	mentionsKeywords: (body: PosttuPaths["POST /api/v1/tiktok/mentions/keywords"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/tiktok/mentions/keywords"]["response"]>;
+	/** List hashtag-mentioned TikTok posts (`POST /api/v1/tiktok/mentions/hashtags/posts`) */
+	mentionsHashtagsPosts: (body: PosttuPaths["POST /api/v1/tiktok/mentions/hashtags/posts"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/tiktok/mentions/hashtags/posts"]["response"]>;
+	/** Validate TikTok hashtags (`POST /api/v1/tiktok/mentions/hashtags/valid`) */
+	mentionsHashtagsValid: (body: PosttuPaths["POST /api/v1/tiktok/mentions/hashtags/valid"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/tiktok/mentions/hashtags/valid"]["response"]>;
+}
+
+export interface YoutubeNamespace {
+	/** Get the authenticated YouTube channel profile (`POST /api/v1/youtube/account/me`) */
+	accountMe: (body: PosttuPaths["POST /api/v1/youtube/account/me"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/youtube/account/me"]["response"]>;
+	/** Get a YouTube video (`POST /api/v1/youtube/posts/get`) */
+	postsGet: (body: PosttuPaths["POST /api/v1/youtube/posts/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/youtube/posts/get"]["response"]>;
+	/** List YouTube videos (`POST /api/v1/youtube/posts/list`) */
+	postsList: (body: PosttuPaths["POST /api/v1/youtube/posts/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/youtube/posts/list"]["response"]>;
+	/** Delete YouTube videos (`POST /api/v1/youtube/posts/delete`) */
+	postsDelete: (body: PosttuPaths["POST /api/v1/youtube/posts/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/youtube/posts/delete"]["response"]>;
+	/** Create a YouTube comment (`POST /api/v1/youtube/posts/comments/create`) */
+	postsCommentsCreate: (body: PosttuPaths["POST /api/v1/youtube/posts/comments/create"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/youtube/posts/comments/create"]["response"]>;
+	/** Delete a YouTube comment (`POST /api/v1/youtube/posts/comments/delete`) */
+	postsCommentsDelete: (body: PosttuPaths["POST /api/v1/youtube/posts/comments/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/youtube/posts/comments/delete"]["response"]>;
+	/** List YouTube video comments (`POST /api/v1/youtube/posts/comments/get`) */
+	postsCommentsGet: (body: PosttuPaths["POST /api/v1/youtube/posts/comments/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/youtube/posts/comments/get"]["response"]>;
+	/** Upload YouTube media (`POST /api/v1/youtube/media/upload`) */
+	mediaUpload: (body: PosttuPaths["POST /api/v1/youtube/media/upload"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/youtube/media/upload"]["response"]>;
+}
+
+export interface ThreadsNamespace {
+	/** Get the authenticated Threads creator profile (`POST /api/v1/threads/account/me`) */
+	accountMe: (body: PosttuPaths["POST /api/v1/threads/account/me"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/threads/account/me"]["response"]>;
+	/** Look up a Threads profile (`POST /api/v1/threads/users/get`) */
+	usersGet: (body: PosttuPaths["POST /api/v1/threads/users/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/threads/users/get"]["response"]>;
+	/** Search Threads location pages (`POST /api/v1/threads/locations/search`) */
+	locationsSearch: (body: PosttuPaths["POST /api/v1/threads/locations/search"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/threads/locations/search"]["response"]>;
+	/** Get Threads posts (`POST /api/v1/threads/posts/get`) */
+	postsGet: (body: PosttuPaths["POST /api/v1/threads/posts/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/threads/posts/get"]["response"]>;
+	/** List Threads posts (`POST /api/v1/threads/posts/list`) */
+	postsList: (body: PosttuPaths["POST /api/v1/threads/posts/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/threads/posts/list"]["response"]>;
+	/** Delete Threads posts (`POST /api/v1/threads/posts/delete`) */
+	postsDelete: (body: PosttuPaths["POST /api/v1/threads/posts/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/threads/posts/delete"]["response"]>;
+	/** Create a Threads poll (`POST /api/v1/threads/posts/create/poll`) */
+	postsCreatePoll: (body: PosttuPaths["POST /api/v1/threads/posts/create/poll"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/threads/posts/create/poll"]["response"]>;
+	/** Get Threads poll results (`POST /api/v1/threads/posts/poll/get`) */
+	postsPollGet: (body: PosttuPaths["POST /api/v1/threads/posts/poll/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/threads/posts/poll/get"]["response"]>;
+	/** Repost a Threads post (`POST /api/v1/threads/posts/repost`) */
+	postsRepost: (body: PosttuPaths["POST /api/v1/threads/posts/repost"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/threads/posts/repost"]["response"]>;
+	/** Remove a Threads repost (`POST /api/v1/threads/posts/unrepost`) */
+	postsUnrepost: (body: PosttuPaths["POST /api/v1/threads/posts/unrepost"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/threads/posts/unrepost"]["response"]>;
+	/** List Threads reposts (`POST /api/v1/threads/posts/reposts/list`) */
+	postsRepostsList: (body: PosttuPaths["POST /api/v1/threads/posts/reposts/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/threads/posts/reposts/list"]["response"]>;
+	/** Quote a Threads post (`POST /api/v1/threads/posts/quote`) */
+	postsQuote: (body: PosttuPaths["POST /api/v1/threads/posts/quote"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/threads/posts/quote"]["response"]>;
+	/** List Threads quote posts (`POST /api/v1/threads/posts/quotes/list`) */
+	postsQuotesList: (body: PosttuPaths["POST /api/v1/threads/posts/quotes/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/threads/posts/quotes/list"]["response"]>;
+	/** Create a Threads quote post (`POST /api/v1/threads/posts/create/quote`) */
+	postsCreateQuote: (body: PosttuPaths["POST /api/v1/threads/posts/create/quote"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/threads/posts/create/quote"]["response"]>;
+	/** Reply to a Threads post (`POST /api/v1/threads/posts/comments/create`) */
+	postsCommentsCreate: (body: PosttuPaths["POST /api/v1/threads/posts/comments/create"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/threads/posts/comments/create"]["response"]>;
+	/** Hide a Threads reply (`POST /api/v1/threads/posts/comments/hide`) */
+	postsCommentsHide: (body: PosttuPaths["POST /api/v1/threads/posts/comments/hide"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/threads/posts/comments/hide"]["response"]>;
+	/** Search Threads posts (`POST /api/v1/threads/search`) */
+	search: (body: PosttuPaths["POST /api/v1/threads/search"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/threads/search"]["response"]>;
+}
+
+export interface BlueskyNamespace {
+	/** Get the authenticated Bluesky profile (`POST /api/v1/bluesky/account/me`) */
+	accountMe: (body: PosttuPaths["POST /api/v1/bluesky/account/me"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/bluesky/account/me"]["response"]>;
+	/** List Bluesky lists (`POST /api/v1/bluesky/lists`) */
+	lists: (body: PosttuPaths["POST /api/v1/bluesky/lists"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/bluesky/lists"]["response"]>;
+	/** Block a Bluesky user (`POST /api/v1/bluesky/users/block`) */
+	usersBlock: (body: PosttuPaths["POST /api/v1/bluesky/users/block"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/bluesky/users/block"]["response"]>;
+	/** Unblock a Bluesky user (`POST /api/v1/bluesky/users/unblock`) */
+	usersUnblock: (body: PosttuPaths["POST /api/v1/bluesky/users/unblock"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/bluesky/users/unblock"]["response"]>;
+	/** Mute a Bluesky user (`POST /api/v1/bluesky/users/mute`) */
+	usersMute: (body: PosttuPaths["POST /api/v1/bluesky/users/mute"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/bluesky/users/mute"]["response"]>;
+	/** Unmute a Bluesky user (`POST /api/v1/bluesky/users/unmute`) */
+	usersUnmute: (body: PosttuPaths["POST /api/v1/bluesky/users/unmute"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/bluesky/users/unmute"]["response"]>;
+	/** List Bluesky mentions (`POST /api/v1/bluesky/mentions`) */
+	mentions: (body: PosttuPaths["POST /api/v1/bluesky/mentions"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/bluesky/mentions"]["response"]>;
+	/** Get the Bluesky home feed (`POST /api/v1/bluesky/feeds`) */
+	feeds: (body: PosttuPaths["POST /api/v1/bluesky/feeds"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/bluesky/feeds"]["response"]>;
+	/** Send a Bluesky DM (`POST /api/v1/bluesky/conversations/message/send`) */
+	conversationsMessageSend: (body: PosttuPaths["POST /api/v1/bluesky/conversations/message/send"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/bluesky/conversations/message/send"]["response"]>;
+	/** Get Bluesky posts (`POST /api/v1/bluesky/posts/get`) */
+	postsGet: (body: PosttuPaths["POST /api/v1/bluesky/posts/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/bluesky/posts/get"]["response"]>;
+	/** List Bluesky posts (`POST /api/v1/bluesky/posts/list`) */
+	postsList: (body: PosttuPaths["POST /api/v1/bluesky/posts/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/bluesky/posts/list"]["response"]>;
+	/** Delete Bluesky posts (`POST /api/v1/bluesky/posts/delete`) */
+	postsDelete: (body: PosttuPaths["POST /api/v1/bluesky/posts/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/bluesky/posts/delete"]["response"]>;
+	/** Like a Bluesky post (`POST /api/v1/bluesky/posts/like`) */
+	postsLike: (body: PosttuPaths["POST /api/v1/bluesky/posts/like"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/bluesky/posts/like"]["response"]>;
+	/** Repost a Bluesky post (`POST /api/v1/bluesky/posts/repost`) */
+	postsRepost: (body: PosttuPaths["POST /api/v1/bluesky/posts/repost"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/bluesky/posts/repost"]["response"]>;
+	/** Resolve Bluesky posts by URL (`POST /api/v1/bluesky/posts/global/find`) */
+	postsGlobalFind: (body: PosttuPaths["POST /api/v1/bluesky/posts/global/find"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/bluesky/posts/global/find"]["response"]>;
+	/** Like Bluesky posts by URL (`POST /api/v1/bluesky/posts/global/like`) */
+	postsGlobalLike: (body: PosttuPaths["POST /api/v1/bluesky/posts/global/like"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/bluesky/posts/global/like"]["response"]>;
+	/** Reply to a Bluesky post (`POST /api/v1/bluesky/posts/comments/create`) */
+	postsCommentsCreate: (body: PosttuPaths["POST /api/v1/bluesky/posts/comments/create"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/bluesky/posts/comments/create"]["response"]>;
+	/** Delete a Bluesky comment (`POST /api/v1/bluesky/posts/comments/delete`) */
+	postsCommentsDelete: (body: PosttuPaths["POST /api/v1/bluesky/posts/comments/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/bluesky/posts/comments/delete"]["response"]>;
+	/** Hide a Bluesky comment (`POST /api/v1/bluesky/posts/comments/hide`) */
+	postsCommentsHide: (body: PosttuPaths["POST /api/v1/bluesky/posts/comments/hide"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/bluesky/posts/comments/hide"]["response"]>;
+	/** Report a Bluesky comment (`POST /api/v1/bluesky/posts/comments/report`) */
+	postsCommentsReport: (body: PosttuPaths["POST /api/v1/bluesky/posts/comments/report"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/bluesky/posts/comments/report"]["response"]>;
+	/** Get a Bluesky comment thread (`POST /api/v1/bluesky/posts/comments/get`) */
+	postsCommentsGet: (body: PosttuPaths["POST /api/v1/bluesky/posts/comments/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/bluesky/posts/comments/get"]["response"]>;
+	/** List Bluesky conversations (`POST /api/v1/bluesky/conversations`) */
+	conversations: (body: PosttuPaths["POST /api/v1/bluesky/conversations"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/bluesky/conversations"]["response"]>;
+	/** List Bluesky conversation messages (`POST /api/v1/bluesky/conversations/messages`) */
+	conversationsMessages: (body: PosttuPaths["POST /api/v1/bluesky/conversations/messages"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/bluesky/conversations/messages"]["response"]>;
+}
+
+export interface FacebookNamespace {
+	/** Get the Facebook page profile (`POST /api/v1/facebook/account/me`) */
+	accountMe: (body: PosttuPaths["POST /api/v1/facebook/account/me"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/facebook/account/me"]["response"]>;
+	/** Get the Facebook page picture (`POST /api/v1/facebook/account/picture`) */
+	accountPicture: (body: PosttuPaths["POST /api/v1/facebook/account/picture"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/facebook/account/picture"]["response"]>;
+	/** Get Facebook page overview metrics (`POST /api/v1/facebook/account/overview`) */
+	accountOverview: (body: PosttuPaths["POST /api/v1/facebook/account/overview"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/facebook/account/overview"]["response"]>;
+	/** Query Facebook insights (`POST /api/v1/facebook/analytics`) */
+	analytics: (body: PosttuPaths["POST /api/v1/facebook/analytics"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/facebook/analytics"]["response"]>;
+	/** List Facebook conversations (`POST /api/v1/facebook/conversations`) */
+	conversations: (body: PosttuPaths["POST /api/v1/facebook/conversations"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/facebook/conversations"]["response"]>;
+	/** List Facebook conversation messages (`POST /api/v1/facebook/conversations/messages`) */
+	conversationsMessages: (body: PosttuPaths["POST /api/v1/facebook/conversations/messages"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/facebook/conversations/messages"]["response"]>;
+	/** Send a Facebook DM (`POST /api/v1/facebook/conversations/message/send`) */
+	conversationsMessageSend: (body: PosttuPaths["POST /api/v1/facebook/conversations/message/send"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/facebook/conversations/message/send"]["response"]>;
+	/** Get a Facebook conversation (`POST /api/v1/facebook/conversations/get`) */
+	conversationsGet: (body: PosttuPaths["POST /api/v1/facebook/conversations/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/facebook/conversations/get"]["response"]>;
+	/** List conversations for a Facebook page (`POST /api/v1/facebook/conversations/list`) */
+	conversationsList: (body: PosttuPaths["POST /api/v1/facebook/conversations/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/facebook/conversations/list"]["response"]>;
+	/** Find the conversation with a Facebook user (`POST /api/v1/facebook/conversations/find`) */
+	conversationsFind: (body: PosttuPaths["POST /api/v1/facebook/conversations/find"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/facebook/conversations/find"]["response"]>;
+	/** List conversations owned by the page (`POST /api/v1/facebook/conversations/owned`) */
+	conversationsOwned: (body: PosttuPaths["POST /api/v1/facebook/conversations/owned"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/facebook/conversations/owned"]["response"]>;
+	/** Get a Facebook message (`POST /api/v1/facebook/conversations/message/get`) */
+	conversationsMessageGet: (body: PosttuPaths["POST /api/v1/facebook/conversations/message/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/facebook/conversations/message/get"]["response"]>;
+	/** Send a Facebook media attachment (`POST /api/v1/facebook/conversations/message/send/media`) */
+	conversationsMessageSendMedia: (body: PosttuPaths["POST /api/v1/facebook/conversations/message/send/media"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/facebook/conversations/message/send/media"]["response"]>;
+	/** Send Facebook images in a conversation (`POST /api/v1/facebook/conversations/message/send/images`) */
+	conversationsMessageSendImages: (body: PosttuPaths["POST /api/v1/facebook/conversations/message/send/images"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/facebook/conversations/message/send/images"]["response"]>;
+	/** Get a Facebook post (`POST /api/v1/facebook/posts/get`) */
+	postsGet: (body: PosttuPaths["POST /api/v1/facebook/posts/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/facebook/posts/get"]["response"]>;
+	/** List Facebook posts (`POST /api/v1/facebook/posts/list`) */
+	postsList: (body: PosttuPaths["POST /api/v1/facebook/posts/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/facebook/posts/list"]["response"]>;
+	/** Delete Facebook posts (`POST /api/v1/facebook/posts/delete`) */
+	postsDelete: (body: PosttuPaths["POST /api/v1/facebook/posts/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/facebook/posts/delete"]["response"]>;
+	/** Get Facebook post overview metrics (`POST /api/v1/facebook/posts/overview`) */
+	postsOverview: (body: PosttuPaths["POST /api/v1/facebook/posts/overview"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/facebook/posts/overview"]["response"]>;
+	/** Get Facebook video analytics (`POST /api/v1/facebook/posts/analytics/video`) */
+	postsAnalyticsVideo: (body: PosttuPaths["POST /api/v1/facebook/posts/analytics/video"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/facebook/posts/analytics/video"]["response"]>;
+	/** Create a Facebook comment (`POST /api/v1/facebook/posts/comments/create`) */
+	postsCommentsCreate: (body: PosttuPaths["POST /api/v1/facebook/posts/comments/create"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/facebook/posts/comments/create"]["response"]>;
+	/** Delete a Facebook comment (`POST /api/v1/facebook/posts/comments/delete`) */
+	postsCommentsDelete: (body: PosttuPaths["POST /api/v1/facebook/posts/comments/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/facebook/posts/comments/delete"]["response"]>;
+	/** Hide a Facebook comment (`POST /api/v1/facebook/posts/comments/hide`) */
+	postsCommentsHide: (body: PosttuPaths["POST /api/v1/facebook/posts/comments/hide"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/facebook/posts/comments/hide"]["response"]>;
+}
+
+export interface PinterestNamespace {
+	/** Get the authenticated Pinterest account (`POST /api/v1/pinterest/account/me`) */
+	accountMe: (body: PosttuPaths["POST /api/v1/pinterest/account/me"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/pinterest/account/me"]["response"]>;
+	/** List Pinterest boards (`POST /api/v1/pinterest/boards/list`) */
+	boardsList: (body: PosttuPaths["POST /api/v1/pinterest/boards/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/pinterest/boards/list"]["response"]>;
+	/** Get a Pinterest board (`POST /api/v1/pinterest/boards/get`) */
+	boardsGet: (body: PosttuPaths["POST /api/v1/pinterest/boards/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/pinterest/boards/get"]["response"]>;
+	/** Create a Pinterest board (`POST /api/v1/pinterest/boards/create`) */
+	boardsCreate: (body: PosttuPaths["POST /api/v1/pinterest/boards/create"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/pinterest/boards/create"]["response"]>;
+	/** List Pinterest board sections (`POST /api/v1/pinterest/boards/sections`) */
+	boardsSections: (body: PosttuPaths["POST /api/v1/pinterest/boards/sections"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/pinterest/boards/sections"]["response"]>;
+	/** Update a Pinterest board (`POST /api/v1/pinterest/boards/update`) */
+	boardsUpdate: (body: PosttuPaths["POST /api/v1/pinterest/boards/update"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/pinterest/boards/update"]["response"]>;
+	/** Delete a Pinterest board (`POST /api/v1/pinterest/boards/delete`) */
+	boardsDelete: (body: PosttuPaths["POST /api/v1/pinterest/boards/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/pinterest/boards/delete"]["response"]>;
+	/** List pins on a Pinterest board (`POST /api/v1/pinterest/boards/pins`) */
+	boardsPins: (body: PosttuPaths["POST /api/v1/pinterest/boards/pins"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/pinterest/boards/pins"]["response"]>;
+	/** Create a Pinterest board section (`POST /api/v1/pinterest/boards/sections/create`) */
+	boardsSectionsCreate: (body: PosttuPaths["POST /api/v1/pinterest/boards/sections/create"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/pinterest/boards/sections/create"]["response"]>;
+	/** Update a Pinterest board section (`POST /api/v1/pinterest/boards/sections/update`) */
+	boardsSectionsUpdate: (body: PosttuPaths["POST /api/v1/pinterest/boards/sections/update"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/pinterest/boards/sections/update"]["response"]>;
+	/** Delete a Pinterest board section (`POST /api/v1/pinterest/boards/sections/delete`) */
+	boardsSectionsDelete: (body: PosttuPaths["POST /api/v1/pinterest/boards/sections/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/pinterest/boards/sections/delete"]["response"]>;
+	/** List pins on a Pinterest board section (`POST /api/v1/pinterest/boards/sections/pins`) */
+	boardsSectionsPins: (body: PosttuPaths["POST /api/v1/pinterest/boards/sections/pins"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/pinterest/boards/sections/pins"]["response"]>;
+	/** List Pinterest pins (`POST /api/v1/pinterest/posts/list`) */
+	postsList: (body: PosttuPaths["POST /api/v1/pinterest/posts/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/pinterest/posts/list"]["response"]>;
+	/** Get a Pinterest pin (`POST /api/v1/pinterest/posts/get`) */
+	postsGet: (body: PosttuPaths["POST /api/v1/pinterest/posts/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/pinterest/posts/get"]["response"]>;
+	/** Delete a Pinterest pin (`POST /api/v1/pinterest/posts/delete`) */
+	postsDelete: (body: PosttuPaths["POST /api/v1/pinterest/posts/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/pinterest/posts/delete"]["response"]>;
+	/** Update a Pinterest pin (`POST /api/v1/pinterest/posts/update`) */
+	postsUpdate: (body: PosttuPaths["POST /api/v1/pinterest/posts/update"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/pinterest/posts/update"]["response"]>;
+	/** Save a Pinterest pin to a board (`POST /api/v1/pinterest/posts/save`) */
+	postsSave: (body: PosttuPaths["POST /api/v1/pinterest/posts/save"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/pinterest/posts/save"]["response"]>;
+	/** Get Pinterest analytics for multiple pins (`POST /api/v1/pinterest/analytics/pins`) */
+	analyticsPins: (body: PosttuPaths["POST /api/v1/pinterest/analytics/pins"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/pinterest/analytics/pins"]["response"]>;
+	/** List Pinterest media uploads (`POST /api/v1/pinterest/media/list`) */
+	mediaList: (body: PosttuPaths["POST /api/v1/pinterest/media/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/pinterest/media/list"]["response"]>;
+	/** Register a Pinterest media upload (`POST /api/v1/pinterest/media/register`) */
+	mediaRegister: (body: PosttuPaths["POST /api/v1/pinterest/media/register"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/pinterest/media/register"]["response"]>;
+	/** Get Pinterest media upload status (`POST /api/v1/pinterest/media/get`) */
+	mediaGet: (body: PosttuPaths["POST /api/v1/pinterest/media/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/pinterest/media/get"]["response"]>;
+	/** List the Pinterest account's pins (`POST /api/v1/pinterest/posts/pins`) */
+	postsPins: (body: PosttuPaths["POST /api/v1/pinterest/posts/pins"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/pinterest/posts/pins"]["response"]>;
+}
+
+export interface RedditNamespace {
+	/** Get the authenticated Reddit creator profile (`POST /api/v1/reddit/account/me`) */
+	accountMe: (body: PosttuPaths["POST /api/v1/reddit/account/me"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/reddit/account/me"]["response"]>;
+	/** Look up a Reddit user profile (`POST /api/v1/reddit/users/profile`) */
+	usersProfile: (body: PosttuPaths["POST /api/v1/reddit/users/profile"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/reddit/users/profile"]["response"]>;
+	/** Search subreddits by name (`POST /api/v1/reddit/subreddits/search-by-name`) */
+	subredditsSearchByName: (body: PosttuPaths["POST /api/v1/reddit/subreddits/search-by-name"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/reddit/subreddits/search-by-name"]["response"]>;
+	/** Search subreddits by relevance (`POST /api/v1/reddit/subreddits/search`) */
+	subredditsSearch: (body: PosttuPaths["POST /api/v1/reddit/subreddits/search"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/reddit/subreddits/search"]["response"]>;
+	/** List a subreddit's post flair templates (`POST /api/v1/reddit/subreddits/flairs`) */
+	subredditsFlairs: (body: PosttuPaths["POST /api/v1/reddit/subreddits/flairs"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/reddit/subreddits/flairs"]["response"]>;
+	/** List a subreddit's wiki pages (`POST /api/v1/reddit/subreddits/wiki`) */
+	subredditsWiki: (body: PosttuPaths["POST /api/v1/reddit/subreddits/wiki"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/reddit/subreddits/wiki"]["response"]>;
+	/** Get a subreddit's wiki page (`POST /api/v1/reddit/subreddits/wiki/page`) */
+	subredditsWikiPage: (body: PosttuPaths["POST /api/v1/reddit/subreddits/wiki/page"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/reddit/subreddits/wiki/page"]["response"]>;
+	/** Get a Reddit post (`POST /api/v1/reddit/posts/get`) */
+	postsGet: (body: PosttuPaths["POST /api/v1/reddit/posts/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/reddit/posts/get"]["response"]>;
+	/** List Reddit posts (`POST /api/v1/reddit/posts/list`) */
+	postsList: (body: PosttuPaths["POST /api/v1/reddit/posts/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/reddit/posts/list"]["response"]>;
+	/** Delete Reddit posts (`POST /api/v1/reddit/posts/delete`) */
+	postsDelete: (body: PosttuPaths["POST /api/v1/reddit/posts/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/reddit/posts/delete"]["response"]>;
+	/** Sticky a Reddit post (`POST /api/v1/reddit/posts/sticky`) */
+	postsSticky: (body: PosttuPaths["POST /api/v1/reddit/posts/sticky"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/reddit/posts/sticky"]["response"]>;
+	/** Update a Reddit post (`POST /api/v1/reddit/posts/update`) */
+	postsUpdate: (body: PosttuPaths["POST /api/v1/reddit/posts/update"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/reddit/posts/update"]["response"]>;
+	/** Vote on a Reddit post (`POST /api/v1/reddit/posts/vote`) */
+	postsVote: (body: PosttuPaths["POST /api/v1/reddit/posts/vote"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/reddit/posts/vote"]["response"]>;
+	/** Create a Reddit comment (`POST /api/v1/reddit/posts/comments/create`) */
+	postsCommentsCreate: (body: PosttuPaths["POST /api/v1/reddit/posts/comments/create"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/reddit/posts/comments/create"]["response"]>;
+	/** Delete a Reddit comment (`POST /api/v1/reddit/posts/comments/delete`) */
+	postsCommentsDelete: (body: PosttuPaths["POST /api/v1/reddit/posts/comments/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/reddit/posts/comments/delete"]["response"]>;
+	/** Update a Reddit comment (`POST /api/v1/reddit/posts/comments/update`) */
+	postsCommentsUpdate: (body: PosttuPaths["POST /api/v1/reddit/posts/comments/update"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/reddit/posts/comments/update"]["response"]>;
+	/** Vote on a Reddit comment (`POST /api/v1/reddit/posts/comments/vote`) */
+	postsCommentsVote: (body: PosttuPaths["POST /api/v1/reddit/posts/comments/vote"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/reddit/posts/comments/vote"]["response"]>;
+	/** Reply to a Reddit comment (`POST /api/v1/reddit/posts/comments/reply`) */
+	postsCommentsReply: (body: PosttuPaths["POST /api/v1/reddit/posts/comments/reply"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/reddit/posts/comments/reply"]["response"]>;
+	/** Fetches item(s) by fullnames, url, or subreddits (`POST /api/v1/reddit/info`) */
+	info: (body?: PosttuPaths["POST /api/v1/reddit/info"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/reddit/info"]["response"]>;
+}
+
+export interface SnapchatNamespace {
+	/** Get the authenticated Snapchat profile (`POST /api/v1/snapchat/account/me`) */
+	accountMe: (body: PosttuPaths["POST /api/v1/snapchat/account/me"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/snapchat/account/me"]["response"]>;
+	/** Get a Snapchat user profile (`POST /api/v1/snapchat/users/get`) */
+	usersGet: (body: PosttuPaths["POST /api/v1/snapchat/users/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/snapchat/users/get"]["response"]>;
+	/** List organization public profiles (`POST /api/v1/snapchat/organizations/profiles`) */
+	organizationsProfiles: (body: PosttuPaths["POST /api/v1/snapchat/organizations/profiles"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/snapchat/organizations/profiles"]["response"]>;
+	/** Discover Snapchat users (`POST /api/v1/snapchat/users/discover`) */
+	usersDiscover: (body: PosttuPaths["POST /api/v1/snapchat/users/discover"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/snapchat/users/discover"]["response"]>;
+	/** Search Snapchat users (`POST /api/v1/snapchat/search`) */
+	search: (body: PosttuPaths["POST /api/v1/snapchat/search"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/snapchat/search"]["response"]>;
+	/** Get Snapchat posts (`POST /api/v1/snapchat/posts/get`) */
+	postsGet: (body: PosttuPaths["POST /api/v1/snapchat/posts/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/snapchat/posts/get"]["response"]>;
+	/** Get a Snapchat post overview (`POST /api/v1/snapchat/posts/overview`) */
+	postsOverview: (body: PosttuPaths["POST /api/v1/snapchat/posts/overview"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/snapchat/posts/overview"]["response"]>;
+	/** List Snapchat stories (`POST /api/v1/snapchat/posts/stories`) */
+	postsStories: (body: PosttuPaths["POST /api/v1/snapchat/posts/stories"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/snapchat/posts/stories"]["response"]>;
+	/** List snaps in a Snapchat story (`POST /api/v1/snapchat/posts/stories/snaps`) */
+	postsStoriesSnaps: (body: PosttuPaths["POST /api/v1/snapchat/posts/stories/snaps"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/snapchat/posts/stories/snaps"]["response"]>;
+	/** List saved Snapchat stories (`POST /api/v1/snapchat/posts/stories/saved`) */
+	postsStoriesSaved: (body: PosttuPaths["POST /api/v1/snapchat/posts/stories/saved"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/snapchat/posts/stories/saved"]["response"]>;
+	/** List snaps in a saved Snapchat story (`POST /api/v1/snapchat/posts/stories/saved/snaps`) */
+	postsStoriesSavedSnaps: (body: PosttuPaths["POST /api/v1/snapchat/posts/stories/saved/snaps"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/snapchat/posts/stories/saved/snaps"]["response"]>;
+	/** List Snapchat Spotlight posts (`POST /api/v1/snapchat/posts/spotlight/list`) */
+	postsSpotlightList: (body: PosttuPaths["POST /api/v1/snapchat/posts/spotlight/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/snapchat/posts/spotlight/list"]["response"]>;
+	/** Get a Snapchat Spotlight post (`POST /api/v1/snapchat/posts/spotlight/get`) */
+	postsSpotlightGet: (body: PosttuPaths["POST /api/v1/snapchat/posts/spotlight/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/snapchat/posts/spotlight/get"]["response"]>;
+	/** Get Snapchat analytics stats (`POST /api/v1/snapchat/analytics/stats`) */
+	analyticsStats: (body: PosttuPaths["POST /api/v1/snapchat/analytics/stats"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/snapchat/analytics/stats"]["response"]>;
+}
+
+export interface MastodonNamespace {
+	/** Get the authenticated Mastodon account (`POST /api/v1/mastodon/account/me`) */
+	accountMe: (body: PosttuPaths["POST /api/v1/mastodon/account/me"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/account/me"]["response"]>;
+	/** Get a Mastodon account (`POST /api/v1/mastodon/users/get`) */
+	usersGet: (body: PosttuPaths["POST /api/v1/mastodon/users/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/users/get"]["response"]>;
+	/** List Mastodon account statuses (`POST /api/v1/mastodon/users/statuses`) */
+	usersStatuses: (body: PosttuPaths["POST /api/v1/mastodon/users/statuses"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/users/statuses"]["response"]>;
+	/** Update the Mastodon profile (`POST /api/v1/mastodon/account/update`) */
+	accountUpdate: (body: PosttuPaths["POST /api/v1/mastodon/account/update"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/account/update"]["response"]>;
+	/** Get Mastodon account relationships (`POST /api/v1/mastodon/users/relationships`) */
+	usersRelationships: (body: PosttuPaths["POST /api/v1/mastodon/users/relationships"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/users/relationships"]["response"]>;
+	/** Follow a Mastodon account (`POST /api/v1/mastodon/users/follow`) */
+	usersFollow: (body: PosttuPaths["POST /api/v1/mastodon/users/follow"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/users/follow"]["response"]>;
+	/** Unfollow a Mastodon account (`POST /api/v1/mastodon/users/unfollow`) */
+	usersUnfollow: (body: PosttuPaths["POST /api/v1/mastodon/users/unfollow"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/users/unfollow"]["response"]>;
+	/** Block a Mastodon account (`POST /api/v1/mastodon/users/block`) */
+	usersBlock: (body: PosttuPaths["POST /api/v1/mastodon/users/block"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/users/block"]["response"]>;
+	/** Unblock a Mastodon account (`POST /api/v1/mastodon/users/unblock`) */
+	usersUnblock: (body: PosttuPaths["POST /api/v1/mastodon/users/unblock"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/users/unblock"]["response"]>;
+	/** Mute a Mastodon account (`POST /api/v1/mastodon/users/mute`) */
+	usersMute: (body: PosttuPaths["POST /api/v1/mastodon/users/mute"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/users/mute"]["response"]>;
+	/** Unmute a Mastodon account (`POST /api/v1/mastodon/users/unmute`) */
+	usersUnmute: (body: PosttuPaths["POST /api/v1/mastodon/users/unmute"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/users/unmute"]["response"]>;
+	/** Search Mastodon accounts, statuses and hashtags (`POST /api/v1/mastodon/search`) */
+	search: (body: PosttuPaths["POST /api/v1/mastodon/search"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/search"]["response"]>;
+	/** Get Mastodon statuses (`POST /api/v1/mastodon/posts/get`) */
+	postsGet: (body: PosttuPaths["POST /api/v1/mastodon/posts/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/posts/get"]["response"]>;
+	/** List Mastodon statuses (`POST /api/v1/mastodon/posts/list`) */
+	postsList: (body: PosttuPaths["POST /api/v1/mastodon/posts/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/posts/list"]["response"]>;
+	/** Delete Mastodon statuses (`POST /api/v1/mastodon/posts/delete`) */
+	postsDelete: (body: PosttuPaths["POST /api/v1/mastodon/posts/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/posts/delete"]["response"]>;
+	/** Update a Mastodon status (`POST /api/v1/mastodon/posts/update`) */
+	postsUpdate: (body: PosttuPaths["POST /api/v1/mastodon/posts/update"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/posts/update"]["response"]>;
+	/** Favourite a Mastodon status (`POST /api/v1/mastodon/posts/like`) */
+	postsLike: (body: PosttuPaths["POST /api/v1/mastodon/posts/like"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/posts/like"]["response"]>;
+	/** Unfavourite a Mastodon status (`POST /api/v1/mastodon/posts/unlike`) */
+	postsUnlike: (body: PosttuPaths["POST /api/v1/mastodon/posts/unlike"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/posts/unlike"]["response"]>;
+	/** Boost a Mastodon status (`POST /api/v1/mastodon/posts/reblog`) */
+	postsReblog: (body: PosttuPaths["POST /api/v1/mastodon/posts/reblog"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/posts/reblog"]["response"]>;
+	/** Unboost a Mastodon status (`POST /api/v1/mastodon/posts/unreblog`) */
+	postsUnreblog: (body: PosttuPaths["POST /api/v1/mastodon/posts/unreblog"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/posts/unreblog"]["response"]>;
+	/** Pin a Mastodon status (`POST /api/v1/mastodon/posts/pin`) */
+	postsPin: (body: PosttuPaths["POST /api/v1/mastodon/posts/pin"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/posts/pin"]["response"]>;
+	/** Unpin a Mastodon status (`POST /api/v1/mastodon/posts/unpin`) */
+	postsUnpin: (body: PosttuPaths["POST /api/v1/mastodon/posts/unpin"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/posts/unpin"]["response"]>;
+	/** Bookmark a Mastodon status (`POST /api/v1/mastodon/posts/bookmark`) */
+	postsBookmark: (body: PosttuPaths["POST /api/v1/mastodon/posts/bookmark"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/posts/bookmark"]["response"]>;
+	/** Unbookmark a Mastodon status (`POST /api/v1/mastodon/posts/unbookmark`) */
+	postsUnbookmark: (body: PosttuPaths["POST /api/v1/mastodon/posts/unbookmark"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/posts/unbookmark"]["response"]>;
+	/** Mute a Mastodon status (`POST /api/v1/mastodon/posts/mute`) */
+	postsMute: (body: PosttuPaths["POST /api/v1/mastodon/posts/mute"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/posts/mute"]["response"]>;
+	/** Unmute a Mastodon status (`POST /api/v1/mastodon/posts/unmute`) */
+	postsUnmute: (body: PosttuPaths["POST /api/v1/mastodon/posts/unmute"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/posts/unmute"]["response"]>;
+	/** Get a Mastodon poll (`POST /api/v1/mastodon/polls/get`) */
+	pollsGet: (body: PosttuPaths["POST /api/v1/mastodon/polls/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/polls/get"]["response"]>;
+	/** Vote in a Mastodon poll (`POST /api/v1/mastodon/polls/vote`) */
+	pollsVote: (body: PosttuPaths["POST /api/v1/mastodon/polls/vote"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/polls/vote"]["response"]>;
+	/** Get a Mastodon comment thread (`POST /api/v1/mastodon/posts/comments/get`) */
+	postsCommentsGet: (body: PosttuPaths["POST /api/v1/mastodon/posts/comments/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/posts/comments/get"]["response"]>;
+	/** Reply to a Mastodon status (`POST /api/v1/mastodon/posts/comments/create`) */
+	postsCommentsCreate: (body: PosttuPaths["POST /api/v1/mastodon/posts/comments/create"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/posts/comments/create"]["response"]>;
+	/** Delete a Mastodon comment (`POST /api/v1/mastodon/posts/comments/delete`) */
+	postsCommentsDelete: (body: PosttuPaths["POST /api/v1/mastodon/posts/comments/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/posts/comments/delete"]["response"]>;
+	/** List Mastodon conversations (`POST /api/v1/mastodon/conversations`) */
+	conversations: (body: PosttuPaths["POST /api/v1/mastodon/conversations"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/conversations"]["response"]>;
+	/** Mark a Mastodon conversation as read (`POST /api/v1/mastodon/conversations/read`) */
+	conversationsRead: (body: PosttuPaths["POST /api/v1/mastodon/conversations/read"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/conversations/read"]["response"]>;
+	/** Delete a Mastodon conversation (`POST /api/v1/mastodon/conversations/delete`) */
+	conversationsDelete: (body: PosttuPaths["POST /api/v1/mastodon/conversations/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/conversations/delete"]["response"]>;
+	/** Find the conversation related to a status (`POST /api/v1/mastodon/conversations/find-by-status`) */
+	conversationsFindByStatus: (body: PosttuPaths["POST /api/v1/mastodon/conversations/find-by-status"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/conversations/find-by-status"]["response"]>;
+	/** Send a Mastodon direct message (`POST /api/v1/mastodon/conversations/message/send`) */
+	conversationsMessageSend: (body: PosttuPaths["POST /api/v1/mastodon/conversations/message/send"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/conversations/message/send"]["response"]>;
+	/** Get a Mastodon media attachment (`POST /api/v1/mastodon/media/get`) */
+	mediaGet: (body: PosttuPaths["POST /api/v1/mastodon/media/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/media/get"]["response"]>;
+	/** Update a Mastodon media attachment (`POST /api/v1/mastodon/media/update`) */
+	mediaUpdate: (body: PosttuPaths["POST /api/v1/mastodon/media/update"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/media/update"]["response"]>;
+}
+
+export interface GoogleBusinessNamespace {
+	/** Get the authenticated Google Business account (`POST /api/v1/google-business/account/me`) */
+	accountMe: (body: PosttuPaths["POST /api/v1/google-business/account/me"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/google-business/account/me"]["response"]>;
+	/** List Google Business locations (`POST /api/v1/google-business/locations`) */
+	locations: (body: PosttuPaths["POST /api/v1/google-business/locations"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/google-business/locations"]["response"]>;
+	/** Subscribe to Google Business notifications (`POST /api/v1/google-business/notifications/subscribe`) */
+	notificationsSubscribe: (body: PosttuPaths["POST /api/v1/google-business/notifications/subscribe"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/google-business/notifications/subscribe"]["response"]>;
+	/** Get Google Business location analytics (`POST /api/v1/google-business/analytics/location`) */
+	analyticsLocation: (body: PosttuPaths["POST /api/v1/google-business/analytics/location"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/google-business/analytics/location"]["response"]>;
+	/** Get Google Business multi-location analytics (`POST /api/v1/google-business/analytics/multi`) */
+	analyticsMulti: (body: PosttuPaths["POST /api/v1/google-business/analytics/multi"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/google-business/analytics/multi"]["response"]>;
+	/** List Google Business media (`POST /api/v1/google-business/media/list`) */
+	mediaList: (body: PosttuPaths["POST /api/v1/google-business/media/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/google-business/media/list"]["response"]>;
+	/** Get a Google Business post (`POST /api/v1/google-business/posts/get`) */
+	postsGet: (body: PosttuPaths["POST /api/v1/google-business/posts/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/google-business/posts/get"]["response"]>;
+	/** Delete Google Business posts (`POST /api/v1/google-business/posts/delete`) */
+	postsDelete: (body: PosttuPaths["POST /api/v1/google-business/posts/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/google-business/posts/delete"]["response"]>;
+	/** Reply to a Google Business review (`POST /api/v1/google-business/posts/comments/create`) */
+	postsCommentsCreate: (body: PosttuPaths["POST /api/v1/google-business/posts/comments/create"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/google-business/posts/comments/create"]["response"]>;
+	/** Delete a Google Business review reply (`POST /api/v1/google-business/posts/comments/delete`) */
+	postsCommentsDelete: (body: PosttuPaths["POST /api/v1/google-business/posts/comments/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/google-business/posts/comments/delete"]["response"]>;
+	/** List Google Business reviews (`POST /api/v1/google-business/posts/comments/list`) */
+	postsCommentsList: (body: PosttuPaths["POST /api/v1/google-business/posts/comments/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/google-business/posts/comments/list"]["response"]>;
+}
+
+export interface RedgifsNamespace {
+	/** Get the authenticated RedGifs creator profile (`POST /api/v1/redgifs/account/me`) */
+	accountMe: (body: PosttuPaths["POST /api/v1/redgifs/account/me"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/redgifs/account/me"]["response"]>;
+	/** List RedGifs tags (`POST /api/v1/redgifs/tags`) */
+	tags: (body: PosttuPaths["POST /api/v1/redgifs/tags"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/redgifs/tags"]["response"]>;
+	/** Get a RedGifs post (`POST /api/v1/redgifs/posts/get`) */
+	postsGet: (body: PosttuPaths["POST /api/v1/redgifs/posts/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/redgifs/posts/get"]["response"]>;
+	/** List RedGifs posts (`POST /api/v1/redgifs/posts/list`) */
+	postsList: (body: PosttuPaths["POST /api/v1/redgifs/posts/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/redgifs/posts/list"]["response"]>;
+	/** Create a RedGifs alias link (`POST /api/v1/redgifs/posts/aliases/create`) */
+	postsAliasesCreate: (body: PosttuPaths["POST /api/v1/redgifs/posts/aliases/create"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/redgifs/posts/aliases/create"]["response"]>;
+	/** List a gif's alias links (`POST /api/v1/redgifs/posts/aliases/list`) */
+	postsAliasesList: (body: PosttuPaths["POST /api/v1/redgifs/posts/aliases/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/redgifs/posts/aliases/list"]["response"]>;
+	/** Get a RedGifs alias link (`POST /api/v1/redgifs/posts/aliases/get`) */
+	postsAliasesGet: (body: PosttuPaths["POST /api/v1/redgifs/posts/aliases/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/redgifs/posts/aliases/get"]["response"]>;
+	/** Delete a RedGifs alias link (`POST /api/v1/redgifs/posts/aliases/delete`) */
+	postsAliasesDelete: (body: PosttuPaths["POST /api/v1/redgifs/posts/aliases/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/redgifs/posts/aliases/delete"]["response"]>;
+	/** Hide a RedGifs gif (`POST /api/v1/redgifs/posts/hide`) */
+	postsHide: (body: PosttuPaths["POST /api/v1/redgifs/posts/hide"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/redgifs/posts/hide"]["response"]>;
+	/** Update a RedGifs gif (`POST /api/v1/redgifs/posts/update`) */
+	postsUpdate: (body: PosttuPaths["POST /api/v1/redgifs/posts/update"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/redgifs/posts/update"]["response"]>;
+	/** Delete a RedGifs gif (`POST /api/v1/redgifs/posts/delete`) */
+	postsDelete: (body: PosttuPaths["POST /api/v1/redgifs/posts/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/redgifs/posts/delete"]["response"]>;
+	/** Get RedGifs channel analytics (`POST /api/v1/redgifs/analytics`) */
+	analytics: (body: PosttuPaths["POST /api/v1/redgifs/analytics"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/redgifs/analytics"]["response"]>;
+}
+
+export interface ScrapeAmazonNamespace {
+	/** Scrape Amazon Shop - Amazon Shop page (`GET /api/v1/scrape/amazon/shop`) */
+	shop: (query: PosttuPaths["GET /api/v1/scrape/amazon/shop"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/amazon/shop"]["response"]>;
+}
+
+export interface ScrapeAppleMusicNamespace {
+	/** Scrape Apple Music - Artist (`GET /api/v1/scrape/apple-music/artist`) */
+	artist: (query?: PosttuPaths["GET /api/v1/scrape/apple-music/artist"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/apple-music/artist"]["response"]>;
+	/** Scrape Apple Music - Album (`GET /api/v1/scrape/apple-music/album`) */
+	album: (query?: PosttuPaths["GET /api/v1/scrape/apple-music/album"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/apple-music/album"]["response"]>;
+	/** Scrape Apple Music - Track (`GET /api/v1/scrape/apple-music/track`) */
+	track: (query?: PosttuPaths["GET /api/v1/scrape/apple-music/track"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/apple-music/track"]["response"]>;
+	/** Scrape Apple Music - Search (`GET /api/v1/scrape/apple-music/search`) */
+	search: (query: PosttuPaths["GET /api/v1/scrape/apple-music/search"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/apple-music/search"]["response"]>;
+}
+
+export interface ScrapeBlueskyNamespace {
+	/** Scrape Bluesky - Profile (`GET /api/v1/scrape/bluesky/profile`) */
+	profile: (query: PosttuPaths["GET /api/v1/scrape/bluesky/profile"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/bluesky/profile"]["response"]>;
+	/** Scrape Bluesky - Posts (`GET /api/v1/scrape/bluesky/user/posts`) */
+	userPosts: (query?: PosttuPaths["GET /api/v1/scrape/bluesky/user/posts"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/bluesky/user/posts"]["response"]>;
+	/** Scrape Bluesky - Post (`GET /api/v1/scrape/bluesky/post`) */
+	post: (query: PosttuPaths["GET /api/v1/scrape/bluesky/post"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/bluesky/post"]["response"]>;
+}
+
+export interface ScrapeFacebookNamespace {
+	/** Scrape Facebook - Profile (`GET /api/v1/scrape/facebook/profile`) */
+	profile: (query: PosttuPaths["GET /api/v1/scrape/facebook/profile"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/facebook/profile"]["response"]>;
+	/** Scrape Facebook - Profile Reels (`GET /api/v1/scrape/facebook/profile/reels`) */
+	profileReels: (query: PosttuPaths["GET /api/v1/scrape/facebook/profile/reels"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/facebook/profile/reels"]["response"]>;
+	/** Scrape Facebook - Profile Photos (`GET /api/v1/scrape/facebook/profile/photos`) */
+	profilePhotos: (query: PosttuPaths["GET /api/v1/scrape/facebook/profile/photos"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/facebook/profile/photos"]["response"]>;
+	/** Scrape Facebook - Profile Posts (`GET /api/v1/scrape/facebook/profile/posts`) */
+	profilePosts: (query?: PosttuPaths["GET /api/v1/scrape/facebook/profile/posts"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/facebook/profile/posts"]["response"]>;
+	/** Scrape Facebook - Profile Events (`GET /api/v1/scrape/facebook/profile/events`) */
+	profileEvents: (query: PosttuPaths["GET /api/v1/scrape/facebook/profile/events"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/facebook/profile/events"]["response"]>;
+	/** Scrape Facebook - Post (`GET /api/v1/scrape/facebook/post`) */
+	post: (query: PosttuPaths["GET /api/v1/scrape/facebook/post"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/facebook/post"]["response"]>;
+	/** Scrape Facebook - Transcript (`GET /api/v1/scrape/facebook/post/transcript`) */
+	postTranscript: (query: PosttuPaths["GET /api/v1/scrape/facebook/post/transcript"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/facebook/post/transcript"]["response"]>;
+	/** Scrape Facebook - Comments (`GET /api/v1/scrape/facebook/post/comments`) */
+	postComments: (query?: PosttuPaths["GET /api/v1/scrape/facebook/post/comments"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/facebook/post/comments"]["response"]>;
+	/** Scrape Facebook - Comment Replies (`GET /api/v1/scrape/facebook/post/comment/replies`) */
+	postCommentReplies: (query: PosttuPaths["GET /api/v1/scrape/facebook/post/comment/replies"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/facebook/post/comment/replies"]["response"]>;
+	/** Scrape Facebook - Facebook Group Posts (`GET /api/v1/scrape/facebook/group/posts`) */
+	groupPosts: (query?: PosttuPaths["GET /api/v1/scrape/facebook/group/posts"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/facebook/group/posts"]["response"]>;
+	/** Scrape Facebook Marketplace - Marketplace Location Search (`GET /api/v1/scrape/facebook/marketplace/location/search`) */
+	marketplaceLocationSearch: (query: PosttuPaths["GET /api/v1/scrape/facebook/marketplace/location/search"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/facebook/marketplace/location/search"]["response"]>;
+	/** Scrape Facebook Marketplace - Marketplace Search (`GET /api/v1/scrape/facebook/marketplace/search`) */
+	marketplaceSearch: (query: PosttuPaths["GET /api/v1/scrape/facebook/marketplace/search"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/facebook/marketplace/search"]["response"]>;
+	/** Scrape Facebook Marketplace - Marketplace Item (`GET /api/v1/scrape/facebook/marketplace/item`) */
+	marketplaceItem: (query?: PosttuPaths["GET /api/v1/scrape/facebook/marketplace/item"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/facebook/marketplace/item"]["response"]>;
+	/** Scrape Facebook Events - Search Events (`GET /api/v1/scrape/facebook/events/search`) */
+	eventsSearch: (query: PosttuPaths["GET /api/v1/scrape/facebook/events/search"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/facebook/events/search"]["response"]>;
+	/** Scrape Facebook Events - Events (`GET /api/v1/scrape/facebook/events`) */
+	events: (query: PosttuPaths["GET /api/v1/scrape/facebook/events"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/facebook/events"]["response"]>;
+	/** Scrape Facebook Events - Event Details (`GET /api/v1/scrape/facebook/event/details`) */
+	eventDetails: (query?: PosttuPaths["GET /api/v1/scrape/facebook/event/details"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/facebook/event/details"]["response"]>;
+	/** Scrape Facebook Ad Library - Ad Details (`GET /api/v1/scrape/facebook/adLibrary/ad`) */
+	adLibraryAd: (query?: PosttuPaths["GET /api/v1/scrape/facebook/adLibrary/ad"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/facebook/adLibrary/ad"]["response"]>;
+	/** Scrape Facebook Ad Library - Ad Transcript (`GET /api/v1/scrape/facebook/adLibrary/ad/transcript`) */
+	adLibraryAdTranscript: (query?: PosttuPaths["GET /api/v1/scrape/facebook/adLibrary/ad/transcript"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/facebook/adLibrary/ad/transcript"]["response"]>;
+	/** Scrape Facebook Ad Library - Search (`GET /api/v1/scrape/facebook/adLibrary/search/ads`) */
+	adLibrarySearchAds: (query: PosttuPaths["GET /api/v1/scrape/facebook/adLibrary/search/ads"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/facebook/adLibrary/search/ads"]["response"]>;
+	/** Scrape Facebook Ad Library - Company Ads (`GET /api/v1/scrape/facebook/adLibrary/company/ads`) */
+	adLibraryCompanyAds: (query?: PosttuPaths["GET /api/v1/scrape/facebook/adLibrary/company/ads"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/facebook/adLibrary/company/ads"]["response"]>;
+	/** Scrape Facebook Ad Library - Search for Companies (`GET /api/v1/scrape/facebook/adLibrary/search/companies`) */
+	adLibrarySearchCompanies: (query: PosttuPaths["GET /api/v1/scrape/facebook/adLibrary/search/companies"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/facebook/adLibrary/search/companies"]["response"]>;
+}
+
+export interface ScrapeGithubNamespace {
+	/** Scrape GitHub - User (`GET /api/v1/scrape/github/user`) */
+	user: (query?: PosttuPaths["GET /api/v1/scrape/github/user"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/github/user"]["response"]>;
+	/** Scrape GitHub - Repositories (`GET /api/v1/scrape/github/user/repositories`) */
+	userRepositories: (query?: PosttuPaths["GET /api/v1/scrape/github/user/repositories"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/github/user/repositories"]["response"]>;
+	/** Scrape GitHub - Pull Requests (`GET /api/v1/scrape/github/user/pull-requests`) */
+	userPullRequests: (query: PosttuPaths["GET /api/v1/scrape/github/user/pull-requests"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/github/user/pull-requests"]["response"]>;
+	/** Scrape GitHub - Activity (`GET /api/v1/scrape/github/user/activity`) */
+	userActivity: (query?: PosttuPaths["GET /api/v1/scrape/github/user/activity"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/github/user/activity"]["response"]>;
+	/** Scrape GitHub - Followers (`GET /api/v1/scrape/github/user/followers`) */
+	userFollowers: (query?: PosttuPaths["GET /api/v1/scrape/github/user/followers"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/github/user/followers"]["response"]>;
+	/** Scrape GitHub - Following (`GET /api/v1/scrape/github/user/following`) */
+	userFollowing: (query?: PosttuPaths["GET /api/v1/scrape/github/user/following"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/github/user/following"]["response"]>;
+	/** Scrape GitHub - Contributions (`GET /api/v1/scrape/github/user/contributions`) */
+	userContributions: (query?: PosttuPaths["GET /api/v1/scrape/github/user/contributions"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/github/user/contributions"]["response"]>;
+	/** Scrape GitHub - Repository (`GET /api/v1/scrape/github/repository`) */
+	repository: (query: PosttuPaths["GET /api/v1/scrape/github/repository"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/github/repository"]["response"]>;
+	/** Scrape GitHub - Trending Repositories (`GET /api/v1/scrape/github/trending/repositories`) */
+	trendingRepositories: (query?: PosttuPaths["GET /api/v1/scrape/github/trending/repositories"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/github/trending/repositories"]["response"]>;
+	/** Scrape GitHub - Trending Developers (`GET /api/v1/scrape/github/trending/developers`) */
+	trendingDevelopers: (query?: PosttuPaths["GET /api/v1/scrape/github/trending/developers"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/github/trending/developers"]["response"]>;
+}
+
+export interface ScrapeGoogleNamespace {
+	/** Scrape Google Ad Library - Company Ads (`GET /api/v1/scrape/google/company/ads`) */
+	companyAds: (query?: PosttuPaths["GET /api/v1/scrape/google/company/ads"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/google/company/ads"]["response"]>;
+	/** Scrape Google Ad Library - Ad Details (`GET /api/v1/scrape/google/ad`) */
+	ad: (query: PosttuPaths["GET /api/v1/scrape/google/ad"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/google/ad"]["response"]>;
+	/** Scrape Google Ad Library - Advertiser Search (`GET /api/v1/scrape/google/adLibrary/advertisers/search`) */
+	adLibraryAdvertisersSearch: (query: PosttuPaths["GET /api/v1/scrape/google/adLibrary/advertisers/search"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/google/adLibrary/advertisers/search"]["response"]>;
+	/** Scrape Google - Search (`GET /api/v1/scrape/google/search`) */
+	search: (query: PosttuPaths["GET /api/v1/scrape/google/search"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/google/search"]["response"]>;
+}
+
+export interface ScrapeInstagramNamespace {
+	/** Scrape Instagram - Profile (`GET /api/v1/scrape/instagram/profile`) */
+	profile: (query: PosttuPaths["GET /api/v1/scrape/instagram/profile"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/instagram/profile"]["response"]>;
+	/** Scrape Instagram - Basic Profile (`GET /api/v1/scrape/instagram/basic-profile`) */
+	basicProfile: (query?: PosttuPaths["GET /api/v1/scrape/instagram/basic-profile"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/instagram/basic-profile"]["response"]>;
+	/** Scrape Instagram - Posts (`GET /api/v1/scrape/instagram/user/posts`) */
+	userPosts: (query: PosttuPaths["GET /api/v1/scrape/instagram/user/posts"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/instagram/user/posts"]["response"]>;
+	/** Scrape Instagram - Reels (`GET /api/v1/scrape/instagram/user/reels`) */
+	userReels: (query?: PosttuPaths["GET /api/v1/scrape/instagram/user/reels"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/instagram/user/reels"]["response"]>;
+	/** Scrape Instagram - Post/Reel Info (`GET /api/v1/scrape/instagram/post`) */
+	post: (query: PosttuPaths["GET /api/v1/scrape/instagram/post"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/instagram/post"]["response"]>;
+	/** Scrape Instagram - Transcript (`GET /api/v1/scrape/instagram/media/transcript`) */
+	mediaTranscript: (query: PosttuPaths["GET /api/v1/scrape/instagram/media/transcript"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/instagram/media/transcript"]["response"]>;
+	/** Scrape Instagram - Search Hashtag Posts (`GET /api/v1/scrape/instagram/search/hashtag`) */
+	searchHashtag: (query: PosttuPaths["GET /api/v1/scrape/instagram/search/hashtag"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/instagram/search/hashtag"]["response"]>;
+	/** Scrape Instagram - Search Instagram Profiles (`GET /api/v1/scrape/instagram/search/profiles`) */
+	searchProfiles: (query: PosttuPaths["GET /api/v1/scrape/instagram/search/profiles"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/instagram/search/profiles"]["response"]>;
+	/** Scrape Instagram - Search Reels (`GET /api/v1/scrape/instagram/reels/search`) */
+	reelsSearch: (query: PosttuPaths["GET /api/v1/scrape/instagram/reels/search"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/instagram/reels/search"]["response"]>;
+	/** Scrape Instagram - Get Reels By Audio Id (`GET /api/v1/scrape/instagram/audio/reels`) */
+	audioReels: (query: PosttuPaths["GET /api/v1/scrape/instagram/audio/reels"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/instagram/audio/reels"]["response"]>;
+	/** Scrape Instagram - Trending Reels (`GET /api/v1/scrape/instagram/reels/trending`) */
+	reelsTrending: (options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/instagram/reels/trending"]["response"]>;
+	/** Scrape Instagram - Comments (`GET /api/v1/scrape/instagram/post/comments`) */
+	postComments: (query: PosttuPaths["GET /api/v1/scrape/instagram/post/comments"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/instagram/post/comments"]["response"]>;
+	/** Scrape Instagram - Story Highlights (`GET /api/v1/scrape/instagram/user/highlights`) */
+	userHighlights: (query?: PosttuPaths["GET /api/v1/scrape/instagram/user/highlights"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/instagram/user/highlights"]["response"]>;
+	/** Scrape Instagram - Highlights Details (`GET /api/v1/scrape/instagram/user/highlight/detail`) */
+	userHighlightDetail: (query?: PosttuPaths["GET /api/v1/scrape/instagram/user/highlight/detail"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/instagram/user/highlight/detail"]["response"]>;
+	/** Scrape Instagram - Embed HTML (`GET /api/v1/scrape/instagram/user/embed`) */
+	userEmbed: (query: PosttuPaths["GET /api/v1/scrape/instagram/user/embed"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/instagram/user/embed"]["response"]>;
+}
+
+export interface ScrapeKickNamespace {
+	/** Scrape Kick - Clip (`GET /api/v1/scrape/kick/clip`) */
+	clip: (query: PosttuPaths["GET /api/v1/scrape/kick/clip"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/kick/clip"]["response"]>;
+}
+
+export interface ScrapeKwaiNamespace {
+	/** Scrape Kwai - Profile (`GET /api/v1/scrape/kwai/profile`) */
+	profile: (query?: PosttuPaths["GET /api/v1/scrape/kwai/profile"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/kwai/profile"]["response"]>;
+	/** Scrape Kwai - User Posts (`GET /api/v1/scrape/kwai/user/posts`) */
+	userPosts: (query?: PosttuPaths["GET /api/v1/scrape/kwai/user/posts"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/kwai/user/posts"]["response"]>;
+	/** Scrape Kwai - Post (`GET /api/v1/scrape/kwai/post`) */
+	post: (query?: PosttuPaths["GET /api/v1/scrape/kwai/post"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/kwai/post"]["response"]>;
+}
+
+export interface ScrapeLinkedinNamespace {
+	/** Scrape LinkedIn - Person's Profile (`GET /api/v1/scrape/linkedin/profile`) */
+	profile: (query: PosttuPaths["GET /api/v1/scrape/linkedin/profile"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/linkedin/profile"]["response"]>;
+	/** Scrape LinkedIn - Company Page (`GET /api/v1/scrape/linkedin/company`) */
+	company: (query: PosttuPaths["GET /api/v1/scrape/linkedin/company"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/linkedin/company"]["response"]>;
+	/** Scrape LinkedIn - Company Posts (`GET /api/v1/scrape/linkedin/company/posts`) */
+	companyPosts: (query: PosttuPaths["GET /api/v1/scrape/linkedin/company/posts"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/linkedin/company/posts"]["response"]>;
+	/** Scrape LinkedIn - Search Posts (`GET /api/v1/scrape/linkedin/search/posts`) */
+	searchPosts: (query: PosttuPaths["GET /api/v1/scrape/linkedin/search/posts"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/linkedin/search/posts"]["response"]>;
+	/** Scrape LinkedIn - Post (`GET /api/v1/scrape/linkedin/post`) */
+	post: (query: PosttuPaths["GET /api/v1/scrape/linkedin/post"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/linkedin/post"]["response"]>;
+	/** Scrape LinkedIn - Post Transcript (`GET /api/v1/scrape/linkedin/post/transcript`) */
+	postTranscript: (query: PosttuPaths["GET /api/v1/scrape/linkedin/post/transcript"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/linkedin/post/transcript"]["response"]>;
+	/** Scrape LinkedIn Ad Library - Search Ads (`GET /api/v1/scrape/linkedin/ads/search`) */
+	adsSearch: (query?: PosttuPaths["GET /api/v1/scrape/linkedin/ads/search"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/linkedin/ads/search"]["response"]>;
+	/** Scrape LinkedIn Ad Library - Ad Details (`GET /api/v1/scrape/linkedin/ad`) */
+	ad: (query: PosttuPaths["GET /api/v1/scrape/linkedin/ad"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/linkedin/ad"]["response"]>;
+}
+
+export interface ScrapePinterestNamespace {
+	/** Scrape Pinterest - Search (`GET /api/v1/scrape/pinterest/search`) */
+	search: (query: PosttuPaths["GET /api/v1/scrape/pinterest/search"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/pinterest/search"]["response"]>;
+	/** Scrape Pinterest - Pin (`GET /api/v1/scrape/pinterest/pin`) */
+	pin: (query: PosttuPaths["GET /api/v1/scrape/pinterest/pin"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/pinterest/pin"]["response"]>;
+	/** Scrape Pinterest - User Boards (`GET /api/v1/scrape/pinterest/user/boards`) */
+	userBoards: (query: PosttuPaths["GET /api/v1/scrape/pinterest/user/boards"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/pinterest/user/boards"]["response"]>;
+	/** Scrape Pinterest - Board (`GET /api/v1/scrape/pinterest/board`) */
+	board: (query: PosttuPaths["GET /api/v1/scrape/pinterest/board"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/pinterest/board"]["response"]>;
+}
+
+export interface ScrapeRedditNamespace {
+	/** Scrape Reddit - Subreddit Details (`GET /api/v1/scrape/reddit/subreddit/details`) */
+	subredditDetails: (query?: PosttuPaths["GET /api/v1/scrape/reddit/subreddit/details"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/reddit/subreddit/details"]["response"]>;
+	/** Scrape Reddit - Subreddit Posts (`GET /api/v1/scrape/reddit/subreddit`) */
+	subreddit: (query: PosttuPaths["GET /api/v1/scrape/reddit/subreddit"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/reddit/subreddit"]["response"]>;
+	/** Scrape Reddit - Subreddit Search (`GET /api/v1/scrape/reddit/subreddit/search`) */
+	subredditSearch: (query: PosttuPaths["GET /api/v1/scrape/reddit/subreddit/search"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/reddit/subreddit/search"]["response"]>;
+	/** Scrape Reddit - Post Comments (`GET /api/v1/scrape/reddit/post/comments`) */
+	postComments: (query: PosttuPaths["GET /api/v1/scrape/reddit/post/comments"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/reddit/post/comments"]["response"]>;
+	/** Scrape Reddit - Post Transcript (`GET /api/v1/scrape/reddit/post/transcript`) */
+	postTranscript: (query: PosttuPaths["GET /api/v1/scrape/reddit/post/transcript"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/reddit/post/transcript"]["response"]>;
+	/** Scrape Reddit - Search (`GET /api/v1/scrape/reddit/search`) */
+	search: (query: PosttuPaths["GET /api/v1/scrape/reddit/search"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/reddit/search"]["response"]>;
+}
+
+export interface ScrapeRumbleNamespace {
+	/** Scrape Rumble - Search (`GET /api/v1/scrape/rumble/search`) */
+	search: (query: PosttuPaths["GET /api/v1/scrape/rumble/search"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/rumble/search"]["response"]>;
+	/** Scrape Rumble - Channel Videos (`GET /api/v1/scrape/rumble/channel/videos`) */
+	channelVideos: (query?: PosttuPaths["GET /api/v1/scrape/rumble/channel/videos"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/rumble/channel/videos"]["response"]>;
+	/** Scrape Rumble - Video (`GET /api/v1/scrape/rumble/video`) */
+	video: (query: PosttuPaths["GET /api/v1/scrape/rumble/video"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/rumble/video"]["response"]>;
+	/** Scrape Rumble - Transcript (`GET /api/v1/scrape/rumble/video/transcript`) */
+	videoTranscript: (query: PosttuPaths["GET /api/v1/scrape/rumble/video/transcript"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/rumble/video/transcript"]["response"]>;
+	/** Scrape Rumble - Comments (`GET /api/v1/scrape/rumble/video/comments`) */
+	videoComments: (query: PosttuPaths["GET /api/v1/scrape/rumble/video/comments"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/rumble/video/comments"]["response"]>;
+}
+
+export interface ScrapeSnapchatNamespace {
+	/** Scrape Snapchat - User Profile (`GET /api/v1/scrape/snapchat/profile`) */
+	profile: (query: PosttuPaths["GET /api/v1/scrape/snapchat/profile"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/snapchat/profile"]["response"]>;
+	/** Scrape Snapchat - Spotlight by Link (`GET /api/v1/scrape/snapchat/spotlight`) */
+	spotlight: (query: PosttuPaths["GET /api/v1/scrape/snapchat/spotlight"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/snapchat/spotlight"]["response"]>;
+	/** Scrape Snapchat - Spotlight Comments by Link (`GET /api/v1/scrape/snapchat/spotlight/comments`) */
+	spotlightComments: (query: PosttuPaths["GET /api/v1/scrape/snapchat/spotlight/comments"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/snapchat/spotlight/comments"]["response"]>;
+}
+
+export interface ScrapeSoundcloudNamespace {
+	/** Scrape SoundCloud - Artist (`GET /api/v1/scrape/soundcloud/artist`) */
+	artist: (query?: PosttuPaths["GET /api/v1/scrape/soundcloud/artist"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/soundcloud/artist"]["response"]>;
+	/** Scrape SoundCloud - Artist Tracks (`GET /api/v1/scrape/soundcloud/artist/tracks`) */
+	artistTracks: (query?: PosttuPaths["GET /api/v1/scrape/soundcloud/artist/tracks"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/soundcloud/artist/tracks"]["response"]>;
+	/** Scrape SoundCloud - Track (`GET /api/v1/scrape/soundcloud/track`) */
+	track: (query: PosttuPaths["GET /api/v1/scrape/soundcloud/track"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/soundcloud/track"]["response"]>;
+}
+
+export interface ScrapeSpotifyNamespace {
+	/** Scrape Spotify - Artist (`GET /api/v1/scrape/spotify/artist`) */
+	artist: (query?: PosttuPaths["GET /api/v1/scrape/spotify/artist"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/spotify/artist"]["response"]>;
+	/** Scrape Spotify - Track (`GET /api/v1/scrape/spotify/track`) */
+	track: (query?: PosttuPaths["GET /api/v1/scrape/spotify/track"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/spotify/track"]["response"]>;
+	/** Scrape Spotify - Album (`GET /api/v1/scrape/spotify/album`) */
+	album: (query?: PosttuPaths["GET /api/v1/scrape/spotify/album"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/spotify/album"]["response"]>;
+	/** Scrape Spotify - Search (`GET /api/v1/scrape/spotify/search`) */
+	search: (query: PosttuPaths["GET /api/v1/scrape/spotify/search"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/spotify/search"]["response"]>;
+	/** Scrape Spotify - Podcast (`GET /api/v1/scrape/spotify/podcast`) */
+	podcast: (query?: PosttuPaths["GET /api/v1/scrape/spotify/podcast"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/spotify/podcast"]["response"]>;
+	/** Scrape Spotify - Podcast Episodes (`GET /api/v1/scrape/spotify/podcast/episodes`) */
+	podcastEpisodes: (query?: PosttuPaths["GET /api/v1/scrape/spotify/podcast/episodes"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/spotify/podcast/episodes"]["response"]>;
+}
+
+export interface ScrapeThreadsNamespace {
+	/** Scrape Threads - Profile (`GET /api/v1/scrape/threads/profile`) */
+	profile: (query: PosttuPaths["GET /api/v1/scrape/threads/profile"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/threads/profile"]["response"]>;
+	/** Scrape Threads - Posts (`GET /api/v1/scrape/threads/user/posts`) */
+	userPosts: (query: PosttuPaths["GET /api/v1/scrape/threads/user/posts"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/threads/user/posts"]["response"]>;
+	/** Scrape Threads - Post (`GET /api/v1/scrape/threads/post`) */
+	post: (query: PosttuPaths["GET /api/v1/scrape/threads/post"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/threads/post"]["response"]>;
+	/** Scrape Threads - Search by Keyword (`GET /api/v1/scrape/threads/search`) */
+	search: (query: PosttuPaths["GET /api/v1/scrape/threads/search"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/threads/search"]["response"]>;
+	/** Scrape Threads - Search Users (`GET /api/v1/scrape/threads/search/users`) */
+	searchUsers: (query: PosttuPaths["GET /api/v1/scrape/threads/search/users"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/threads/search/users"]["response"]>;
+}
+
+export interface ScrapeTiktokNamespace {
+	/** Scrape TikTok - Profile (`GET /api/v1/scrape/tiktok/profile`) */
+	profile: (query?: PosttuPaths["GET /api/v1/scrape/tiktok/profile"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/tiktok/profile"]["response"]>;
+	/** Scrape TikTok - Profile Region (`GET /api/v1/scrape/tiktok/profile/region`) */
+	profileRegion: (query: PosttuPaths["GET /api/v1/scrape/tiktok/profile/region"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/tiktok/profile/region"]["response"]>;
+	/** Scrape TikTok - User's Audience Demographics (`GET /api/v1/scrape/tiktok/user/audience`) */
+	userAudience: (query: PosttuPaths["GET /api/v1/scrape/tiktok/user/audience"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/tiktok/user/audience"]["response"]>;
+	/** Scrape TikTok - Profile Videos (`GET /api/v1/scrape/tiktok/profile/videos`) */
+	profileVideos: (query: PosttuPaths["GET /api/v1/scrape/tiktok/profile/videos"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/tiktok/profile/videos"]["response"]>;
+	/** Scrape TikTok - Video Info (`GET /api/v1/scrape/tiktok/video`) */
+	video: (query: PosttuPaths["GET /api/v1/scrape/tiktok/video"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/tiktok/video"]["response"]>;
+	/** Scrape TikTok - Transcript (`GET /api/v1/scrape/tiktok/video/transcript`) */
+	videoTranscript: (query: PosttuPaths["GET /api/v1/scrape/tiktok/video/transcript"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/tiktok/video/transcript"]["response"]>;
+	/** Scrape TikTok - Live (`GET /api/v1/scrape/tiktok/user/live`) */
+	userLive: (query: PosttuPaths["GET /api/v1/scrape/tiktok/user/live"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/tiktok/user/live"]["response"]>;
+	/** Scrape TikTok - Live Info (`GET /api/v1/scrape/tiktok/live`) */
+	live: (query: PosttuPaths["GET /api/v1/scrape/tiktok/live"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/tiktok/live"]["response"]>;
+	/** Scrape TikTok - Comments (`GET /api/v1/scrape/tiktok/video/comments`) */
+	videoComments: (query: PosttuPaths["GET /api/v1/scrape/tiktok/video/comments"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/tiktok/video/comments"]["response"]>;
+	/** Scrape TikTok - Comment Replies (`GET /api/v1/scrape/tiktok/video/comment/replies`) */
+	videoCommentReplies: (query: PosttuPaths["GET /api/v1/scrape/tiktok/video/comment/replies"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/tiktok/video/comment/replies"]["response"]>;
+	/** Scrape TikTok - Following (`GET /api/v1/scrape/tiktok/user/following`) */
+	userFollowing: (query: PosttuPaths["GET /api/v1/scrape/tiktok/user/following"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/tiktok/user/following"]["response"]>;
+	/** Scrape TikTok - Followers (`GET /api/v1/scrape/tiktok/user/followers`) */
+	userFollowers: (query?: PosttuPaths["GET /api/v1/scrape/tiktok/user/followers"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/tiktok/user/followers"]["response"]>;
+	/** Scrape TikTok - Search Users (`GET /api/v1/scrape/tiktok/search/users`) */
+	searchUsers: (query: PosttuPaths["GET /api/v1/scrape/tiktok/search/users"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/tiktok/search/users"]["response"]>;
+	/** Scrape TikTok - Search Suggestions (`GET /api/v1/scrape/tiktok/search/suggestions`) */
+	searchSuggestions: (query: PosttuPaths["GET /api/v1/scrape/tiktok/search/suggestions"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/tiktok/search/suggestions"]["response"]>;
+	/** Scrape TikTok - Search by Hashtag (`GET /api/v1/scrape/tiktok/search/hashtag`) */
+	searchHashtag: (query: PosttuPaths["GET /api/v1/scrape/tiktok/search/hashtag"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/tiktok/search/hashtag"]["response"]>;
+	/** Scrape TikTok - Search by Keyword (`GET /api/v1/scrape/tiktok/search/keyword`) */
+	searchKeyword: (query: PosttuPaths["GET /api/v1/scrape/tiktok/search/keyword"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/tiktok/search/keyword"]["response"]>;
+	/** Scrape TikTok - Top Search (`GET /api/v1/scrape/tiktok/search/top`) */
+	searchTop: (query: PosttuPaths["GET /api/v1/scrape/tiktok/search/top"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/tiktok/search/top"]["response"]>;
+	/** Scrape TikTok - Get popular creators (`GET /api/v1/scrape/tiktok/creators/popular`) */
+	creatorsPopular: (query?: PosttuPaths["GET /api/v1/scrape/tiktok/creators/popular"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/tiktok/creators/popular"]["response"]>;
+	/** Scrape TikTok - Get Song Details (`GET /api/v1/scrape/tiktok/song`) */
+	song: (query: PosttuPaths["GET /api/v1/scrape/tiktok/song"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/tiktok/song"]["response"]>;
+	/** Scrape TikTok - TikToks using Song (`GET /api/v1/scrape/tiktok/song/videos`) */
+	songVideos: (query?: PosttuPaths["GET /api/v1/scrape/tiktok/song/videos"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/tiktok/song/videos"]["response"]>;
+	/** Scrape TikTok - Trending Feed (`GET /api/v1/scrape/tiktok/get-trending-feed`) */
+	getTrendingFeed: (query: PosttuPaths["GET /api/v1/scrape/tiktok/get-trending-feed"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/tiktok/get-trending-feed"]["response"]>;
+	/** Scrape TikTok Shop - Shop Search (`GET /api/v1/scrape/tiktok/shop/search`) */
+	shopSearch: (query: PosttuPaths["GET /api/v1/scrape/tiktok/shop/search"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/tiktok/shop/search"]["response"]>;
+	/** Scrape TikTok Shop - Shop Products (`GET /api/v1/scrape/tiktok/shop/products`) */
+	shopProducts: (query: PosttuPaths["GET /api/v1/scrape/tiktok/shop/products"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/tiktok/shop/products"]["response"]>;
+	/** Scrape TikTok Shop - Product Details (`GET /api/v1/scrape/tiktok/product`) */
+	product: (query: PosttuPaths["GET /api/v1/scrape/tiktok/product"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/tiktok/product"]["response"]>;
+	/** Scrape TikTok Shop - Product Reviews (`GET /api/v1/scrape/tiktok/shop/product/reviews`) */
+	shopProductReviews: (query?: PosttuPaths["GET /api/v1/scrape/tiktok/shop/product/reviews"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/tiktok/shop/product/reviews"]["response"]>;
+	/** Scrape TikTok Shop - User Showcase (`GET /api/v1/scrape/tiktok/user/showcase`) */
+	userShowcase: (query: PosttuPaths["GET /api/v1/scrape/tiktok/user/showcase"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/tiktok/user/showcase"]["response"]>;
+	/** Scrape TikTok Ad Library - Ad Library Search (`GET /api/v1/scrape/tiktok/ad-library/search`) */
+	adLibrarySearch: (query?: PosttuPaths["GET /api/v1/scrape/tiktok/ad-library/search"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/tiktok/ad-library/search"]["response"]>;
+	/** Scrape TikTok Ad Library - Ad Library Ad (`GET /api/v1/scrape/tiktok/ad-library/ad`) */
+	adLibraryAd: (query: PosttuPaths["GET /api/v1/scrape/tiktok/ad-library/ad"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/tiktok/ad-library/ad"]["response"]>;
+}
+
+export interface ScrapeTruthsocialNamespace {
+	/** Scrape Truth Social - Profile (`GET /api/v1/scrape/truthsocial/profile`) */
+	profile: (query: PosttuPaths["GET /api/v1/scrape/truthsocial/profile"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/truthsocial/profile"]["response"]>;
+	/** Scrape Truth Social - User Posts (`GET /api/v1/scrape/truthsocial/user/posts`) */
+	userPosts: (query?: PosttuPaths["GET /api/v1/scrape/truthsocial/user/posts"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/truthsocial/user/posts"]["response"]>;
+	/** Scrape Truth Social - Post (`GET /api/v1/scrape/truthsocial/post`) */
+	post: (query: PosttuPaths["GET /api/v1/scrape/truthsocial/post"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/truthsocial/post"]["response"]>;
+}
+
+export interface ScrapeTwitchNamespace {
+	/** Scrape Twitch - Profile (`GET /api/v1/scrape/twitch/profile`) */
+	profile: (query: PosttuPaths["GET /api/v1/scrape/twitch/profile"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/twitch/profile"]["response"]>;
+	/** Scrape Twitch - User Videos (`GET /api/v1/scrape/twitch/user/videos`) */
+	userVideos: (query: PosttuPaths["GET /api/v1/scrape/twitch/user/videos"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/twitch/user/videos"]["response"]>;
+	/** Scrape Twitch - User Schedule (`GET /api/v1/scrape/twitch/user/schedule`) */
+	userSchedule: (query: PosttuPaths["GET /api/v1/scrape/twitch/user/schedule"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/twitch/user/schedule"]["response"]>;
+	/** Scrape Twitch - Clip (`GET /api/v1/scrape/twitch/clip`) */
+	clip: (query: PosttuPaths["GET /api/v1/scrape/twitch/clip"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/twitch/clip"]["response"]>;
+}
+
+export interface ScrapeTwitterNamespace {
+	/** Scrape Twitter - Profile (`GET /api/v1/scrape/twitter/profile`) */
+	profile: (query: PosttuPaths["GET /api/v1/scrape/twitter/profile"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/twitter/profile"]["response"]>;
+	/** Scrape Twitter - User Tweets (`GET /api/v1/scrape/twitter/user-tweets`) */
+	userTweets: (query: PosttuPaths["GET /api/v1/scrape/twitter/user-tweets"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/twitter/user-tweets"]["response"]>;
+	/** Scrape Twitter - Tweet Details (`GET /api/v1/scrape/twitter/tweet`) */
+	tweet: (query: PosttuPaths["GET /api/v1/scrape/twitter/tweet"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/twitter/tweet"]["response"]>;
+	/** Scrape Twitter - Transcript (`GET /api/v1/scrape/twitter/tweet/transcript`) */
+	tweetTranscript: (query: PosttuPaths["GET /api/v1/scrape/twitter/tweet/transcript"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/twitter/tweet/transcript"]["response"]>;
+	/** Scrape Twitter - Community (`GET /api/v1/scrape/twitter/community`) */
+	community: (query: PosttuPaths["GET /api/v1/scrape/twitter/community"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/twitter/community"]["response"]>;
+	/** Scrape Twitter - Community Tweets (`GET /api/v1/scrape/twitter/community/tweets`) */
+	communityTweets: (query: PosttuPaths["GET /api/v1/scrape/twitter/community/tweets"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/twitter/community/tweets"]["response"]>;
+}
+
+export interface ScrapeYoutubeNamespace {
+	/** Scrape YouTube - Channel Details (`GET /api/v1/scrape/youtube/channel`) */
+	channel: (query?: PosttuPaths["GET /api/v1/scrape/youtube/channel"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/youtube/channel"]["response"]>;
+	/** Scrape YouTube - Channel Videos (`GET /api/v1/scrape/youtube/channel-videos`) */
+	channelVideos: (query?: PosttuPaths["GET /api/v1/scrape/youtube/channel-videos"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/youtube/channel-videos"]["response"]>;
+	/** Scrape YouTube - Channel Playlists (`GET /api/v1/scrape/youtube/channel/playlists`) */
+	channelPlaylists: (query?: PosttuPaths["GET /api/v1/scrape/youtube/channel/playlists"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/youtube/channel/playlists"]["response"]>;
+	/** Scrape YouTube - Channel Lives (`GET /api/v1/scrape/youtube/channel/lives`) */
+	channelLives: (query?: PosttuPaths["GET /api/v1/scrape/youtube/channel/lives"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/youtube/channel/lives"]["response"]>;
+	/** Scrape YouTube - Channel Community Posts (`GET /api/v1/scrape/youtube/channel/community-posts`) */
+	channelCommunityPosts: (query?: PosttuPaths["GET /api/v1/scrape/youtube/channel/community-posts"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/youtube/channel/community-posts"]["response"]>;
+	/** Scrape YouTube - Channel Shorts (`GET /api/v1/scrape/youtube/channel/shorts`) */
+	channelShorts: (query?: PosttuPaths["GET /api/v1/scrape/youtube/channel/shorts"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/youtube/channel/shorts"]["response"]>;
+	/** Scrape YouTube - Video/Short Details (`GET /api/v1/scrape/youtube/video`) */
+	video: (query: PosttuPaths["GET /api/v1/scrape/youtube/video"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/youtube/video"]["response"]>;
+	/** Scrape YouTube - Transcript (`GET /api/v1/scrape/youtube/video/transcript`) */
+	videoTranscript: (query: PosttuPaths["GET /api/v1/scrape/youtube/video/transcript"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/youtube/video/transcript"]["response"]>;
+	/** Scrape YouTube - Video Sponsors (`GET /api/v1/scrape/youtube/video/sponsors`) */
+	videoSponsors: (query: PosttuPaths["GET /api/v1/scrape/youtube/video/sponsors"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/youtube/video/sponsors"]["response"]>;
+	/** Scrape YouTube - Search (`GET /api/v1/scrape/youtube/search`) */
+	search: (query: PosttuPaths["GET /api/v1/scrape/youtube/search"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/youtube/search"]["response"]>;
+	/** Scrape YouTube - Search by Hashtag (`GET /api/v1/scrape/youtube/search/hashtag`) */
+	searchHashtag: (query: PosttuPaths["GET /api/v1/scrape/youtube/search/hashtag"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/youtube/search/hashtag"]["response"]>;
+	/** Scrape YouTube - Comments (`GET /api/v1/scrape/youtube/video/comments`) */
+	videoComments: (query: PosttuPaths["GET /api/v1/scrape/youtube/video/comments"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/youtube/video/comments"]["response"]>;
+	/** Scrape YouTube - Comment Replies (`GET /api/v1/scrape/youtube/video/comment/replies`) */
+	videoCommentReplies: (query: PosttuPaths["GET /api/v1/scrape/youtube/video/comment/replies"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/youtube/video/comment/replies"]["response"]>;
+	/** Scrape YouTube - Trending Shorts (`GET /api/v1/scrape/youtube/shorts/trending`) */
+	shortsTrending: (options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/youtube/shorts/trending"]["response"]>;
+	/** Scrape YouTube - Playlist (`GET /api/v1/scrape/youtube/playlist`) */
+	playlist: (query: PosttuPaths["GET /api/v1/scrape/youtube/playlist"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/youtube/playlist"]["response"]>;
+	/** Scrape YouTube - Community Post Details (`GET /api/v1/scrape/youtube/community-post`) */
+	communityPost: (query: PosttuPaths["GET /api/v1/scrape/youtube/community-post"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/youtube/community-post"]["response"]>;
+}
+
+export interface ScrapeNamespace {
+	amazon: ScrapeAmazonNamespace;
+	appleMusic: ScrapeAppleMusicNamespace;
+	bluesky: ScrapeBlueskyNamespace;
+	facebook: ScrapeFacebookNamespace;
+	github: ScrapeGithubNamespace;
+	google: ScrapeGoogleNamespace;
+	instagram: ScrapeInstagramNamespace;
+	kick: ScrapeKickNamespace;
+	kwai: ScrapeKwaiNamespace;
+	linkedin: ScrapeLinkedinNamespace;
+	pinterest: ScrapePinterestNamespace;
+	reddit: ScrapeRedditNamespace;
+	rumble: ScrapeRumbleNamespace;
+	snapchat: ScrapeSnapchatNamespace;
+	soundcloud: ScrapeSoundcloudNamespace;
+	spotify: ScrapeSpotifyNamespace;
+	threads: ScrapeThreadsNamespace;
+	tiktok: ScrapeTiktokNamespace;
+	truthsocial: ScrapeTruthsocialNamespace;
+	twitch: ScrapeTwitchNamespace;
+	twitter: ScrapeTwitterNamespace;
+	youtube: ScrapeYoutubeNamespace;
+	/** Scrape Linktree - Linktree page (`GET /api/v1/scrape/linktree`) */
+	linktree: (query: PosttuPaths["GET /api/v1/scrape/linktree"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/linktree"]["response"]>;
+	/** Scrape Komi - Komi page (`GET /api/v1/scrape/komi`) */
+	komi: (query: PosttuPaths["GET /api/v1/scrape/komi"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/komi"]["response"]>;
+	/** Scrape Pillar - Pillar page (`GET /api/v1/scrape/pillar`) */
+	pillar: (query: PosttuPaths["GET /api/v1/scrape/pillar"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/pillar"]["response"]>;
+	/** Scrape Linkbio - Linkbio page (`GET /api/v1/scrape/linkbio`) */
+	linkbio: (query: PosttuPaths["GET /api/v1/scrape/linkbio"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/linkbio"]["response"]>;
+	/** Scrape Linkme - Profile (`GET /api/v1/scrape/linkme`) */
+	linkme: (query: PosttuPaths["GET /api/v1/scrape/linkme"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/scrape/linkme"]["response"]>;
+}
+
+export interface PosttuNamespaces {
+	posts: PostsNamespace;
+	calendar: CalendarNamespace;
+	media: MediaNamespace;
+	tags: TagsNamespace;
+	inbox: InboxNamespace;
+	listening: ListeningNamespace;
+	workflows: WorkflowsNamespace;
+	profile: ProfileNamespace;
+	onlyfans: OnlyfansNamespace;
+	fansly: FanslyNamespace;
+	fanvue: FanvueNamespace;
+	twitter: TwitterNamespace;
+	instagram: InstagramNamespace;
+	linkedin: LinkedinNamespace;
+	tiktok: TiktokNamespace;
+	youtube: YoutubeNamespace;
+	threads: ThreadsNamespace;
+	bluesky: BlueskyNamespace;
+	facebook: FacebookNamespace;
+	pinterest: PinterestNamespace;
+	reddit: RedditNamespace;
+	snapchat: SnapchatNamespace;
+	mastodon: MastodonNamespace;
+	googleBusiness: GoogleBusinessNamespace;
+	redgifs: RedgifsNamespace;
+	scrape: ScrapeNamespace;
+}
+
+export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespaces {
+	return {
+		posts: {
+			list: (body, options) => exec({ method: "POST", path: "/api/v1/posts", body: body ?? {}, options }),
+			create: (body, options) => exec({ method: "POST", path: "/api/v1/posts/create", body, options }),
+			get: (id, options) => exec({ method: "GET", path: "/api/v1/posts/{id}", params: { id }, options }),
+			update: (id, body, options) => exec({ method: "PATCH", path: "/api/v1/posts/{id}", params: { id }, body: body ?? {}, options }),
+			delete: (id, options) => exec({ method: "DELETE", path: "/api/v1/posts/{id}", params: { id }, options }),
+			updatePost: (body, options) => exec({ method: "POST", path: "/api/v1/posts/update", body, options }),
+			approve: (body, options) => exec({ method: "POST", path: "/api/v1/posts/approve", body, options }),
+			reject: (body, options) => exec({ method: "POST", path: "/api/v1/posts/reject", body, options }),
+			draft: (body, options) => exec({ method: "PATCH", path: "/api/v1/posts/draft", body, options }),
+			bulk: (body, options) => exec({ method: "POST", path: "/api/v1/posts/bulk", body, options }),
+			bulkStatus: (query, options) => exec({ method: "GET", path: "/api/v1/posts/bulk/status", query, options }),
+		},
+		calendar: {
+			list: (body, options) => exec({ method: "POST", path: "/api/v1/calendar", body: body ?? {}, options }),
+		},
+		media: {
+			finalize: (body, options) => exec({ method: "POST", path: "/api/v1/media/finalize", body, options }),
+		},
+		tags: {
+			list: (query, options) => exec({ method: "GET", path: "/api/v1/tags", query, options }),
+			create: (body, options) => exec({ method: "POST", path: "/api/v1/tags", body, options }),
+			update: (id, body, options) => exec({ method: "PATCH", path: "/api/v1/tags/{id}", params: { id }, body, options }),
+			delete: (id, options) => exec({ method: "DELETE", path: "/api/v1/tags/{id}", params: { id }, options }),
+			updateItem: (body, options) => exec({ method: "PATCH", path: "/api/v1/tags/item", body, options }),
+		},
+		inbox: {
+			list: (query, options) => exec({ method: "GET", path: "/api/v1/inbox", query, options }),
+			markRead: (body, options) => exec({ method: "PATCH", path: "/api/v1/inbox/mark-read", body, options }),
+			updatePin: (body, options) => exec({ method: "PATCH", path: "/api/v1/inbox/update-pin", body, options }),
+			updatePriority: (body, options) => exec({ method: "PATCH", path: "/api/v1/inbox/update-priority", body, options }),
+			updateArchived: (body, options) => exec({ method: "PATCH", path: "/api/v1/inbox/update-archived", body, options }),
+			sendComment: (body, options) => exec({ method: "POST", path: "/api/v1/inbox/send-comment", body, options }),
+			sendMessage: (body, options) => exec({ method: "POST", path: "/api/v1/inbox/send-message", body, options }),
+			sendMassMessage: (body, options) => exec({ method: "POST", path: "/api/v1/inbox/send-mass-message", body, options }),
+			messageHistory: (body, options) => exec({ method: "POST", path: "/api/v1/inbox/message-history", body, options }),
+			deleteItem: (body, options) => exec({ method: "POST", path: "/api/v1/inbox/delete-item", body, options }),
+			hideItem: (body, options) => exec({ method: "POST", path: "/api/v1/inbox/hide-item", body, options }),
+			reportItem: (body, options) => exec({ method: "POST", path: "/api/v1/inbox/report-item", body, options }),
+			likeItem: (body, options) => exec({ method: "POST", path: "/api/v1/inbox/like-item", body: body ?? {}, options }),
+			unlikeItem: (body, options) => exec({ method: "POST", path: "/api/v1/inbox/unlike-item", body: body ?? {}, options }),
+		},
+		listening: {
+			listKeywords: (options) => exec({ method: "GET", path: "/api/v1/inbox/listening/keywords", options }),
+			createKeyword: (body, options) => exec({ method: "POST", path: "/api/v1/inbox/listening/keywords", body, options }),
+			getKeyword: (id, options) => exec({ method: "GET", path: "/api/v1/inbox/listening/keywords/{id}", params: { id }, options }),
+			updateKeyword: (id, body, options) => exec({ method: "PATCH", path: "/api/v1/inbox/listening/keywords/{id}", params: { id }, body: body ?? {}, options }),
+			deleteKeyword: (id, options) => exec({ method: "DELETE", path: "/api/v1/inbox/listening/keywords/{id}", params: { id }, options }),
+			analytics: (query, options) => exec({ method: "GET", path: "/api/v1/inbox/listening/analytics", query, options }),
+		},
+		workflows: {
+			listPieces: (query, options) => exec({ method: "GET", path: "/api/v1/workflow/pieces", query, options }),
+			getPiece: (pieceName, options) => exec({ method: "GET", path: "/api/v1/workflow/pieces/{pieceName}", params: { pieceName }, options }),
+			listConnections: (query, options) => exec({ method: "GET", path: "/api/v1/workflow/connections", query, options }),
+			list: (query, options) => exec({ method: "GET", path: "/api/v1/workflow", query, options }),
+			create: (body, options) => exec({ method: "POST", path: "/api/v1/workflow", body, options }),
+			get: (id, options) => exec({ method: "GET", path: "/api/v1/workflow/{id}", params: { id }, options }),
+			update: (id, body, options) => exec({ method: "PATCH", path: "/api/v1/workflow/{id}", params: { id }, body, options }),
+			delete: (id, options) => exec({ method: "DELETE", path: "/api/v1/workflow/{id}", params: { id }, options }),
+			publish: (id, body, options) => exec({ method: "POST", path: "/api/v1/workflow/{id}/publish", params: { id }, body: body ?? {}, options }),
+			setActive: (id, body, options) => exec({ method: "POST", path: "/api/v1/workflow/{id}/active", params: { id }, body, options }),
+			getWebhook: (id, options) => exec({ method: "GET", path: "/api/v1/workflow/{id}/webhook", params: { id }, options }),
+			trigger: (id, body, options) => exec({ method: "POST", path: "/api/v1/workflow/{id}/trigger", params: { id }, body, options }),
+			addStep: (id, body, options) => exec({ method: "POST", path: "/api/v1/workflow/{id}/step", params: { id }, body, options }),
+			deleteStep: (id, stepId, options) => exec({ method: "DELETE", path: "/api/v1/workflow/{id}/step/{stepId}", params: { id, stepId }, options }),
+			test: (id, body, options) => exec({ method: "POST", path: "/api/v1/workflow/{id}/test", params: { id }, body, options }),
+			listRuns: (id, query, options) => exec({ method: "GET", path: "/api/v1/workflow/{id}/runs", params: { id }, query, options }),
+			getRun: (runId, options) => exec({ method: "GET", path: "/api/v1/workflow/runs/{runId}", params: { runId }, options }),
+			cancelRun: (runId, options) => exec({ method: "POST", path: "/api/v1/workflow/runs/{runId}/cancel", params: { runId }, options }),
+		},
+		profile: {
+			overview: (body, options) => exec({ method: "POST", path: "/api/v1/profile/overview", body, options }),
+		},
+		onlyfans: {
+			me: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/me", body, options }),
+			vault: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/vault", body, options }),
+			vaultAlbum: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/vault/album", body, options }),
+			lists: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/lists", body, options }),
+			listUsers: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/list/users", body, options }),
+			chatUsers: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/chat/users", body, options }),
+			accountMe: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/account/me", body, options }),
+			subscribersCount: (query, options) => exec({ method: "GET", path: "/api/v1/onlyfans/subscribers/count", query, options }),
+			postsGet: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/posts/get", body, options }),
+			postsUpdate: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/posts/update", body, options }),
+			postsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/posts/delete", body, options }),
+			mediaGet: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/media/get", body, options }),
+			vaultFolders: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/vault/folders", body, options }),
+			conversations: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/conversations", body, options }),
+			conversationsInbox: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/conversations/inbox", body, options }),
+			conversationsMessages: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/conversations/messages", body, options }),
+			conversationsUsers: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/conversations/users", body, options }),
+			conversationsMessageSend: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/conversations/message/send", body, options }),
+			broadcasts: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/broadcasts", body, options }),
+			listsMembers: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/lists/members", body, options }),
+			listsMembersAdd: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/lists/members/add", body, options }),
+			listsMembersRemove: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/lists/members/remove", body, options }),
+			fansUpdate: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/fans/update", body, options }),
+			fansBlocked: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/fans/blocked", body, options }),
+			fansRestricted: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/fans/restricted", body, options }),
+			fansBlock: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/fans/block", body, options }),
+			fansRestrict: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/fans/restrict", body, options }),
+			subscriptions: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/subscriptions", body, options }),
+		},
+		fansly: {
+			accountPermissions: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/account/permissions", body: body ?? {}, options }),
+			accountMe: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/account/me", body, options }),
+			tipGoals: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/tip-goals", body, options }),
+			tipGoalsCreate: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/tip-goals/create", body, options }),
+			fansBlock: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/fans/block", body, options }),
+			fansUnblock: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/fans/unblock", body, options }),
+			fansMute: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/fans/mute", body, options }),
+			fansUnmute: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/fans/unmute", body, options }),
+			fansVip: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/fans/vip", body, options }),
+			fansUnvip: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/fans/unvip", body, options }),
+			fansReport: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/fans/report", body, options }),
+			followers: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/followers", body, options }),
+			postsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/posts/delete", body, options }),
+			postsList: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/posts/list", body, options }),
+			postsCommentsCreate: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/posts/comments/create", body, options }),
+			postsCommentsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/posts/comments/delete", body, options }),
+			postsEdit: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/posts/edit", body, options }),
+			postsReplyCreate: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/posts/reply/create", body, options }),
+			postsSchedule: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/posts/schedule", body, options }),
+			postsScheduledList: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/posts/scheduled/list", body, options }),
+			postsScheduledCancel: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/posts/scheduled/cancel", body, options }),
+			postsTimelineHome: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/posts/timeline/home", body, options }),
+			postsTimelineList: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/posts/timeline/list", body, options }),
+			postsLike: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/posts/like", body, options }),
+			postsUnlike: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/posts/unlike", body, options }),
+			vault: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/vault", body, options }),
+			vaultFolders: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/vault/folders", body, options }),
+			mediaGet: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/media/get", body, options }),
+			mediaDelete: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/media/delete", body, options }),
+			vaultFoldersCreate: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/vault/folders/create", body, options }),
+			walls: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/walls", body, options }),
+			wallsCreate: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/walls/create", body, options }),
+			wallsOrder: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/walls/order", body, options }),
+			wallsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/walls/delete", body, options }),
+			wallsPostsAdd: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/walls/posts/add", body, options }),
+			wallsPostsRemove: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/walls/posts/remove", body, options }),
+			conversationsUnreadCount: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/conversations/unread-count", body, options }),
+			conversationsMessagesAck: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/conversations/messages/ack", body, options }),
+			conversationsMessages: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/conversations/messages", body, options }),
+			conversationsMessage: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/conversations/message", body, options }),
+			conversationsTyping: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/conversations/typing", body, options }),
+			conversationsMessageSend: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/conversations/message/send", body, options }),
+			conversationsMessageDelete: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/conversations/message/delete", body, options }),
+			conversationsMessageGet: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/conversations/message/get", body, options }),
+			conversationsMessagesBatch: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/conversations/messages/batch", body, options }),
+			conversationsMessageUnlock: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/conversations/message/unlock", body, options }),
+			conversationsMessageLike: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/conversations/message/like", body, options }),
+			conversationsMessageUnlike: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/conversations/message/unlike", body, options }),
+			conversationsTypingAnnounce: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/conversations/typing/announce", body, options }),
+			broadcastsList: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/broadcasts/list", body, options }),
+			broadcastsUpdate: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/broadcasts/update", body, options }),
+			broadcastsCancel: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/broadcasts/cancel", body, options }),
+			subscribers: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/subscribers", body, options }),
+			subscribersDetails: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/subscribers/details", body, options }),
+			subscribersUpdate: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/subscribers/update", body, options }),
+			fansNotesCreate: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/fans/notes/create", body, options }),
+			fansNotesDelete: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/fans/notes/delete", body, options }),
+			listsMembersAdd: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/lists/members/add", body, options }),
+			listsMembersRemove: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/lists/members/remove", body, options }),
+			subscriptionsActive: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/subscriptions/active", body, options }),
+			subscribersLists: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/subscribers/lists", body, options }),
+			subscriptionsTiers: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/subscriptions/tiers", body, options }),
+			subscriptionsTiersCreate: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/subscriptions/tiers/create", body, options }),
+			subscriptionsTiersEdit: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/subscriptions/tiers/edit", body, options }),
+			subscriptionsTiersDelete: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/subscriptions/tiers/delete", body, options }),
+			wallet: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/wallet", body, options }),
+			walletList: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/wallet/list", body, options }),
+			walletTransactions: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/wallet/transactions", body, options }),
+			walletRefund: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/wallet/refund", body, options }),
+			earningsSummary: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/earnings/summary", body, options }),
+			earningsTransactions: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/earnings/transactions", body, options }),
+			earningsStats: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/earnings/stats", body, options }),
+			earningsStatsMonthly: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/earnings/stats/monthly", body, options }),
+			analytics: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/analytics", body, options }),
+			analyticsMediaOffer: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/analytics/media-offer", body, options }),
+			analyticsMediaOfferNew: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/analytics/media-offer/new", body, options }),
+			analyticsBroadcast: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/analytics/broadcast", body, options }),
+			analyticsMedia: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/analytics/media", body, options }),
+			lists: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/lists", body, options }),
+			listsCreate: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/lists/create", body, options }),
+			fansSearch: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/fans/search", body, options }),
+			fansSearchAccount: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/fans/search/account", body, options }),
+		},
+		fanvue: {
+			accountMe: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/account/me", body, options }),
+			accountOverview: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/account/overview", body, options }),
+			account: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/account", body, options }),
+			accountHealth: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/account/health", body, options }),
+			accountWarnings: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/account/warnings", body, options }),
+			accountMediaFlagged: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/account/media/flagged", body, options }),
+			fansBlock: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/fans/block", body, options }),
+			fansUnblock: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/fans/unblock", body, options }),
+			fansMute: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/fans/mute", body, options }),
+			fansUnmute: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/fans/unmute", body, options }),
+			subscriptionsPrice: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/subscriptions/price", body, options }),
+			conversationsUnreadCount: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/conversations/unread-count", body, options }),
+			accountNotifications: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/account/notifications", body, options }),
+			subscribers: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/subscribers", body, options }),
+			subscribersGet: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/subscribers/get", body, options }),
+			followers: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/followers", body, options }),
+			subscribersOnline: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/subscribers/online", body, options }),
+			fansBlocked: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/fans/blocked", body, options }),
+			postsCreate: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/posts/create", body, options }),
+			postsCommentsCreate: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/posts/comments/create", body, options }),
+			postsCommentsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/posts/comments/delete", body, options }),
+			postsList: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/posts/list", body, options }),
+			postsGet: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/posts/get", body, options }),
+			postsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/posts/delete", body, options }),
+			postsUpdate: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/posts/update", body, options }),
+			postsPin: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/posts/pin", body, options }),
+			postsUnpin: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/posts/unpin", body, options }),
+			postsRepost: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/posts/repost", body, options }),
+			postsComments: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/posts/comments", body, options }),
+			postsLikes: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/posts/likes", body, options }),
+			postsTips: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/posts/tips", body, options }),
+			conversationsList: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/conversations/list", body, options }),
+			conversationsMessages: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/conversations/messages", body, options }),
+			conversationsMessageSend: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/conversations/message/send", body, options }),
+			conversationsRead: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/conversations/read", body, options }),
+			conversationsUnread: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/conversations/unread", body, options }),
+			conversationsCreate: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/conversations/create", body, options }),
+			conversationsGet: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/conversations/get", body, options }),
+			conversationsMessageGet: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/conversations/message/get", body, options }),
+			conversationsMessageDelete: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/conversations/message/delete", body, options }),
+			conversationsMessagesBatch: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/conversations/messages/batch", body, options }),
+			conversationsMessageMedia: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/conversations/message/media", body, options }),
+			conversationsMedia: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/conversations/media", body, options }),
+			conversationsMessagesStatuses: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/conversations/messages/statuses", body, options }),
+			conversationsTyping: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/conversations/typing", body, options }),
+			broadcastsSend: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/broadcasts/send", body, options }),
+			broadcastsList: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/broadcasts/list", body, options }),
+			broadcastsUpdate: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/broadcasts/update", body, options }),
+			broadcastsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/broadcasts/delete", body, options }),
+			earnings: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/earnings", body, options }),
+			earningsPercentile: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/earnings/percentile", body, options }),
+			fansBulk: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/fans/bulk", body, options }),
+			fansBatch: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/fans/batch", body, options }),
+			fansProfilesBatch: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/fans/profiles/batch", body, options }),
+			fansRetention: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/fans/retention", body, options }),
+			earningsSpending: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/earnings/spending", body, options }),
+			subscribersInsights: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/subscribers/insights", body, options }),
+			subscribersTopSpenders: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/subscribers/top-spenders", body, options }),
+			subscribersUnsubscribeReasons: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/subscribers/unsubscribe-reasons", body, options }),
+			earningsSummary: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/earnings/summary", body, options }),
+			fansInsights: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/fans/insights", body, options }),
+			templatesCreate: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/templates/create", body, options }),
+			templatesGet: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/templates/get", body, options }),
+			templatesList: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/templates/list", body, options }),
+			templatesDelete: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/templates/delete", body, options }),
+			templatesFolders: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/templates/folders", body, options }),
+			automations: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/automations", body, options }),
+			automationsUpsert: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/automations/upsert", body, options }),
+			automationsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/automations/delete", body, options }),
+			listsCreate: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/lists/create", body, options }),
+			lists: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/lists", body, options }),
+			listsUpdate: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/lists/update", body, options }),
+			listsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/lists/delete", body, options }),
+			listsMembers: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/lists/members", body, options }),
+			listsMembersAdd: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/lists/members/add", body, options }),
+			listsMembersRemove: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/lists/members/remove", body, options }),
+			listsSmart: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/lists/smart", body, options }),
+			listsSmartMembers: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/lists/smart/members", body, options }),
+			mediaGet: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/media/get", body, options }),
+			mediaDelete: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/media/delete", body, options }),
+			mediaUpdate: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/media/update", body, options }),
+			mediaEntitled: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/media/entitled", body, options }),
+			mediaGrant: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/media/grant", body, options }),
+			mediaUploadSessionsCreate: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/media/upload-sessions/create", body, options }),
+			mediaUploadSessionsComplete: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/media/upload-sessions/complete", body, options }),
+			mediaUploadSessionsPartUrl: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/media/upload-sessions/part-url", body, options }),
+			mediaLinksCreate: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/media/links/create", body, options }),
+			mediaLinks: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/media/links", body, options }),
+			mediaLinksDelete: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/media/links/delete", body, options }),
+			mediaLinksPurchaseStatus: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/media/links/purchase-status", body, options }),
+			vault: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/vault", body, options }),
+			vaultMedia: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/vault/media", body, options }),
+			vaultMediaBulk: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/vault/media/bulk", body, options }),
+			vaultFoldersCreate: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/vault/folders/create", body, options }),
+			vaultFoldersGet: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/vault/folders/get", body, options }),
+			vaultFoldersRename: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/vault/folders/rename", body, options }),
+			vaultFoldersDelete: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/vault/folders/delete", body, options }),
+			vaultFoldersMediaAttach: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/vault/folders/media/attach", body, options }),
+			vaultFoldersMediaDetach: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/vault/folders/media/detach", body, options }),
+			vaultFoldersMediaUpdate: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/vault/folders/media/update", body, options }),
+			collections: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/collections", body, options }),
+			collectionsCreate: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/collections/create", body, options }),
+			collectionsRename: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/collections/rename", body, options }),
+			collectionsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/collections/delete", body, options }),
+		},
+		twitter: {
+			accountMe: (body, options) => exec({ method: "POST", path: "/api/v1/twitter/account/me", body, options }),
+			profile: (body, options) => exec({ method: "POST", path: "/api/v1/twitter/profile", body, options }),
+			conversations: (body, options) => exec({ method: "POST", path: "/api/v1/twitter/conversations", body, options }),
+			conversationsMessages: (body, options) => exec({ method: "POST", path: "/api/v1/twitter/conversations/messages", body, options }),
+			conversationsMessageSend: (body, options) => exec({ method: "POST", path: "/api/v1/twitter/conversations/message/send", body, options }),
+			conversationsByUser: (body, options) => exec({ method: "POST", path: "/api/v1/twitter/conversations/by-user", body, options }),
+			postsGet: (body, options) => exec({ method: "POST", path: "/api/v1/twitter/posts/get", body, options }),
+			postsList: (body, options) => exec({ method: "POST", path: "/api/v1/twitter/posts/list", body, options }),
+			postsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/twitter/posts/delete", body, options }),
+			postsCommentsCreate: (body, options) => exec({ method: "POST", path: "/api/v1/twitter/posts/comments/create", body, options }),
+			postsCommentsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/twitter/posts/comments/delete", body, options }),
+			postsLike: (body, options) => exec({ method: "POST", path: "/api/v1/twitter/posts/like", body, options }),
+			postsUnlike: (body, options) => exec({ method: "POST", path: "/api/v1/twitter/posts/unlike", body, options }),
+			postsRepost: (body, options) => exec({ method: "POST", path: "/api/v1/twitter/posts/repost", body, options }),
+			postsUnrepost: (body, options) => exec({ method: "POST", path: "/api/v1/twitter/posts/unrepost", body, options }),
+		},
+		instagram: {
+			accountMe: (body, options) => exec({ method: "POST", path: "/api/v1/instagram/account/me", body, options }),
+			conversations: (body, options) => exec({ method: "POST", path: "/api/v1/instagram/conversations", body, options }),
+			conversationsMessages: (body, options) => exec({ method: "POST", path: "/api/v1/instagram/conversations/messages", body, options }),
+			conversationsMessageSend: (body, options) => exec({ method: "POST", path: "/api/v1/instagram/conversations/message/send", body, options }),
+			analytics: (body, options) => exec({ method: "POST", path: "/api/v1/instagram/analytics", body, options }),
+			analyticsContent: (body, options) => exec({ method: "POST", path: "/api/v1/instagram/analytics/content", body, options }),
+			analyticsFollowerGrowth: (body, options) => exec({ method: "POST", path: "/api/v1/instagram/analytics/follower-growth", body, options }),
+			analyticsProfileActivity: (body, options) => exec({ method: "POST", path: "/api/v1/instagram/analytics/profile-activity", body, options }),
+			postsGet: (body, options) => exec({ method: "POST", path: "/api/v1/instagram/posts/get", body, options }),
+			postsList: (body, options) => exec({ method: "POST", path: "/api/v1/instagram/posts/list", body, options }),
+			postsCommentsCreate: (body, options) => exec({ method: "POST", path: "/api/v1/instagram/posts/comments/create", body, options }),
+			postsCommentsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/instagram/posts/comments/delete", body, options }),
+			postsCommentsHide: (body, options) => exec({ method: "POST", path: "/api/v1/instagram/posts/comments/hide", body, options }),
+			postsCommentsGet: (body, options) => exec({ method: "POST", path: "/api/v1/instagram/posts/comments/get", body, options }),
+			postsCommentsReplies: (body, options) => exec({ method: "POST", path: "/api/v1/instagram/posts/comments/replies", body, options }),
+			postsPublishingLimit: (body, options) => exec({ method: "POST", path: "/api/v1/instagram/posts/publishing-limit", body, options }),
+			postsAnalytics: (body, options) => exec({ method: "POST", path: "/api/v1/instagram/posts/analytics", body, options }),
+			postsMedia: (body, options) => exec({ method: "POST", path: "/api/v1/instagram/posts/media", body, options }),
+			postsMetrics: (body, options) => exec({ method: "POST", path: "/api/v1/instagram/posts/metrics", body, options }),
+		},
+		linkedin: {
+			accountMe: (body, options) => exec({ method: "POST", path: "/api/v1/linkedin/account/me", body, options }),
+			accountOverview: (body, options) => exec({ method: "POST", path: "/api/v1/linkedin/account/overview", body, options }),
+			postsGet: (body, options) => exec({ method: "POST", path: "/api/v1/linkedin/posts/get", body, options }),
+			postsList: (body, options) => exec({ method: "POST", path: "/api/v1/linkedin/posts/list", body, options }),
+			postsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/linkedin/posts/delete", body, options }),
+			postsUpdate: (body, options) => exec({ method: "POST", path: "/api/v1/linkedin/posts/update", body, options }),
+			postsReshare: (body, options) => exec({ method: "POST", path: "/api/v1/linkedin/posts/reshare", body, options }),
+			postsOverview: (body, options) => exec({ method: "POST", path: "/api/v1/linkedin/posts/overview", body, options }),
+			postsCommentsCreate: (body, options) => exec({ method: "POST", path: "/api/v1/linkedin/posts/comments/create", body, options }),
+			postsCommentsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/linkedin/posts/comments/delete", body, options }),
+			postsCommentsGet: (body, options) => exec({ method: "POST", path: "/api/v1/linkedin/posts/comments/get", body, options }),
+			postsCommentsReplies: (body, options) => exec({ method: "POST", path: "/api/v1/linkedin/posts/comments/replies", body, options }),
+			postsCommentsUpdate: (body, options) => exec({ method: "POST", path: "/api/v1/linkedin/posts/comments/update", body, options }),
+			mediaGet: (body, options) => exec({ method: "POST", path: "/api/v1/linkedin/media/get", body, options }),
+			organizationsGet: (body, options) => exec({ method: "POST", path: "/api/v1/linkedin/organizations/get", body, options }),
+			organizationsFind: (body, options) => exec({ method: "POST", path: "/api/v1/linkedin/organizations/find", body, options }),
+			organizationsFindParent: (body, options) => exec({ method: "POST", path: "/api/v1/linkedin/organizations/find/parent", body, options }),
+			organizationsFollowersCount: (body, options) => exec({ method: "POST", path: "/api/v1/linkedin/organizations/followers/count", body, options }),
+			organizationsRoleRequest: (body, options) => exec({ method: "POST", path: "/api/v1/linkedin/organizations/role/request", body, options }),
+		},
+		tiktok: {
+			accountMe: (body, options) => exec({ method: "POST", path: "/api/v1/tiktok/account/me", body, options }),
+			postsList: (body, options) => exec({ method: "POST", path: "/api/v1/tiktok/posts/list", body, options }),
+			postsListAll: (body, options) => exec({ method: "POST", path: "/api/v1/tiktok/posts/list/all", body, options }),
+			postsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/tiktok/posts/delete", body, options }),
+			postsCommentsCreate: (body, options) => exec({ method: "POST", path: "/api/v1/tiktok/posts/comments/create", body, options }),
+			postsCommentsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/tiktok/posts/comments/delete", body, options }),
+			postsCommentsList: (body, options) => exec({ method: "POST", path: "/api/v1/tiktok/posts/comments/list", body, options }),
+			hashtagsSuggestions: (body, options) => exec({ method: "POST", path: "/api/v1/tiktok/hashtags/suggestions", body, options }),
+			mentionsPosts: (body, options) => exec({ method: "POST", path: "/api/v1/tiktok/mentions/posts", body, options }),
+			mentionsPost: (body, options) => exec({ method: "POST", path: "/api/v1/tiktok/mentions/post", body, options }),
+			mentionsKeywords: (body, options) => exec({ method: "POST", path: "/api/v1/tiktok/mentions/keywords", body, options }),
+			mentionsHashtagsPosts: (body, options) => exec({ method: "POST", path: "/api/v1/tiktok/mentions/hashtags/posts", body, options }),
+			mentionsHashtagsValid: (body, options) => exec({ method: "POST", path: "/api/v1/tiktok/mentions/hashtags/valid", body, options }),
+		},
+		youtube: {
+			accountMe: (body, options) => exec({ method: "POST", path: "/api/v1/youtube/account/me", body, options }),
+			postsGet: (body, options) => exec({ method: "POST", path: "/api/v1/youtube/posts/get", body, options }),
+			postsList: (body, options) => exec({ method: "POST", path: "/api/v1/youtube/posts/list", body, options }),
+			postsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/youtube/posts/delete", body, options }),
+			postsCommentsCreate: (body, options) => exec({ method: "POST", path: "/api/v1/youtube/posts/comments/create", body, options }),
+			postsCommentsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/youtube/posts/comments/delete", body, options }),
+			postsCommentsGet: (body, options) => exec({ method: "POST", path: "/api/v1/youtube/posts/comments/get", body, options }),
+			mediaUpload: (body, options) => exec({ method: "POST", path: "/api/v1/youtube/media/upload", body, options }),
+		},
+		threads: {
+			accountMe: (body, options) => exec({ method: "POST", path: "/api/v1/threads/account/me", body, options }),
+			usersGet: (body, options) => exec({ method: "POST", path: "/api/v1/threads/users/get", body, options }),
+			locationsSearch: (body, options) => exec({ method: "POST", path: "/api/v1/threads/locations/search", body, options }),
+			postsGet: (body, options) => exec({ method: "POST", path: "/api/v1/threads/posts/get", body, options }),
+			postsList: (body, options) => exec({ method: "POST", path: "/api/v1/threads/posts/list", body, options }),
+			postsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/threads/posts/delete", body, options }),
+			postsCreatePoll: (body, options) => exec({ method: "POST", path: "/api/v1/threads/posts/create/poll", body, options }),
+			postsPollGet: (body, options) => exec({ method: "POST", path: "/api/v1/threads/posts/poll/get", body, options }),
+			postsRepost: (body, options) => exec({ method: "POST", path: "/api/v1/threads/posts/repost", body, options }),
+			postsUnrepost: (body, options) => exec({ method: "POST", path: "/api/v1/threads/posts/unrepost", body, options }),
+			postsRepostsList: (body, options) => exec({ method: "POST", path: "/api/v1/threads/posts/reposts/list", body, options }),
+			postsQuote: (body, options) => exec({ method: "POST", path: "/api/v1/threads/posts/quote", body, options }),
+			postsQuotesList: (body, options) => exec({ method: "POST", path: "/api/v1/threads/posts/quotes/list", body, options }),
+			postsCreateQuote: (body, options) => exec({ method: "POST", path: "/api/v1/threads/posts/create/quote", body, options }),
+			postsCommentsCreate: (body, options) => exec({ method: "POST", path: "/api/v1/threads/posts/comments/create", body, options }),
+			postsCommentsHide: (body, options) => exec({ method: "POST", path: "/api/v1/threads/posts/comments/hide", body, options }),
+			search: (body, options) => exec({ method: "POST", path: "/api/v1/threads/search", body, options }),
+		},
+		bluesky: {
+			accountMe: (body, options) => exec({ method: "POST", path: "/api/v1/bluesky/account/me", body, options }),
+			lists: (body, options) => exec({ method: "POST", path: "/api/v1/bluesky/lists", body, options }),
+			usersBlock: (body, options) => exec({ method: "POST", path: "/api/v1/bluesky/users/block", body, options }),
+			usersUnblock: (body, options) => exec({ method: "POST", path: "/api/v1/bluesky/users/unblock", body, options }),
+			usersMute: (body, options) => exec({ method: "POST", path: "/api/v1/bluesky/users/mute", body, options }),
+			usersUnmute: (body, options) => exec({ method: "POST", path: "/api/v1/bluesky/users/unmute", body, options }),
+			mentions: (body, options) => exec({ method: "POST", path: "/api/v1/bluesky/mentions", body, options }),
+			feeds: (body, options) => exec({ method: "POST", path: "/api/v1/bluesky/feeds", body, options }),
+			conversationsMessageSend: (body, options) => exec({ method: "POST", path: "/api/v1/bluesky/conversations/message/send", body, options }),
+			postsGet: (body, options) => exec({ method: "POST", path: "/api/v1/bluesky/posts/get", body, options }),
+			postsList: (body, options) => exec({ method: "POST", path: "/api/v1/bluesky/posts/list", body, options }),
+			postsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/bluesky/posts/delete", body, options }),
+			postsLike: (body, options) => exec({ method: "POST", path: "/api/v1/bluesky/posts/like", body, options }),
+			postsRepost: (body, options) => exec({ method: "POST", path: "/api/v1/bluesky/posts/repost", body, options }),
+			postsGlobalFind: (body, options) => exec({ method: "POST", path: "/api/v1/bluesky/posts/global/find", body, options }),
+			postsGlobalLike: (body, options) => exec({ method: "POST", path: "/api/v1/bluesky/posts/global/like", body, options }),
+			postsCommentsCreate: (body, options) => exec({ method: "POST", path: "/api/v1/bluesky/posts/comments/create", body, options }),
+			postsCommentsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/bluesky/posts/comments/delete", body, options }),
+			postsCommentsHide: (body, options) => exec({ method: "POST", path: "/api/v1/bluesky/posts/comments/hide", body, options }),
+			postsCommentsReport: (body, options) => exec({ method: "POST", path: "/api/v1/bluesky/posts/comments/report", body, options }),
+			postsCommentsGet: (body, options) => exec({ method: "POST", path: "/api/v1/bluesky/posts/comments/get", body, options }),
+			conversations: (body, options) => exec({ method: "POST", path: "/api/v1/bluesky/conversations", body, options }),
+			conversationsMessages: (body, options) => exec({ method: "POST", path: "/api/v1/bluesky/conversations/messages", body, options }),
+		},
+		facebook: {
+			accountMe: (body, options) => exec({ method: "POST", path: "/api/v1/facebook/account/me", body, options }),
+			accountPicture: (body, options) => exec({ method: "POST", path: "/api/v1/facebook/account/picture", body, options }),
+			accountOverview: (body, options) => exec({ method: "POST", path: "/api/v1/facebook/account/overview", body, options }),
+			analytics: (body, options) => exec({ method: "POST", path: "/api/v1/facebook/analytics", body, options }),
+			conversations: (body, options) => exec({ method: "POST", path: "/api/v1/facebook/conversations", body, options }),
+			conversationsMessages: (body, options) => exec({ method: "POST", path: "/api/v1/facebook/conversations/messages", body, options }),
+			conversationsMessageSend: (body, options) => exec({ method: "POST", path: "/api/v1/facebook/conversations/message/send", body, options }),
+			conversationsGet: (body, options) => exec({ method: "POST", path: "/api/v1/facebook/conversations/get", body, options }),
+			conversationsList: (body, options) => exec({ method: "POST", path: "/api/v1/facebook/conversations/list", body, options }),
+			conversationsFind: (body, options) => exec({ method: "POST", path: "/api/v1/facebook/conversations/find", body, options }),
+			conversationsOwned: (body, options) => exec({ method: "POST", path: "/api/v1/facebook/conversations/owned", body, options }),
+			conversationsMessageGet: (body, options) => exec({ method: "POST", path: "/api/v1/facebook/conversations/message/get", body, options }),
+			conversationsMessageSendMedia: (body, options) => exec({ method: "POST", path: "/api/v1/facebook/conversations/message/send/media", body, options }),
+			conversationsMessageSendImages: (body, options) => exec({ method: "POST", path: "/api/v1/facebook/conversations/message/send/images", body, options }),
+			postsGet: (body, options) => exec({ method: "POST", path: "/api/v1/facebook/posts/get", body, options }),
+			postsList: (body, options) => exec({ method: "POST", path: "/api/v1/facebook/posts/list", body, options }),
+			postsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/facebook/posts/delete", body, options }),
+			postsOverview: (body, options) => exec({ method: "POST", path: "/api/v1/facebook/posts/overview", body, options }),
+			postsAnalyticsVideo: (body, options) => exec({ method: "POST", path: "/api/v1/facebook/posts/analytics/video", body, options }),
+			postsCommentsCreate: (body, options) => exec({ method: "POST", path: "/api/v1/facebook/posts/comments/create", body, options }),
+			postsCommentsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/facebook/posts/comments/delete", body, options }),
+			postsCommentsHide: (body, options) => exec({ method: "POST", path: "/api/v1/facebook/posts/comments/hide", body, options }),
+		},
+		pinterest: {
+			accountMe: (body, options) => exec({ method: "POST", path: "/api/v1/pinterest/account/me", body, options }),
+			boardsList: (body, options) => exec({ method: "POST", path: "/api/v1/pinterest/boards/list", body, options }),
+			boardsGet: (body, options) => exec({ method: "POST", path: "/api/v1/pinterest/boards/get", body, options }),
+			boardsCreate: (body, options) => exec({ method: "POST", path: "/api/v1/pinterest/boards/create", body, options }),
+			boardsSections: (body, options) => exec({ method: "POST", path: "/api/v1/pinterest/boards/sections", body, options }),
+			boardsUpdate: (body, options) => exec({ method: "POST", path: "/api/v1/pinterest/boards/update", body, options }),
+			boardsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/pinterest/boards/delete", body, options }),
+			boardsPins: (body, options) => exec({ method: "POST", path: "/api/v1/pinterest/boards/pins", body, options }),
+			boardsSectionsCreate: (body, options) => exec({ method: "POST", path: "/api/v1/pinterest/boards/sections/create", body, options }),
+			boardsSectionsUpdate: (body, options) => exec({ method: "POST", path: "/api/v1/pinterest/boards/sections/update", body, options }),
+			boardsSectionsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/pinterest/boards/sections/delete", body, options }),
+			boardsSectionsPins: (body, options) => exec({ method: "POST", path: "/api/v1/pinterest/boards/sections/pins", body, options }),
+			postsList: (body, options) => exec({ method: "POST", path: "/api/v1/pinterest/posts/list", body, options }),
+			postsGet: (body, options) => exec({ method: "POST", path: "/api/v1/pinterest/posts/get", body, options }),
+			postsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/pinterest/posts/delete", body, options }),
+			postsUpdate: (body, options) => exec({ method: "POST", path: "/api/v1/pinterest/posts/update", body, options }),
+			postsSave: (body, options) => exec({ method: "POST", path: "/api/v1/pinterest/posts/save", body, options }),
+			analyticsPins: (body, options) => exec({ method: "POST", path: "/api/v1/pinterest/analytics/pins", body, options }),
+			mediaList: (body, options) => exec({ method: "POST", path: "/api/v1/pinterest/media/list", body, options }),
+			mediaRegister: (body, options) => exec({ method: "POST", path: "/api/v1/pinterest/media/register", body, options }),
+			mediaGet: (body, options) => exec({ method: "POST", path: "/api/v1/pinterest/media/get", body, options }),
+			postsPins: (body, options) => exec({ method: "POST", path: "/api/v1/pinterest/posts/pins", body, options }),
+		},
+		reddit: {
+			accountMe: (body, options) => exec({ method: "POST", path: "/api/v1/reddit/account/me", body, options }),
+			usersProfile: (body, options) => exec({ method: "POST", path: "/api/v1/reddit/users/profile", body, options }),
+			subredditsSearchByName: (body, options) => exec({ method: "POST", path: "/api/v1/reddit/subreddits/search-by-name", body, options }),
+			subredditsSearch: (body, options) => exec({ method: "POST", path: "/api/v1/reddit/subreddits/search", body, options }),
+			subredditsFlairs: (body, options) => exec({ method: "POST", path: "/api/v1/reddit/subreddits/flairs", body, options }),
+			subredditsWiki: (body, options) => exec({ method: "POST", path: "/api/v1/reddit/subreddits/wiki", body, options }),
+			subredditsWikiPage: (body, options) => exec({ method: "POST", path: "/api/v1/reddit/subreddits/wiki/page", body, options }),
+			postsGet: (body, options) => exec({ method: "POST", path: "/api/v1/reddit/posts/get", body, options }),
+			postsList: (body, options) => exec({ method: "POST", path: "/api/v1/reddit/posts/list", body, options }),
+			postsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/reddit/posts/delete", body, options }),
+			postsSticky: (body, options) => exec({ method: "POST", path: "/api/v1/reddit/posts/sticky", body, options }),
+			postsUpdate: (body, options) => exec({ method: "POST", path: "/api/v1/reddit/posts/update", body, options }),
+			postsVote: (body, options) => exec({ method: "POST", path: "/api/v1/reddit/posts/vote", body, options }),
+			postsCommentsCreate: (body, options) => exec({ method: "POST", path: "/api/v1/reddit/posts/comments/create", body, options }),
+			postsCommentsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/reddit/posts/comments/delete", body, options }),
+			postsCommentsUpdate: (body, options) => exec({ method: "POST", path: "/api/v1/reddit/posts/comments/update", body, options }),
+			postsCommentsVote: (body, options) => exec({ method: "POST", path: "/api/v1/reddit/posts/comments/vote", body, options }),
+			postsCommentsReply: (body, options) => exec({ method: "POST", path: "/api/v1/reddit/posts/comments/reply", body, options }),
+			info: (body, options) => exec({ method: "POST", path: "/api/v1/reddit/info", body: body ?? {}, options }),
+		},
+		snapchat: {
+			accountMe: (body, options) => exec({ method: "POST", path: "/api/v1/snapchat/account/me", body, options }),
+			usersGet: (body, options) => exec({ method: "POST", path: "/api/v1/snapchat/users/get", body, options }),
+			organizationsProfiles: (body, options) => exec({ method: "POST", path: "/api/v1/snapchat/organizations/profiles", body, options }),
+			usersDiscover: (body, options) => exec({ method: "POST", path: "/api/v1/snapchat/users/discover", body, options }),
+			search: (body, options) => exec({ method: "POST", path: "/api/v1/snapchat/search", body, options }),
+			postsGet: (body, options) => exec({ method: "POST", path: "/api/v1/snapchat/posts/get", body, options }),
+			postsOverview: (body, options) => exec({ method: "POST", path: "/api/v1/snapchat/posts/overview", body, options }),
+			postsStories: (body, options) => exec({ method: "POST", path: "/api/v1/snapchat/posts/stories", body, options }),
+			postsStoriesSnaps: (body, options) => exec({ method: "POST", path: "/api/v1/snapchat/posts/stories/snaps", body, options }),
+			postsStoriesSaved: (body, options) => exec({ method: "POST", path: "/api/v1/snapchat/posts/stories/saved", body, options }),
+			postsStoriesSavedSnaps: (body, options) => exec({ method: "POST", path: "/api/v1/snapchat/posts/stories/saved/snaps", body, options }),
+			postsSpotlightList: (body, options) => exec({ method: "POST", path: "/api/v1/snapchat/posts/spotlight/list", body, options }),
+			postsSpotlightGet: (body, options) => exec({ method: "POST", path: "/api/v1/snapchat/posts/spotlight/get", body, options }),
+			analyticsStats: (body, options) => exec({ method: "POST", path: "/api/v1/snapchat/analytics/stats", body, options }),
+		},
+		mastodon: {
+			accountMe: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/account/me", body, options }),
+			usersGet: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/users/get", body, options }),
+			usersStatuses: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/users/statuses", body, options }),
+			accountUpdate: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/account/update", body, options }),
+			usersRelationships: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/users/relationships", body, options }),
+			usersFollow: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/users/follow", body, options }),
+			usersUnfollow: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/users/unfollow", body, options }),
+			usersBlock: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/users/block", body, options }),
+			usersUnblock: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/users/unblock", body, options }),
+			usersMute: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/users/mute", body, options }),
+			usersUnmute: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/users/unmute", body, options }),
+			search: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/search", body, options }),
+			postsGet: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/posts/get", body, options }),
+			postsList: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/posts/list", body, options }),
+			postsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/posts/delete", body, options }),
+			postsUpdate: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/posts/update", body, options }),
+			postsLike: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/posts/like", body, options }),
+			postsUnlike: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/posts/unlike", body, options }),
+			postsReblog: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/posts/reblog", body, options }),
+			postsUnreblog: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/posts/unreblog", body, options }),
+			postsPin: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/posts/pin", body, options }),
+			postsUnpin: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/posts/unpin", body, options }),
+			postsBookmark: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/posts/bookmark", body, options }),
+			postsUnbookmark: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/posts/unbookmark", body, options }),
+			postsMute: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/posts/mute", body, options }),
+			postsUnmute: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/posts/unmute", body, options }),
+			pollsGet: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/polls/get", body, options }),
+			pollsVote: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/polls/vote", body, options }),
+			postsCommentsGet: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/posts/comments/get", body, options }),
+			postsCommentsCreate: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/posts/comments/create", body, options }),
+			postsCommentsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/posts/comments/delete", body, options }),
+			conversations: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/conversations", body, options }),
+			conversationsRead: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/conversations/read", body, options }),
+			conversationsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/conversations/delete", body, options }),
+			conversationsFindByStatus: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/conversations/find-by-status", body, options }),
+			conversationsMessageSend: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/conversations/message/send", body, options }),
+			mediaGet: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/media/get", body, options }),
+			mediaUpdate: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/media/update", body, options }),
+		},
+		googleBusiness: {
+			accountMe: (body, options) => exec({ method: "POST", path: "/api/v1/google-business/account/me", body, options }),
+			locations: (body, options) => exec({ method: "POST", path: "/api/v1/google-business/locations", body, options }),
+			notificationsSubscribe: (body, options) => exec({ method: "POST", path: "/api/v1/google-business/notifications/subscribe", body, options }),
+			analyticsLocation: (body, options) => exec({ method: "POST", path: "/api/v1/google-business/analytics/location", body, options }),
+			analyticsMulti: (body, options) => exec({ method: "POST", path: "/api/v1/google-business/analytics/multi", body, options }),
+			mediaList: (body, options) => exec({ method: "POST", path: "/api/v1/google-business/media/list", body, options }),
+			postsGet: (body, options) => exec({ method: "POST", path: "/api/v1/google-business/posts/get", body, options }),
+			postsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/google-business/posts/delete", body, options }),
+			postsCommentsCreate: (body, options) => exec({ method: "POST", path: "/api/v1/google-business/posts/comments/create", body, options }),
+			postsCommentsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/google-business/posts/comments/delete", body, options }),
+			postsCommentsList: (body, options) => exec({ method: "POST", path: "/api/v1/google-business/posts/comments/list", body, options }),
+		},
+		redgifs: {
+			accountMe: (body, options) => exec({ method: "POST", path: "/api/v1/redgifs/account/me", body, options }),
+			tags: (body, options) => exec({ method: "POST", path: "/api/v1/redgifs/tags", body, options }),
+			postsGet: (body, options) => exec({ method: "POST", path: "/api/v1/redgifs/posts/get", body, options }),
+			postsList: (body, options) => exec({ method: "POST", path: "/api/v1/redgifs/posts/list", body, options }),
+			postsAliasesCreate: (body, options) => exec({ method: "POST", path: "/api/v1/redgifs/posts/aliases/create", body, options }),
+			postsAliasesList: (body, options) => exec({ method: "POST", path: "/api/v1/redgifs/posts/aliases/list", body, options }),
+			postsAliasesGet: (body, options) => exec({ method: "POST", path: "/api/v1/redgifs/posts/aliases/get", body, options }),
+			postsAliasesDelete: (body, options) => exec({ method: "POST", path: "/api/v1/redgifs/posts/aliases/delete", body, options }),
+			postsHide: (body, options) => exec({ method: "POST", path: "/api/v1/redgifs/posts/hide", body, options }),
+			postsUpdate: (body, options) => exec({ method: "POST", path: "/api/v1/redgifs/posts/update", body, options }),
+			postsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/redgifs/posts/delete", body, options }),
+			analytics: (body, options) => exec({ method: "POST", path: "/api/v1/redgifs/analytics", body, options }),
+		},
+		scrape: {
+			amazon: {
+				shop: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/amazon/shop", query, options }),
+			},
+			appleMusic: {
+				artist: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/apple-music/artist", query, options }),
+				album: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/apple-music/album", query, options }),
+				track: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/apple-music/track", query, options }),
+				search: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/apple-music/search", query, options }),
+			},
+			bluesky: {
+				profile: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/bluesky/profile", query, options }),
+				userPosts: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/bluesky/user/posts", query, options }),
+				post: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/bluesky/post", query, options }),
+			},
+			facebook: {
+				profile: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/facebook/profile", query, options }),
+				profileReels: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/facebook/profile/reels", query, options }),
+				profilePhotos: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/facebook/profile/photos", query, options }),
+				profilePosts: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/facebook/profile/posts", query, options }),
+				profileEvents: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/facebook/profile/events", query, options }),
+				post: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/facebook/post", query, options }),
+				postTranscript: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/facebook/post/transcript", query, options }),
+				postComments: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/facebook/post/comments", query, options }),
+				postCommentReplies: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/facebook/post/comment/replies", query, options }),
+				groupPosts: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/facebook/group/posts", query, options }),
+				marketplaceLocationSearch: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/facebook/marketplace/location/search", query, options }),
+				marketplaceSearch: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/facebook/marketplace/search", query, options }),
+				marketplaceItem: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/facebook/marketplace/item", query, options }),
+				eventsSearch: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/facebook/events/search", query, options }),
+				events: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/facebook/events", query, options }),
+				eventDetails: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/facebook/event/details", query, options }),
+				adLibraryAd: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/facebook/adLibrary/ad", query, options }),
+				adLibraryAdTranscript: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/facebook/adLibrary/ad/transcript", query, options }),
+				adLibrarySearchAds: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/facebook/adLibrary/search/ads", query, options }),
+				adLibraryCompanyAds: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/facebook/adLibrary/company/ads", query, options }),
+				adLibrarySearchCompanies: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/facebook/adLibrary/search/companies", query, options }),
+			},
+			github: {
+				user: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/github/user", query, options }),
+				userRepositories: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/github/user/repositories", query, options }),
+				userPullRequests: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/github/user/pull-requests", query, options }),
+				userActivity: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/github/user/activity", query, options }),
+				userFollowers: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/github/user/followers", query, options }),
+				userFollowing: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/github/user/following", query, options }),
+				userContributions: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/github/user/contributions", query, options }),
+				repository: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/github/repository", query, options }),
+				trendingRepositories: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/github/trending/repositories", query, options }),
+				trendingDevelopers: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/github/trending/developers", query, options }),
+			},
+			google: {
+				companyAds: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/google/company/ads", query, options }),
+				ad: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/google/ad", query, options }),
+				adLibraryAdvertisersSearch: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/google/adLibrary/advertisers/search", query, options }),
+				search: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/google/search", query, options }),
+			},
+			instagram: {
+				profile: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/instagram/profile", query, options }),
+				basicProfile: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/instagram/basic-profile", query, options }),
+				userPosts: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/instagram/user/posts", query, options }),
+				userReels: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/instagram/user/reels", query, options }),
+				post: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/instagram/post", query, options }),
+				mediaTranscript: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/instagram/media/transcript", query, options }),
+				searchHashtag: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/instagram/search/hashtag", query, options }),
+				searchProfiles: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/instagram/search/profiles", query, options }),
+				reelsSearch: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/instagram/reels/search", query, options }),
+				audioReels: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/instagram/audio/reels", query, options }),
+				reelsTrending: (options) => exec({ method: "GET", path: "/api/v1/scrape/instagram/reels/trending", options }),
+				postComments: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/instagram/post/comments", query, options }),
+				userHighlights: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/instagram/user/highlights", query, options }),
+				userHighlightDetail: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/instagram/user/highlight/detail", query, options }),
+				userEmbed: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/instagram/user/embed", query, options }),
+			},
+			kick: {
+				clip: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/kick/clip", query, options }),
+			},
+			kwai: {
+				profile: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/kwai/profile", query, options }),
+				userPosts: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/kwai/user/posts", query, options }),
+				post: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/kwai/post", query, options }),
+			},
+			linkedin: {
+				profile: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/linkedin/profile", query, options }),
+				company: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/linkedin/company", query, options }),
+				companyPosts: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/linkedin/company/posts", query, options }),
+				searchPosts: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/linkedin/search/posts", query, options }),
+				post: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/linkedin/post", query, options }),
+				postTranscript: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/linkedin/post/transcript", query, options }),
+				adsSearch: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/linkedin/ads/search", query, options }),
+				ad: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/linkedin/ad", query, options }),
+			},
+			pinterest: {
+				search: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/pinterest/search", query, options }),
+				pin: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/pinterest/pin", query, options }),
+				userBoards: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/pinterest/user/boards", query, options }),
+				board: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/pinterest/board", query, options }),
+			},
+			reddit: {
+				subredditDetails: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/reddit/subreddit/details", query, options }),
+				subreddit: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/reddit/subreddit", query, options }),
+				subredditSearch: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/reddit/subreddit/search", query, options }),
+				postComments: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/reddit/post/comments", query, options }),
+				postTranscript: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/reddit/post/transcript", query, options }),
+				search: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/reddit/search", query, options }),
+			},
+			rumble: {
+				search: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/rumble/search", query, options }),
+				channelVideos: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/rumble/channel/videos", query, options }),
+				video: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/rumble/video", query, options }),
+				videoTranscript: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/rumble/video/transcript", query, options }),
+				videoComments: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/rumble/video/comments", query, options }),
+			},
+			snapchat: {
+				profile: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/snapchat/profile", query, options }),
+				spotlight: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/snapchat/spotlight", query, options }),
+				spotlightComments: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/snapchat/spotlight/comments", query, options }),
+			},
+			soundcloud: {
+				artist: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/soundcloud/artist", query, options }),
+				artistTracks: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/soundcloud/artist/tracks", query, options }),
+				track: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/soundcloud/track", query, options }),
+			},
+			spotify: {
+				artist: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/spotify/artist", query, options }),
+				track: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/spotify/track", query, options }),
+				album: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/spotify/album", query, options }),
+				search: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/spotify/search", query, options }),
+				podcast: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/spotify/podcast", query, options }),
+				podcastEpisodes: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/spotify/podcast/episodes", query, options }),
+			},
+			threads: {
+				profile: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/threads/profile", query, options }),
+				userPosts: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/threads/user/posts", query, options }),
+				post: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/threads/post", query, options }),
+				search: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/threads/search", query, options }),
+				searchUsers: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/threads/search/users", query, options }),
+			},
+			tiktok: {
+				profile: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/tiktok/profile", query, options }),
+				profileRegion: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/tiktok/profile/region", query, options }),
+				userAudience: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/tiktok/user/audience", query, options }),
+				profileVideos: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/tiktok/profile/videos", query, options }),
+				video: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/tiktok/video", query, options }),
+				videoTranscript: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/tiktok/video/transcript", query, options }),
+				userLive: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/tiktok/user/live", query, options }),
+				live: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/tiktok/live", query, options }),
+				videoComments: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/tiktok/video/comments", query, options }),
+				videoCommentReplies: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/tiktok/video/comment/replies", query, options }),
+				userFollowing: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/tiktok/user/following", query, options }),
+				userFollowers: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/tiktok/user/followers", query, options }),
+				searchUsers: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/tiktok/search/users", query, options }),
+				searchSuggestions: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/tiktok/search/suggestions", query, options }),
+				searchHashtag: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/tiktok/search/hashtag", query, options }),
+				searchKeyword: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/tiktok/search/keyword", query, options }),
+				searchTop: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/tiktok/search/top", query, options }),
+				creatorsPopular: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/tiktok/creators/popular", query, options }),
+				song: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/tiktok/song", query, options }),
+				songVideos: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/tiktok/song/videos", query, options }),
+				getTrendingFeed: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/tiktok/get-trending-feed", query, options }),
+				shopSearch: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/tiktok/shop/search", query, options }),
+				shopProducts: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/tiktok/shop/products", query, options }),
+				product: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/tiktok/product", query, options }),
+				shopProductReviews: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/tiktok/shop/product/reviews", query, options }),
+				userShowcase: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/tiktok/user/showcase", query, options }),
+				adLibrarySearch: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/tiktok/ad-library/search", query, options }),
+				adLibraryAd: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/tiktok/ad-library/ad", query, options }),
+			},
+			truthsocial: {
+				profile: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/truthsocial/profile", query, options }),
+				userPosts: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/truthsocial/user/posts", query, options }),
+				post: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/truthsocial/post", query, options }),
+			},
+			twitch: {
+				profile: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/twitch/profile", query, options }),
+				userVideos: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/twitch/user/videos", query, options }),
+				userSchedule: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/twitch/user/schedule", query, options }),
+				clip: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/twitch/clip", query, options }),
+			},
+			twitter: {
+				profile: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/twitter/profile", query, options }),
+				userTweets: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/twitter/user-tweets", query, options }),
+				tweet: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/twitter/tweet", query, options }),
+				tweetTranscript: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/twitter/tweet/transcript", query, options }),
+				community: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/twitter/community", query, options }),
+				communityTweets: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/twitter/community/tweets", query, options }),
+			},
+			youtube: {
+				channel: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/youtube/channel", query, options }),
+				channelVideos: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/youtube/channel-videos", query, options }),
+				channelPlaylists: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/youtube/channel/playlists", query, options }),
+				channelLives: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/youtube/channel/lives", query, options }),
+				channelCommunityPosts: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/youtube/channel/community-posts", query, options }),
+				channelShorts: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/youtube/channel/shorts", query, options }),
+				video: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/youtube/video", query, options }),
+				videoTranscript: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/youtube/video/transcript", query, options }),
+				videoSponsors: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/youtube/video/sponsors", query, options }),
+				search: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/youtube/search", query, options }),
+				searchHashtag: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/youtube/search/hashtag", query, options }),
+				videoComments: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/youtube/video/comments", query, options }),
+				videoCommentReplies: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/youtube/video/comment/replies", query, options }),
+				shortsTrending: (options) => exec({ method: "GET", path: "/api/v1/scrape/youtube/shorts/trending", options }),
+				playlist: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/youtube/playlist", query, options }),
+				communityPost: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/youtube/community-post", query, options }),
+			},
+			linktree: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/linktree", query, options }),
+			komi: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/komi", query, options }),
+			pillar: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/pillar", query, options }),
+			linkbio: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/linkbio", query, options }),
+			linkme: (query, options) => exec({ method: "GET", path: "/api/v1/scrape/linkme", query, options }),
+		},
+	};
+}

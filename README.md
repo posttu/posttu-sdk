@@ -1,0 +1,286 @@
+# @posttu/sdk
+
+[![npm version](https://img.shields.io/npm/v/@posttu/sdk.svg)](https://www.npmjs.com/package/@posttu/sdk)
+[![license](https://img.shields.io/npm/l/@posttu/sdk.svg)](./LICENSE)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6.svg)](https://www.typescriptlang.org/)
+[![zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](./package.json)
+
+Official zero-dependency TypeScript SDK for the **[Posttu API](https://posttu.com)** — automate **OnlyFans**, **Fansly**, **Fanvue**, and **18+ social platforms** (X/Twitter, Instagram, LinkedIn, TikTok, YouTube, Threads, Bluesky, Facebook, Pinterest, Reddit, Snapchat, Mastodon, Google Business, RedGifs) plus unified inbox, social listening, workflow automation, **164 public scrapers**, and Svix webhook signature verification.
+
+- **687 strongly typed operations** across **677 public `/api/v1/*` paths** generated directly from the OpenAPI 3.1 specification (zero `any`)
+- **Zero runtime dependencies** — powered by native `fetch` and Web Crypto (`crypto.subtle`)
+- **Universal runtime support** — Node.js 18+, Bun, Deno, Cloudflare Workers, Vercel Edge, and Next.js
+- **Built-in resilience** — automatic exponential backoff + jitter retries on `429` (honoring `Retry-After`) and `502/503/504`
+- **Built-in Svix webhook verification** — constant-time HMAC-SHA256 verification with zero Node-only dependencies
+
+---
+
+## Installation
+
+```bash
+npm install @posttu/sdk
+# or
+pnpm add @posttu/sdk
+# or
+bun add @posttu/sdk
+# or
+yarn add @posttu/sdk
+```
+
+---
+
+## Quickstart
+
+Generate an API key from **Settings → API Keys** in your [Posttu Dashboard](https://posttu.com).
+
+```ts
+import { Posttu } from "@posttu/sdk";
+
+// Reads POSTTU_API_KEY automatically in Node/Bun if `apiKey` is omitted
+const posttu = new Posttu({
+  apiKey: process.env.POSTTU_API_KEY,
+});
+
+const posts = await posttu.posts.list({ limit: 20 });
+console.log(posts);
+```
+
+### Configuration Options
+
+```ts
+const posttu = new Posttu({
+  apiKey: process.env.POSTTU_API_KEY, // Required (or set POSTTU_API_KEY env var)
+  baseUrl: "https://posttu.com",      // Default: "https://posttu.com"
+  timeoutMs: 30_000,                  // Default: 30000ms
+  maxRetries: 2,                      // Default: 2 retries on 429 & 502/503/504
+  defaultHeaders: {
+    "X-Client-App": "my-integration",
+  },
+});
+```
+
+---
+
+## Examples
+
+### OnlyFans Paywalled Mass DM Broadcast
+
+```ts
+const broadcast = await posttu.onlyfans.broadcasts({
+  channelId: "ch_onlyfans_123",
+  text: "Exclusive weekend set is live!",
+  price: 15,
+  mediaIds: ["med_01", "med_02"],
+  previewMediaIds: ["med_preview_01"],
+  user_lists: ["fans"],
+});
+
+// Check subscriber counts (GET query parameters)
+const counts = await posttu.onlyfans.subscribersCount({
+  channelId: "ch_onlyfans_123",
+});
+```
+
+### Fansly Direct Message & Earnings Summary
+
+```ts
+// Send a paid Fansly direct message
+await posttu.fansly.conversationsMessageSend({
+  channelId: "ch_fansly_123",
+  chatId: "chat_987654",
+  messageData: {
+    message: "Thanks for subscribing! Here is your welcome gift.",
+    price: 10,
+  },
+});
+
+// Fetch Fansly creator earnings summary
+const earnings = await posttu.fansly.earningsSummary({
+  channelId: "ch_fansly_123",
+});
+```
+
+### Fanvue Direct Message & Creator Insights
+
+```ts
+// Send a Fanvue chat message
+await posttu.fanvue.conversationsMessageSend({
+  channelId: "ch_fanvue_123",
+  chatId: "fv_chat_abc",
+  messageData: {
+    message: "New VIP bundle just dropped!",
+    price: 20,
+  },
+});
+
+// Fetch Fanvue earnings summary
+const summary = await posttu.fanvue.earningsSummary({
+  channelId: "ch_fanvue_123",
+});
+```
+
+### Multi-Channel Post Scheduling
+
+```ts
+const created = await posttu.posts.create({
+  postDetails: {
+    base: {
+      text: "Launching our new creator automation toolkit today!",
+      timestamp: "2026-12-10T15:00:00.000Z",
+      shouldPostImmediately: false,
+      media: ["med_banner_01"],
+    },
+    channels: ["ch_twitter_1", "ch_linkedin_2", "ch_threads_3"],
+  },
+  isDraft: false,
+  autoShiftOnLimit: true,
+});
+
+console.log("Scheduled post IDs:", created.data);
+```
+
+### Social Listening
+
+```ts
+// Track a brand keyword across platforms
+const keyword = await posttu.listening.createKeyword({
+  name: "Brand Mentions",
+  query: "posttu",
+  negativeKeywords: ["hiring", "careers"],
+  platforms: ["TWITTER", "REDDIT", "INSTAGRAM"],
+});
+
+// Query listening analytics
+const analytics = await posttu.listening.analytics({ days: 30 });
+```
+
+### Public Social Scrapers (164 Endpoints)
+
+```ts
+// TikTok profile & video transcript
+const tiktokProfile = await posttu.scrape.tiktok.profile({
+  handle: "charlidamelio",
+});
+const transcript = await posttu.scrape.tiktok.videoTranscript({
+  url: "https://www.tiktok.com/@user/video/123456789",
+});
+
+// Instagram profile & YouTube video metadata
+const igProfile = await posttu.scrape.instagram.profile({ handle: "instagram" });
+const ytVideo = await posttu.scrape.youtube.video({
+  url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+});
+
+// X/Twitter profile & Reddit subreddit
+const xProfile = await posttu.scrape.twitter.profile({ handle: "posttu" });
+const subreddit = await posttu.scrape.reddit.subreddit({ subreddit: "SideProject" });
+```
+
+### Typed Low-Level Requests (`posttu.request`)
+
+Call any of the 687 OpenAPI operations directly with full compile-time checking of path parameters, query parameters, JSON body, and response types:
+
+```ts
+const keywords = await posttu.request("GET", "/api/v1/inbox/listening/keywords");
+
+const post = await posttu.request("GET", "/api/v1/posts/{id}", {
+  params: { id: "post_abc123" },
+});
+```
+
+---
+
+## Webhook Signature Verification (Svix)
+
+Verify incoming Posttu webhooks in Next.js App Router, Cloudflare Workers, Vercel Edge, Deno, Bun, or Node.js using Web Crypto (`crypto.subtle`) — no extra packages required:
+
+```ts
+import {
+  verifyWebhookSignature,
+  PosttuWebhookVerificationError,
+} from "@posttu/sdk";
+
+export async function POST(req: Request): Promise<Response> {
+  const payload = await req.text();
+
+  try {
+    const event = await verifyWebhookSignature<{
+      type: string;
+      data: Record<string, unknown>;
+    }>({
+      payload,
+      headers: req.headers,
+      secret: process.env.POSTTU_WEBHOOK_SECRET!,
+      toleranceSeconds: 300, // 5-minute replay window (default)
+    });
+
+    console.log("Verified Posttu event:", event.type);
+    return new Response("OK", { status: 200 });
+  } catch (err) {
+    if (err instanceof PosttuWebhookVerificationError) {
+      return new Response(err.message, { status: 400 });
+    }
+    throw err;
+  }
+}
+```
+
+---
+
+## Error Handling & Retries
+
+All non-2xx responses throw a structured `PosttuApiError`. Rate limits (`429`, honoring `Retry-After`) and transient gateway errors (`502`, `503`, `504`) are retried automatically with exponential backoff and jitter.
+
+```ts
+import { PosttuApiError } from "@posttu/sdk";
+
+try {
+  await posttu.onlyfans.broadcasts({
+    channelId: "ch_onlyfans_123",
+    text: "Hello VIPs!",
+  });
+} catch (err) {
+  if (err instanceof PosttuApiError) {
+    console.error({
+      status: err.status,
+      method: err.method,
+      endpoint: err.endpoint,
+      code: err.code,
+      message: err.message,
+      retryAfterMs: err.retryAfterMs,
+      details: err.details,
+    });
+  }
+}
+```
+
+---
+
+## Domain Namespaces
+
+| Category | Namespaces |
+| --- | --- |
+| **Core** | `posts`, `calendar`, `media`, `tags`, `inbox`, `listening`, `workflows`, `profile` |
+| **Creator Platforms** | `onlyfans` (28 ops), `fansly` (82 ops), `fanvue` (104 ops) |
+| **Mainstream & Communities** | `twitter` (15), `instagram` (19), `linkedin` (19), `tiktok` (13), `youtube` (8), `threads` (17), `bluesky` (23), `facebook` (22), `pinterest` (22), `reddit` (19), `snapchat` (14), `mastodon` (38), `googleBusiness` (11), `redgifs` (12) |
+| **Public Scrapers** | `scrape` (164 ops across `tiktok`, `instagram`, `youtube`, `twitter`, `reddit`, `linkedin`, `facebook`, `github`, `google`, `rumble`, `truthsocial`, `threads`, `bluesky`, `pinterest`, `twitch`, `appleMusic`, `spotify`, `soundcloud`, `kwai`, `kick`, `snapchat`, `amazon`, plus `linktree`, `komi`, `pillar`, `linkbio`, `linkme`) |
+
+---
+
+## AI Agents & MCP Server
+
+Connecting Claude, Cursor, OpenAI, or custom AI agents to Posttu? Use the hosted **[Posttu MCP Server](https://docs.posttu.com/mcp-server)** alongside `@posttu/sdk`.
+
+---
+
+## Links
+
+- **Website:** [https://posttu.com](https://posttu.com)
+- **Documentation:** [https://docs.posttu.com](https://docs.posttu.com)
+- **SDK Reference:** [https://docs.posttu.com/sdk](https://docs.posttu.com/sdk)
+- **MCP Server:** [https://docs.posttu.com/mcp-server](https://docs.posttu.com/mcp-server)
+- **GitHub:** [https://github.com/posttu/posttu-sdk](https://github.com/posttu/posttu-sdk)
+
+## License
+
+[MIT](./LICENSE) © Posttu
