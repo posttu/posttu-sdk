@@ -5,7 +5,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6.svg)](https://www.typescriptlang.org/)
 [![zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](./package.json)
 
-Official zero-dependency TypeScript SDK for the **[Posttu API](https://posttu.com)** — automate **OnlyFans**, **Fansly**, **Fanvue**, and **18+ social platforms** (X/Twitter, Instagram, LinkedIn, TikTok, YouTube, Threads, Bluesky, Facebook, Pinterest, Reddit, Snapchat, Mastodon, Google Business, RedGifs) plus unified inbox, social listening, workflow automation, **164 public scrapers**, and Svix webhook signature verification.
+Zero-dependency TypeScript SDK for the **[Posttu API](https://posttu.com)** — automate **OnlyFans**, **Fansly**, **Fanvue**, and **18+ social platforms** (X/Twitter, Instagram, LinkedIn, TikTok, YouTube, Threads, Bluesky, Facebook, Pinterest, Reddit, Snapchat, Mastodon, Google Business, RedGifs) plus unified inbox, social listening, workflow automation, **164 public scrapers**, and Svix webhook signature verification.
 
 - **687 strongly typed operations** across **677 public `/api/v1/*` paths** generated directly from the OpenAPI 3.1 specification (zero `any`)
 - **Zero runtime dependencies** — powered by native `fetch` and Web Crypto (`crypto.subtle`)
