@@ -4493,6 +4493,23 @@ export type FanvueResolveMessageMediaResponse = {
 	}>;
 } | null;
 
+export type FanvueSendMassMessageApiInput = {
+	channelId: string;
+	text?: string;
+	price?: number;
+	mediaUuids?: Array<string>;
+	mediaIds?: Array<string>;
+	includedLists?: {
+		smart?: Array<string>;
+		custom?: Array<string>;
+	};
+	excludedLists?: {
+		smart?: Array<string>;
+		custom?: Array<string>;
+	};
+	[key: string]: unknown;
+};
+
 export type FanvueSendMassMessageResponse = {
 	id: string;
 	recipientCount: number;
@@ -12158,8 +12175,7 @@ export interface PosttuPaths {
 	};
 	"GET /api/v1/posts/{id}": {
 		params: {
-			postId: string;
-			isMultiPost?: boolean;
+			id: string;
 		};
 		response: PostGetResponse;
 	};
@@ -12344,63 +12360,6 @@ export interface PosttuPaths {
 			platform?: "TWITTER" | "INSTAGRAM" | "REDDIT" | "ONLYFANS" | "FANSLY" | "FANVUE" | "TIKTOK" | "REDGIFS" | "THREADS" | "SNAPCHAT" | "BLUESKY" | "YOUTUBE" | "LINKEDIN" | "FACEBOOK" | "PINTEREST" | "MESSENGER" | "SLACK" | "TELEGRAM" | "DISCORD" | "GOOGLE_BUSINESS" | "MASTODON" | "HACKERNEWS" | "SUBSTACK";
 		};
 		response: ListeningAnalyticsResponse;
-	};
-	"POST /api/v1/onlyfans/me": {
-		body: OnlyfansBaseInput;
-		response: OnlyfansMeResponse;
-	};
-	"POST /api/v1/onlyfans/vault": {
-		body: Array<({
-			offset?: number;
-			limit?: number;
-			query?: string;
-		} & OnlyfansBaseInput)>;
-		response: OnlyfansVaultResponse;
-	};
-	"POST /api/v1/onlyfans/vault/album": {
-		body: ({
-			offset?: number;
-			limit?: number;
-			field?: "recent" | "most-liked" | "highest-tips";
-			sort?: "desc" | "asc";
-			list?: string;
-			type?: "photo" | "video" | "audio" | "gif";
-			query?: string;
-		} & OnlyfansBaseInput);
-		response: OnlyfansVaultAlbumResponse;
-	};
-	"POST /api/v1/onlyfans/lists": {
-		body: ({
-			offset?: number;
-			limit?: number;
-			query?: string;
-			skip_users?: string;
-			view?: string;
-			filter?: string;
-		} & OnlyfansBaseInput);
-		response: OnlyfansListsResponse;
-	};
-	"POST /api/v1/onlyfans/list/users": {
-		body: ({
-			ids: Array<string>;
-		} & OnlyfansBaseInput);
-		response: OnlyfansListUsersResponse;
-	};
-	"POST /api/v1/onlyfans/chat/users": {
-		body: ({
-			limit?: number;
-			offset?: number;
-			query?: string;
-			"filter[total_spent]"?: number;
-			"filter[tips]"?: number;
-			"filter[duration]"?: number;
-			"filter[inactive]"?: number;
-			"filter[signed_up_before]"?: string | null;
-			"filter[signed_up_after]"?: string | null;
-			"filter[online]"?: "0" | "1";
-			"filter[recommenders]"?: "0" | "1";
-		} & OnlyfansBaseInput);
-		response: OnlyfansChatUsersResponse;
 	};
 	"POST /api/v1/fansly/account/permissions": {
 		body?: FanslyPermissionsInput;
@@ -14464,7 +14423,7 @@ export interface PosttuPaths {
 		response: FanvueChatTypingResponse;
 	};
 	"POST /api/v1/fanvue/broadcasts/send": {
-		body: FanvueApiBaseInput;
+		body: FanvueSendMassMessageApiInput;
 		response: FanvueChatMassSendResponse;
 	};
 	"POST /api/v1/fanvue/broadcasts/list": {
@@ -15056,6 +15015,14 @@ export interface PosttuPaths {
 		});
 		response: OnlyfansMediaGetResponse;
 	};
+	"POST /api/v1/onlyfans/vault": {
+		body: Array<({
+			offset?: number;
+			limit?: number;
+			query?: string;
+		} & OnlyfansBaseInput)>;
+		response: OnlyfansVaultResponse;
+	};
 	"POST /api/v1/onlyfans/vault/folders": {
 		body: ({
 			offset?: number;
@@ -15143,6 +15110,17 @@ export interface PosttuPaths {
 			};
 		});
 		response: OnlyfansMassMessageSendResponse;
+	};
+	"POST /api/v1/onlyfans/lists": {
+		body: ({
+			offset?: number;
+			limit?: number;
+			query?: string;
+			skip_users?: string;
+			view?: string;
+			filter?: string;
+		} & OnlyfansBaseInput);
+		response: OnlyfansListsResponse;
 	};
 	"POST /api/v1/onlyfans/lists/members": {
 		body: ({

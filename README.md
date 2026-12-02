@@ -7,7 +7,7 @@
 
 Zero-dependency TypeScript SDK for the **[Posttu API](https://posttu.com)** — automate **OnlyFans**, **Fansly**, **Fanvue**, and **18+ social platforms** (X/Twitter, Instagram, LinkedIn, TikTok, YouTube, Threads, Bluesky, Facebook, Pinterest, Reddit, Snapchat, Mastodon, Google Business, RedGifs) plus unified inbox, social listening, workflow automation, **164 public scrapers**, and Svix webhook signature verification.
 
-- **687 strongly typed operations** across **677 public `/api/v1/*` paths** generated directly from the OpenAPI 3.1 specification (zero `any`)
+- **683 strongly typed operations** across **673 public `/api/v1/*` paths** generated directly from the OpenAPI 3.1 specification (zero `any`)
 - **Zero runtime dependencies** — powered by native `fetch` and Web Crypto (`crypto.subtle`)
 - **Universal runtime support** — Node.js 18+, Bun, Deno, Cloudflare Workers, Vercel Edge, and Next.js
 - **Built-in resilience** — automatic exponential backoff + jitter retries on `429` (honoring `Retry-After`) and `502/503/504`
@@ -116,6 +116,7 @@ await posttu.fanvue.conversationsMessageSend({
 // Fetch Fanvue earnings summary
 const summary = await posttu.fanvue.earningsSummary({
   channelId: "ch_fanvue_123",
+  creatorUserUuid: "usr_creator_uuid_123",
 });
 ```
 
@@ -178,7 +179,7 @@ const subreddit = await posttu.scrape.reddit.subreddit({ subreddit: "SideProject
 
 ### Typed Low-Level Requests (`posttu.request`)
 
-Call any of the 687 OpenAPI operations directly with full compile-time checking of path parameters, query parameters, JSON body, and response types:
+Call any of the 683 OpenAPI operations directly with full compile-time checking of path parameters, query parameters, JSON body, and response types:
 
 ```ts
 const keywords = await posttu.request("GET", "/api/v1/inbox/listening/keywords");
@@ -261,7 +262,7 @@ try {
 | Category | Namespaces |
 | --- | --- |
 | **Core** | `posts`, `calendar`, `media`, `tags`, `inbox`, `listening`, `workflows`, `profile` |
-| **Creator Platforms** | `onlyfans` (28 ops), `fansly` (82 ops), `fanvue` (104 ops) |
+| **Creator Platforms** | `onlyfans` (24 ops), `fansly` (82 ops), `fanvue` (104 ops) |
 | **Mainstream & Communities** | `twitter` (15), `instagram` (19), `linkedin` (19), `tiktok` (13), `youtube` (8), `threads` (17), `bluesky` (23), `facebook` (22), `pinterest` (22), `reddit` (19), `snapchat` (14), `mastodon` (38), `googleBusiness` (11), `redgifs` (12) |
 | **Public Scrapers** | `scrape` (164 ops across `tiktok`, `instagram`, `youtube`, `twitter`, `reddit`, `linkedin`, `facebook`, `github`, `google`, `rumble`, `truthsocial`, `threads`, `bluesky`, `pinterest`, `twitch`, `appleMusic`, `spotify`, `soundcloud`, `kwai`, `kick`, `snapchat`, `amazon`, plus `linktree`, `komi`, `pillar`, `linkbio`, `linkme`) |
 

@@ -221,7 +221,10 @@ describe("Posttu client", () => {
 		await client.posts.get("post/123");
 		await client.workflows.deleteStep("wkf_1", "step_2");
 		await client.request("GET", "/api/v1/inbox/listening/keywords");
-		await client.request("POST", "/api/v1/onlyfans/me", {
+		await client.request("GET", "/api/v1/posts/{id}", {
+			params: { id: "post_abc123" },
+		});
+		await client.request("POST", "/api/v1/onlyfans/account/me", {
 			body: { channelId: "ch_of_9" },
 		});
 
@@ -233,7 +236,8 @@ describe("Posttu client", () => {
 		expect(mockFetch.mock.calls[2]?.[0]).toBe(
 			"https://posttu.com/api/v1/inbox/listening/keywords",
 		);
-		expect(mockFetch.mock.calls[3]?.[0]).toBe("https://posttu.com/api/v1/onlyfans/me");
+		expect(mockFetch.mock.calls[3]?.[0]).toBe("https://posttu.com/api/v1/posts/post_abc123");
+		expect(mockFetch.mock.calls[4]?.[0]).toBe("https://posttu.com/api/v1/onlyfans/account/me");
 	});
 
 	it("parses structured PosttuApiError with status, code, details, and requestId", async () => {

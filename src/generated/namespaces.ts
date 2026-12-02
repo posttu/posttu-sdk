@@ -165,18 +165,6 @@ export interface ProfileNamespace {
 }
 
 export interface OnlyfansNamespace {
-	/** Get user (`POST /api/v1/onlyfans/me`) */
-	me: (body: PosttuPaths["POST /api/v1/onlyfans/me"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/me"]["response"]>;
-	/** List OnlyFans media vaults (`POST /api/v1/onlyfans/vault`) */
-	vault: (body: PosttuPaths["POST /api/v1/onlyfans/vault"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/vault"]["response"]>;
-	/** Get vault album (`POST /api/v1/onlyfans/vault/album`) */
-	vaultAlbum: (body: PosttuPaths["POST /api/v1/onlyfans/vault/album"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/vault/album"]["response"]>;
-	/** List OnlyFans lists (`POST /api/v1/onlyfans/lists`) */
-	lists: (body: PosttuPaths["POST /api/v1/onlyfans/lists"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/lists"]["response"]>;
-	/** Get users in a list (`POST /api/v1/onlyfans/list/users`) */
-	listUsers: (body: PosttuPaths["POST /api/v1/onlyfans/list/users"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/list/users"]["response"]>;
-	/** Get chat users (`POST /api/v1/onlyfans/chat/users`) */
-	chatUsers: (body: PosttuPaths["POST /api/v1/onlyfans/chat/users"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/chat/users"]["response"]>;
 	/** Get the authenticated OnlyFans creator profile (`POST /api/v1/onlyfans/account/me`) */
 	accountMe: (body: PosttuPaths["POST /api/v1/onlyfans/account/me"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/account/me"]["response"]>;
 	/** Get OnlyFans subscriber counts (`GET /api/v1/onlyfans/subscribers/count`) */
@@ -189,6 +177,8 @@ export interface OnlyfansNamespace {
 	postsDelete: (body: PosttuPaths["POST /api/v1/onlyfans/posts/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/posts/delete"]["response"]>;
 	/** Get OnlyFans media by IDs (`POST /api/v1/onlyfans/media/get`) */
 	mediaGet: (body: PosttuPaths["POST /api/v1/onlyfans/media/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/media/get"]["response"]>;
+	/** List OnlyFans media vaults (`POST /api/v1/onlyfans/vault`) */
+	vault: (body: PosttuPaths["POST /api/v1/onlyfans/vault"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/vault"]["response"]>;
 	/** List OnlyFans vault folder media (`POST /api/v1/onlyfans/vault/folders`) */
 	vaultFolders: (body: PosttuPaths["POST /api/v1/onlyfans/vault/folders"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/vault/folders"]["response"]>;
 	/** List OnlyFans conversations (`POST /api/v1/onlyfans/conversations`) */
@@ -203,6 +193,8 @@ export interface OnlyfansNamespace {
 	conversationsMessageSend: (body: PosttuPaths["POST /api/v1/onlyfans/conversations/message/send"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/conversations/message/send"]["response"]>;
 	/** Send an OnlyFans mass message broadcast (`POST /api/v1/onlyfans/broadcasts`) */
 	broadcasts: (body: PosttuPaths["POST /api/v1/onlyfans/broadcasts"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/broadcasts"]["response"]>;
+	/** List OnlyFans lists (`POST /api/v1/onlyfans/lists`) */
+	lists: (body: PosttuPaths["POST /api/v1/onlyfans/lists"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/lists"]["response"]>;
 	/** List users in OnlyFans lists (`POST /api/v1/onlyfans/lists/members`) */
 	listsMembers: (body: PosttuPaths["POST /api/v1/onlyfans/lists/members"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/lists/members"]["response"]>;
 	/** Add a fan to an OnlyFans list (`POST /api/v1/onlyfans/lists/members/add`) */
@@ -1671,18 +1663,13 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			overview: (body, options) => exec({ method: "POST", path: "/api/v1/profile/overview", body, options }),
 		},
 		onlyfans: {
-			me: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/me", body, options }),
-			vault: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/vault", body, options }),
-			vaultAlbum: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/vault/album", body, options }),
-			lists: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/lists", body, options }),
-			listUsers: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/list/users", body, options }),
-			chatUsers: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/chat/users", body, options }),
 			accountMe: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/account/me", body, options }),
 			subscribersCount: (query, options) => exec({ method: "GET", path: "/api/v1/onlyfans/subscribers/count", query, options }),
 			postsGet: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/posts/get", body, options }),
 			postsUpdate: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/posts/update", body, options }),
 			postsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/posts/delete", body, options }),
 			mediaGet: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/media/get", body, options }),
+			vault: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/vault", body, options }),
 			vaultFolders: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/vault/folders", body, options }),
 			conversations: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/conversations", body, options }),
 			conversationsInbox: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/conversations/inbox", body, options }),
@@ -1690,6 +1677,7 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			conversationsUsers: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/conversations/users", body, options }),
 			conversationsMessageSend: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/conversations/message/send", body, options }),
 			broadcasts: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/broadcasts", body, options }),
+			lists: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/lists", body, options }),
 			listsMembers: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/lists/members", body, options }),
 			listsMembersAdd: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/lists/members/add", body, options }),
 			listsMembersRemove: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/lists/members/remove", body, options }),
