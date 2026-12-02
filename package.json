@@ -7,7 +7,7 @@
   "homepage": "https://docs.posttu.com/sdk",
   "repository": {
     "type": "git",
-    "url": "https://github.com/posttu/posttu-sdk.git"
+    "url": "git+https://github.com/posttu/posttu-sdk.git"
   },
   "bugs": {
     "url": "https://github.com/posttu/posttu-sdk/issues"
