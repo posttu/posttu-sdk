@@ -226,7 +226,7 @@ function createAttemptSignal(
 /**
  * TypeScript client for the Posttu REST API.
  *
- * Supports all 683 public `/api/v1/*` operations across 26 domain namespaces
+ * Supports all 677 public `/api/v1/*` operations across 26 domain namespaces
  * (OnlyFans, Fansly, Fanvue, X/Twitter, Instagram, LinkedIn, TikTok, YouTube,
  * Threads, Bluesky, Facebook, Pinterest, Reddit, Snapchat, Mastodon, Google Business,
  * RedGifs, Posts, Calendar, Media, Tags, Inbox, Social Listening, Workflows, Profile,

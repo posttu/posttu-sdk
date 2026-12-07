@@ -1561,12 +1561,9 @@ export type FanslyAnalyticsApiInput = {
 
 export type FanslyAnalyticsBroadcastApiInput = {
 	channelId: string;
-	broadcastId: string;
-};
-
-export type FanslyAnalyticsMediaApiInput = {
-	channelId: string;
-	mediaId: string;
+	before?: (string | number);
+	limit?: number;
+	broadcastId?: string;
 };
 
 export type FanslyAnalyticsMediaOfferApiInput = {
@@ -1647,9 +1644,31 @@ export type FanslyBroadcastMessage = {
 	createdAt: number;
 };
 
+export type FanslyBroadcastMessageStatItem = {
+	id: string;
+	groupId?: string;
+	senderId?: string;
+	content?: string;
+	createdAt?: number;
+	deletedAt?: number | null;
+	totalTipAmount?: number;
+	attachments?: Array<{
+		contentId: string;
+		contentType: number;
+		pos?: number;
+		messageId?: string | null;
+	}>;
+	stats?: {
+		total?: number;
+		delivered?: number;
+		read?: number;
+	};
+	[key: string]: unknown;
+};
+
 export type FanslyBroadcastStatsResponse = {
 	success: boolean;
-	data: Record<string, unknown> | null;
+	data: FanslyMessageBroadcastStats;
 };
 
 export type FanslyCancelScheduledPostApiInput = {
@@ -1908,12 +1927,6 @@ export type FanslyEditPostApiInput = {
 export type FanslyEditPostResponse = {
 	success: boolean;
 	data: FanslyPost;
-};
-
-export type FanslyFanListMembershipApiInput = {
-	channelId: string;
-	listId: string;
-	subscriberId: string;
 };
 
 export type FanslyFollowersApiInput = {
@@ -2250,7 +2263,7 @@ export type FanslyGetWallsResponse = {
 	metadata?: unknown;
 	defaultWall: boolean;
 	mainWall: boolean;
-	private: boolean;
+	private: number;
 	pos: number;
 };
 
@@ -2344,11 +2357,6 @@ export type FanslyMediaOfferStatsResponse = {
 	data: Record<string, unknown> | null;
 };
 
-export type FanslyMediaStatsResponse = {
-	success: boolean;
-	data: Record<string, unknown> | null;
-};
-
 export type FanslyMessage = {
 	id: string;
 	accountId: string;
@@ -2383,11 +2391,6 @@ export type FanslyMessage = {
 	totalTipAmount: number;
 };
 
-export type FanslyMessageApiInput = {
-	channelId: string;
-	messageId: string;
-};
-
 export type FanslyMessageBatchApiInput = {
 	channelId: string;
 	messageIds: Array<string>;
@@ -2397,6 +2400,19 @@ export type FanslyMessageBatchResponse = {
 	success: boolean;
 	data: (FanslyMessage & Record<string, unknown> | null);
 };
+
+export type FanslyMessageBroadcastStats = {
+	messages: Array<FanslyBroadcastMessageStatItem>;
+	accountMedia?: Array<unknown>;
+	accountMediaBundles?: Array<unknown>;
+	tipGoals?: Array<unknown>;
+	tips?: Array<unknown>;
+	aggregationData?: {
+		accountMedia?: Array<unknown>;
+		accountMediaBundles?: Array<unknown>;
+		[key: string]: unknown;
+	};
+} | null;
 
 export type FanslyMessageDeleteApiInput = {
 	channelId: string;
@@ -2414,11 +2430,6 @@ export type FanslyMessageLikeApiInput = {
 	channelId: string;
 	messageId: string;
 	type?: number;
-};
-
-export type FanslyMessageResponse = {
-	success: boolean;
-	data: (FanslyMessage & Record<string, unknown> | null);
 };
 
 export type FanslyMessagesUnreadApiInput = {
@@ -2680,13 +2691,6 @@ export type FanslySubscriber = {
 	listIds?: Array<string>;
 };
 
-export type FanslySubscriberAddToListResponse = {
-	success: boolean;
-	data: {
-		success: boolean;
-	} | null;
-};
-
 export type FanslySubscriberDetailsApiInput = {
 	channelId: string;
 	subscriberId: string;
@@ -2695,24 +2699,6 @@ export type FanslySubscriberDetailsApiInput = {
 export type FanslySubscriberDetailsResponse = {
 	success: boolean;
 	data: (FanslySubscriber & Record<string, unknown> | null);
-};
-
-export type FanslySubscriberList = {
-	id: string;
-	name: string;
-	memberCount: number;
-};
-
-export type FanslySubscriberListsResponse = {
-	success: boolean;
-	data: Array<FanslySubscriberList> | null;
-};
-
-export type FanslySubscriberRemoveFromListResponse = {
-	success: boolean;
-	data: {
-		success: boolean;
-	} | null;
 };
 
 export type FanslySubscriberUpdateApiInput = {
@@ -2738,10 +2724,6 @@ export type FanslySubscribersListApiInput = {
 	query?: string;
 	tierId?: string;
 	listIds?: Array<string>;
-};
-
-export type FanslySubscribersListsApiInput = {
-	channelId: string;
 };
 
 export type FanslySubscribersResponse = {
@@ -2892,13 +2874,6 @@ export type FanslyUnlikePostResponse = {
 	data: Record<string, unknown> | null;
 };
 
-export type FanslyUnlockMessageResponse = {
-	success: boolean;
-	data: {
-		success: boolean;
-	} | null;
-};
-
 export type FanslyUnmuteResponse = {
 	success: boolean;
 	data: FanslyAccountDetail;
@@ -3040,7 +3015,7 @@ export type FanslyWall = {
 	metadata?: unknown;
 	defaultWall: boolean;
 	mainWall: boolean;
-	private: boolean;
+	private: number;
 	pos: number;
 } | null;
 
@@ -7791,6 +7766,7 @@ export type OtherPlatformSettings = {
 		pinToWalls?: Array<string>;
 		permissionPresetId?: string;
 		postToFyp?: boolean;
+		fypOnly?: boolean;
 		tipgoal?: string | null;
 		media?: Array<{
 			items: Array<{
@@ -14826,17 +14802,9 @@ export interface PosttuPaths {
 		body: FanslyMessageDeleteApiInput;
 		response: FanslyDeleteMessageResponse;
 	};
-	"POST /api/v1/fansly/conversations/message/get": {
-		body: FanslyMessageApiInput;
-		response: FanslyMessageResponse;
-	};
 	"POST /api/v1/fansly/conversations/messages/batch": {
 		body: FanslyMessageBatchApiInput;
 		response: FanslyMessageBatchResponse;
-	};
-	"POST /api/v1/fansly/conversations/message/unlock": {
-		body: FanslyMessageApiInput;
-		response: FanslyUnlockMessageResponse;
 	};
 	"POST /api/v1/fansly/conversations/message/like": {
 		body: FanslyMessageLikeApiInput;
@@ -14882,21 +14850,9 @@ export interface PosttuPaths {
 		body: FanslyDeleteNoteApiInput;
 		response: FanslyDeleteNoteResponse;
 	};
-	"POST /api/v1/fansly/lists/members/add": {
-		body: FanslyFanListMembershipApiInput;
-		response: FanslySubscriberAddToListResponse;
-	};
-	"POST /api/v1/fansly/lists/members/remove": {
-		body: FanslyFanListMembershipApiInput;
-		response: FanslySubscriberRemoveFromListResponse;
-	};
 	"POST /api/v1/fansly/subscriptions/active": {
 		body: FanslySubscriptionsMyApiInput;
 		response: FanslyMySubscriptionsResponse;
-	};
-	"POST /api/v1/fansly/subscribers/lists": {
-		body: FanslySubscribersListsApiInput;
-		response: FanslySubscriberListsResponse;
 	};
 	"POST /api/v1/fansly/subscriptions/tiers": {
 		body: FanslyTiersApiInput;
@@ -14961,10 +14917,6 @@ export interface PosttuPaths {
 	"POST /api/v1/fansly/analytics/broadcast": {
 		body: FanslyAnalyticsBroadcastApiInput;
 		response: FanslyBroadcastStatsResponse;
-	};
-	"POST /api/v1/fansly/analytics/media": {
-		body: FanslyAnalyticsMediaApiInput;
-		response: FanslyMediaStatsResponse;
 	};
 	"POST /api/v1/fansly/lists": {
 		body: FanslyAccountListsApiInput;

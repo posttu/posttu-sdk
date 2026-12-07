@@ -302,12 +302,8 @@ export interface FanslyNamespace {
 	conversationsMessageSend: (body: PosttuPaths["POST /api/v1/fansly/conversations/message/send"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/conversations/message/send"]["response"]>;
 	/** Delete a Fansly message (`POST /api/v1/fansly/conversations/message/delete`) */
 	conversationsMessageDelete: (body: PosttuPaths["POST /api/v1/fansly/conversations/message/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/conversations/message/delete"]["response"]>;
-	/** Get a Fansly message (`POST /api/v1/fansly/conversations/message/get`) */
-	conversationsMessageGet: (body: PosttuPaths["POST /api/v1/fansly/conversations/message/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/conversations/message/get"]["response"]>;
 	/** Get Fansly messages in batch (`POST /api/v1/fansly/conversations/messages/batch`) */
 	conversationsMessagesBatch: (body: PosttuPaths["POST /api/v1/fansly/conversations/messages/batch"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/conversations/messages/batch"]["response"]>;
-	/** Unlock a Fansly message (`POST /api/v1/fansly/conversations/message/unlock`) */
-	conversationsMessageUnlock: (body: PosttuPaths["POST /api/v1/fansly/conversations/message/unlock"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/conversations/message/unlock"]["response"]>;
 	/** Like a Fansly message (`POST /api/v1/fansly/conversations/message/like`) */
 	conversationsMessageLike: (body: PosttuPaths["POST /api/v1/fansly/conversations/message/like"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/conversations/message/like"]["response"]>;
 	/** Unlike a Fansly message (`POST /api/v1/fansly/conversations/message/unlike`) */
@@ -330,14 +326,8 @@ export interface FanslyNamespace {
 	fansNotesCreate: (body: PosttuPaths["POST /api/v1/fansly/fans/notes/create"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/fans/notes/create"]["response"]>;
 	/** Delete a Fansly subscriber note (`POST /api/v1/fansly/fans/notes/delete`) */
 	fansNotesDelete: (body: PosttuPaths["POST /api/v1/fansly/fans/notes/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/fans/notes/delete"]["response"]>;
-	/** Add a subscriber to a Fansly list (`POST /api/v1/fansly/lists/members/add`) */
-	listsMembersAdd: (body: PosttuPaths["POST /api/v1/fansly/lists/members/add"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/lists/members/add"]["response"]>;
-	/** Remove a subscriber from a Fansly list (`POST /api/v1/fansly/lists/members/remove`) */
-	listsMembersRemove: (body: PosttuPaths["POST /api/v1/fansly/lists/members/remove"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/lists/members/remove"]["response"]>;
 	/** List Fansly subscriptions (`POST /api/v1/fansly/subscriptions/active`) */
 	subscriptionsActive: (body: PosttuPaths["POST /api/v1/fansly/subscriptions/active"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/subscriptions/active"]["response"]>;
-	/** List Fansly subscriber lists (`POST /api/v1/fansly/subscribers/lists`) */
-	subscribersLists: (body: PosttuPaths["POST /api/v1/fansly/subscribers/lists"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/subscribers/lists"]["response"]>;
 	/** List Fansly subscription tiers (`POST /api/v1/fansly/subscriptions/tiers`) */
 	subscriptionsTiers: (body: PosttuPaths["POST /api/v1/fansly/subscriptions/tiers"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/subscriptions/tiers"]["response"]>;
 	/** Create a Fansly subscription tier (`POST /api/v1/fansly/subscriptions/tiers/create`) */
@@ -370,8 +360,6 @@ export interface FanslyNamespace {
 	analyticsMediaOfferNew: (body: PosttuPaths["POST /api/v1/fansly/analytics/media-offer/new"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/analytics/media-offer/new"]["response"]>;
 	/** Get Fansly broadcast stats (`POST /api/v1/fansly/analytics/broadcast`) */
 	analyticsBroadcast: (body: PosttuPaths["POST /api/v1/fansly/analytics/broadcast"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/analytics/broadcast"]["response"]>;
-	/** Get Fansly media stats (`POST /api/v1/fansly/analytics/media`) */
-	analyticsMedia: (body: PosttuPaths["POST /api/v1/fansly/analytics/media"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/analytics/media"]["response"]>;
 	/** List Fansly account lists (`POST /api/v1/fansly/lists`) */
 	lists: (body: PosttuPaths["POST /api/v1/fansly/lists"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/lists"]["response"]>;
 	/** Create a Fansly list (`POST /api/v1/fansly/lists/create`) */
@@ -1732,9 +1720,7 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			conversationsTyping: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/conversations/typing", body, options }),
 			conversationsMessageSend: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/conversations/message/send", body, options }),
 			conversationsMessageDelete: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/conversations/message/delete", body, options }),
-			conversationsMessageGet: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/conversations/message/get", body, options }),
 			conversationsMessagesBatch: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/conversations/messages/batch", body, options }),
-			conversationsMessageUnlock: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/conversations/message/unlock", body, options }),
 			conversationsMessageLike: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/conversations/message/like", body, options }),
 			conversationsMessageUnlike: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/conversations/message/unlike", body, options }),
 			conversationsTypingAnnounce: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/conversations/typing/announce", body, options }),
@@ -1746,10 +1732,7 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			subscribersUpdate: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/subscribers/update", body, options }),
 			fansNotesCreate: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/fans/notes/create", body, options }),
 			fansNotesDelete: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/fans/notes/delete", body, options }),
-			listsMembersAdd: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/lists/members/add", body, options }),
-			listsMembersRemove: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/lists/members/remove", body, options }),
 			subscriptionsActive: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/subscriptions/active", body, options }),
-			subscribersLists: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/subscribers/lists", body, options }),
 			subscriptionsTiers: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/subscriptions/tiers", body, options }),
 			subscriptionsTiersCreate: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/subscriptions/tiers/create", body, options }),
 			subscriptionsTiersEdit: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/subscriptions/tiers/edit", body, options }),
@@ -1766,7 +1749,6 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			analyticsMediaOffer: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/analytics/media-offer", body, options }),
 			analyticsMediaOfferNew: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/analytics/media-offer/new", body, options }),
 			analyticsBroadcast: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/analytics/broadcast", body, options }),
-			analyticsMedia: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/analytics/media", body, options }),
 			lists: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/lists", body, options }),
 			listsCreate: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/lists/create", body, options }),
 			fansSearch: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/fans/search", body, options }),
