@@ -1,6 +1,6 @@
 {
   "name": "@posttu/sdk",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Zero-dependency TypeScript SDK for the Posttu API — OnlyFans API, Fansly API, Fanvue API, 18+ social platforms, social listening, workflows, scrapers, and Svix webhook verification.",
   "license": "MIT",
   "author": "Posttu <support@posttu.com>",
