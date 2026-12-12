@@ -92,6 +92,18 @@ const CORE_OPERATION_MAP = {
 	"GET /api/v1/workflow/pieces/{pieceName}": { ns: "workflows", method: "getPiece" },
 	"GET /api/v1/workflow/connections": { ns: "workflows", method: "listConnections" },
 
+	// automations (Simple Automations)
+	"GET /api/v1/automations/templates": { ns: "automations", method: "listTemplates" },
+	"GET /api/v1/automations": { ns: "automations", method: "list" },
+	"POST /api/v1/automations": { ns: "automations", method: "create" },
+	"GET /api/v1/automations/{id}": { ns: "automations", method: "get" },
+	"PATCH /api/v1/automations/{id}": { ns: "automations", method: "update" },
+	"DELETE /api/v1/automations/{id}": { ns: "automations", method: "delete" },
+	"POST /api/v1/automations/{id}/active": { ns: "automations", method: "setActive" },
+	"POST /api/v1/automations/{id}/convert-to-dag": { ns: "automations", method: "convertToDag" },
+	"POST /api/v1/automations/{id}/dry-run": { ns: "automations", method: "dryRun" },
+	"POST /api/v1/automations/{id}/posts": { ns: "automations", method: "attachPosts" },
+
 	// profile
 	"POST /api/v1/profile/overview": { ns: "profile", method: "overview" },
 };
@@ -103,6 +115,7 @@ const NAMESPACE_ORDER = [
 	"tags",
 	"inbox",
 	"listening",
+	"automations",
 	"workflows",
 	"profile",
 	"onlyfans",

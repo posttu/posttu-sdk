@@ -12141,6 +12141,115 @@ export interface PosttuPaths {
 		};
 		response: WorkflowCancelResponse;
 	};
+	"GET /api/v1/automations/templates": {
+		query?: {
+			platforms?: string;
+			category?: "auto_plug" | "auto_repost" | "comment_to_dm" | "auto_repurpose" | "auto_moderate" | "auto_cleanup";
+		};
+		response: Record<string, unknown>;
+	};
+	"GET /api/v1/automations": {
+		query?: {
+			scope?: "GLOBAL" | "CHANNEL" | "POST";
+			channelId?: string;
+			postId?: string;
+			includeCompleted?: "true" | "false";
+			onlyReusable?: "true" | "false";
+		};
+		response: Record<string, unknown>;
+	};
+	"POST /api/v1/automations": {
+		body: {
+			name: string;
+			description?: string;
+			templateId?: string;
+			scope?: "GLOBAL" | "CHANNEL" | "POST";
+			channelIds?: Array<string>;
+			postIds?: Array<string>;
+			platforms?: Array<string>;
+			config?: Record<string, unknown>;
+			isActive?: boolean;
+			isOneOff?: boolean;
+			postOverrides?: Record<string, {
+				plugText?: string;
+				dmText?: string;
+				publicReplyText?: string;
+				linkUrl?: string;
+				customNotes?: string;
+			}>;
+		};
+		response: Record<string, unknown>;
+	};
+	"GET /api/v1/automations/{id}": {
+		params: {
+			id: string;
+		};
+		response: Record<string, unknown>;
+	};
+	"PATCH /api/v1/automations/{id}": {
+		params: {
+			id: string;
+		};
+		body?: {
+			name?: string;
+			description?: string | null;
+			config?: Record<string, unknown>;
+			isActive?: boolean;
+		};
+		response: Record<string, unknown>;
+	};
+	"DELETE /api/v1/automations/{id}": {
+		params: {
+			id: string;
+		};
+		response: Record<string, unknown>;
+	};
+	"POST /api/v1/automations/{id}/active": {
+		params: {
+			id: string;
+		};
+		body: {
+			isActive: boolean;
+		};
+		response: Record<string, unknown>;
+	};
+	"POST /api/v1/automations/{id}/convert-to-dag": {
+		params: {
+			id: string;
+		};
+		body?: {
+			mode?: "in_place" | "duplicate";
+		};
+		response: Record<string, unknown>;
+	};
+	"POST /api/v1/automations/{id}/dry-run": {
+		params: {
+			id: string;
+		};
+		body?: {
+			postId?: string;
+			samplePayload?: Record<string, unknown>;
+			config?: Record<string, unknown>;
+		};
+		response: Record<string, unknown>;
+	};
+	"POST /api/v1/automations/{id}/posts": {
+		params: {
+			id: string;
+		};
+		body: {
+			postIds: Array<string>;
+			muted?: boolean;
+			overrideSettings?: {
+				plugText?: string;
+				dmText?: string;
+				publicReplyText?: string;
+				linkUrl?: string;
+				customNotes?: string;
+			} | null;
+		};
+		response: Record<string, unknown>;
+	};
 	"POST /api/v1/posts": {
 		body?: ListPostsQuery;
 		response: PostsListResponse;

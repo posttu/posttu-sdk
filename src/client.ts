@@ -1,6 +1,7 @@
 import { PosttuApiError } from "./errors";
 import {
 	createPosttuNamespaces,
+	type AutomationsNamespace,
 	type BlueskyNamespace,
 	type CalendarNamespace,
 	type FacebookNamespace,
@@ -246,6 +247,7 @@ export class Posttu implements PosttuNamespaces {
 	public readonly tags: TagsNamespace;
 	public readonly inbox: InboxNamespace;
 	public readonly listening: ListeningNamespace;
+	public readonly automations: AutomationsNamespace;
 	public readonly workflows: WorkflowsNamespace;
 	public readonly profile: ProfileNamespace;
 	public readonly onlyfans: OnlyfansNamespace;
@@ -299,6 +301,7 @@ export class Posttu implements PosttuNamespaces {
 		this.tags = namespaces.tags;
 		this.inbox = namespaces.inbox;
 		this.listening = namespaces.listening;
+		this.automations = namespaces.automations;
 		this.workflows = namespaces.workflows;
 		this.profile = namespaces.profile;
 		this.onlyfans = namespaces.onlyfans;

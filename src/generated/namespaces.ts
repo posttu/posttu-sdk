@@ -120,6 +120,29 @@ export interface ListeningNamespace {
 	analytics: (query?: PosttuPaths["GET /api/v1/inbox/listening/analytics"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/inbox/listening/analytics"]["response"]>;
 }
 
+export interface AutomationsNamespace {
+	/** List Simple Automation templates (`GET /api/v1/automations/templates`) */
+	listTemplates: (query?: PosttuPaths["GET /api/v1/automations/templates"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/automations/templates"]["response"]>;
+	/** List Simple Automations (`GET /api/v1/automations`) */
+	list: (query?: PosttuPaths["GET /api/v1/automations"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/automations"]["response"]>;
+	/** Create a Simple Automation (`POST /api/v1/automations`) */
+	create: (body: PosttuPaths["POST /api/v1/automations"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/automations"]["response"]>;
+	/** Get a Simple Automation (`GET /api/v1/automations/{id}`) */
+	get: (id: string, options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/automations/{id}"]["response"]>;
+	/** Update a Simple Automation (`PATCH /api/v1/automations/{id}`) */
+	update: (id: string, body?: PosttuPaths["PATCH /api/v1/automations/{id}"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["PATCH /api/v1/automations/{id}"]["response"]>;
+	/** Delete a Simple Automation (`DELETE /api/v1/automations/{id}`) */
+	delete: (id: string, options?: PosttuRequestOptions) => Promise<PosttuPaths["DELETE /api/v1/automations/{id}"]["response"]>;
+	/** Pause or resume a Simple Automation (`POST /api/v1/automations/{id}/active`) */
+	setActive: (id: string, body: PosttuPaths["POST /api/v1/automations/{id}/active"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/automations/{id}/active"]["response"]>;
+	/** Convert Simple Automation to Advanced Workflow (`POST /api/v1/automations/{id}/convert-to-dag`) */
+	convertToDag: (id: string, body?: PosttuPaths["POST /api/v1/automations/{id}/convert-to-dag"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/automations/{id}/convert-to-dag"]["response"]>;
+	/** Dry-run Simple Automation rules (`POST /api/v1/automations/{id}/dry-run`) */
+	dryRun: (id: string, body?: PosttuPaths["POST /api/v1/automations/{id}/dry-run"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/automations/{id}/dry-run"]["response"]>;
+	/** Attach, mute, or customize a Simple Automation on posts (`POST /api/v1/automations/{id}/posts`) */
+	attachPosts: (id: string, body: PosttuPaths["POST /api/v1/automations/{id}/posts"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/automations/{id}/posts"]["response"]>;
+}
+
 export interface WorkflowsNamespace {
 	/** List available workflow pieces (`GET /api/v1/workflow/pieces`) */
 	listPieces: (query?: PosttuPaths["GET /api/v1/workflow/pieces"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/workflow/pieces"]["response"]>;
@@ -1553,6 +1576,7 @@ export interface PosttuNamespaces {
 	tags: TagsNamespace;
 	inbox: InboxNamespace;
 	listening: ListeningNamespace;
+	automations: AutomationsNamespace;
 	workflows: WorkflowsNamespace;
 	profile: ProfileNamespace;
 	onlyfans: OnlyfansNamespace;
@@ -1626,6 +1650,18 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			updateKeyword: (id, body, options) => exec({ method: "PATCH", path: "/api/v1/inbox/listening/keywords/{id}", params: { id }, body: body ?? {}, options }),
 			deleteKeyword: (id, options) => exec({ method: "DELETE", path: "/api/v1/inbox/listening/keywords/{id}", params: { id }, options }),
 			analytics: (query, options) => exec({ method: "GET", path: "/api/v1/inbox/listening/analytics", query, options }),
+		},
+		automations: {
+			listTemplates: (query, options) => exec({ method: "GET", path: "/api/v1/automations/templates", query, options }),
+			list: (query, options) => exec({ method: "GET", path: "/api/v1/automations", query, options }),
+			create: (body, options) => exec({ method: "POST", path: "/api/v1/automations", body, options }),
+			get: (id, options) => exec({ method: "GET", path: "/api/v1/automations/{id}", params: { id }, options }),
+			update: (id, body, options) => exec({ method: "PATCH", path: "/api/v1/automations/{id}", params: { id }, body: body ?? {}, options }),
+			delete: (id, options) => exec({ method: "DELETE", path: "/api/v1/automations/{id}", params: { id }, options }),
+			setActive: (id, body, options) => exec({ method: "POST", path: "/api/v1/automations/{id}/active", params: { id }, body, options }),
+			convertToDag: (id, body, options) => exec({ method: "POST", path: "/api/v1/automations/{id}/convert-to-dag", params: { id }, body: body ?? {}, options }),
+			dryRun: (id, body, options) => exec({ method: "POST", path: "/api/v1/automations/{id}/dry-run", params: { id }, body: body ?? {}, options }),
+			attachPosts: (id, body, options) => exec({ method: "POST", path: "/api/v1/automations/{id}/posts", params: { id }, body, options }),
 		},
 		workflows: {
 			listPieces: (query, options) => exec({ method: "GET", path: "/api/v1/workflow/pieces", query, options }),
