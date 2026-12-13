@@ -214,6 +214,8 @@ export interface OnlyfansNamespace {
 	conversationsUsers: (body: PosttuPaths["POST /api/v1/onlyfans/conversations/users"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/conversations/users"]["response"]>;
 	/** Send an OnlyFans direct message (`POST /api/v1/onlyfans/conversations/message/send`) */
 	conversationsMessageSend: (body: PosttuPaths["POST /api/v1/onlyfans/conversations/message/send"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/conversations/message/send"]["response"]>;
+	/** Get OnlyFans message statistics (`POST /api/v1/onlyfans/conversations/message/stats`) */
+	conversationsMessageStats: (body: PosttuPaths["POST /api/v1/onlyfans/conversations/message/stats"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/conversations/message/stats"]["response"]>;
 	/** Send an OnlyFans mass message broadcast (`POST /api/v1/onlyfans/broadcasts`) */
 	broadcasts: (body: PosttuPaths["POST /api/v1/onlyfans/broadcasts"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/broadcasts"]["response"]>;
 	/** List OnlyFans lists (`POST /api/v1/onlyfans/lists`) */
@@ -295,6 +297,16 @@ export interface FanslyNamespace {
 	vaultFolders: (body: PosttuPaths["POST /api/v1/fansly/vault/folders"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/vault/folders"]["response"]>;
 	/** Get Fansly media by IDs (`POST /api/v1/fansly/media/get`) */
 	mediaGet: (body: PosttuPaths["POST /api/v1/fansly/media/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/media/get"]["response"]>;
+	/** Get Fansly account media offers by IDs (`POST /api/v1/fansly/media/account/get`) */
+	mediaAccountGet: (body: PosttuPaths["POST /api/v1/fansly/media/account/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/media/account/get"]["response"]>;
+	/** Get Fansly media bundles by IDs (`POST /api/v1/fansly/media/bundles/get`) */
+	mediaBundlesGet: (body: PosttuPaths["POST /api/v1/fansly/media/bundles/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/media/bundles/get"]["response"]>;
+	/** Update Fansly media offer permissions (`POST /api/v1/fansly/media/permissions/update`) */
+	mediaPermissionsUpdate: (body: PosttuPaths["POST /api/v1/fansly/media/permissions/update"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/media/permissions/update"]["response"]>;
+	/** Get Fansly media purchase history (`POST /api/v1/fansly/media/purchase-history`) */
+	mediaPurchaseHistory: (body: PosttuPaths["POST /api/v1/fansly/media/purchase-history"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/media/purchase-history"]["response"]>;
+	/** List Fansly media offers by location (`POST /api/v1/fansly/media/offers/location`) */
+	mediaOffersLocation: (body: PosttuPaths["POST /api/v1/fansly/media/offers/location"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/media/offers/location"]["response"]>;
 	/** Delete Fansly media (`POST /api/v1/fansly/media/delete`) */
 	mediaDelete: (body: PosttuPaths["POST /api/v1/fansly/media/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/media/delete"]["response"]>;
 	/** Create a Fansly vault album (`POST /api/v1/fansly/vault/folders/create`) */
@@ -383,6 +395,12 @@ export interface FanslyNamespace {
 	analyticsMediaOfferNew: (body: PosttuPaths["POST /api/v1/fansly/analytics/media-offer/new"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/analytics/media-offer/new"]["response"]>;
 	/** Get Fansly broadcast stats (`POST /api/v1/fansly/analytics/broadcast`) */
 	analyticsBroadcast: (body: PosttuPaths["POST /api/v1/fansly/analytics/broadcast"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/analytics/broadcast"]["response"]>;
+	/** Get deleted Fansly broadcast stats (`POST /api/v1/fansly/analytics/broadcast/deleted`) */
+	analyticsBroadcastDeleted: (body: PosttuPaths["POST /api/v1/fansly/analytics/broadcast/deleted"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/analytics/broadcast/deleted"]["response"]>;
+	/** Get Fansly creator media detail stats (`POST /api/v1/fansly/analytics/media/detail`) */
+	analyticsMediaDetail: (body: PosttuPaths["POST /api/v1/fansly/analytics/media/detail"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/analytics/media/detail"]["response"]>;
+	/** Get Fansly creator top media stats (`POST /api/v1/fansly/analytics/media/top`) */
+	analyticsMediaTop: (body: PosttuPaths["POST /api/v1/fansly/analytics/media/top"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/analytics/media/top"]["response"]>;
 	/** List Fansly account lists (`POST /api/v1/fansly/lists`) */
 	lists: (body: PosttuPaths["POST /api/v1/fansly/lists"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/lists"]["response"]>;
 	/** Create a Fansly list (`POST /api/v1/fansly/lists/create`) */
@@ -1700,6 +1718,7 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			conversationsMessages: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/conversations/messages", body, options }),
 			conversationsUsers: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/conversations/users", body, options }),
 			conversationsMessageSend: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/conversations/message/send", body, options }),
+			conversationsMessageStats: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/conversations/message/stats", body, options }),
 			broadcasts: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/broadcasts", body, options }),
 			lists: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/lists", body, options }),
 			listsMembers: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/lists/members", body, options }),
@@ -1741,6 +1760,11 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			vault: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/vault", body, options }),
 			vaultFolders: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/vault/folders", body, options }),
 			mediaGet: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/media/get", body, options }),
+			mediaAccountGet: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/media/account/get", body, options }),
+			mediaBundlesGet: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/media/bundles/get", body, options }),
+			mediaPermissionsUpdate: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/media/permissions/update", body, options }),
+			mediaPurchaseHistory: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/media/purchase-history", body, options }),
+			mediaOffersLocation: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/media/offers/location", body, options }),
 			mediaDelete: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/media/delete", body, options }),
 			vaultFoldersCreate: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/vault/folders/create", body, options }),
 			walls: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/walls", body, options }),
@@ -1785,6 +1809,9 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			analyticsMediaOffer: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/analytics/media-offer", body, options }),
 			analyticsMediaOfferNew: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/analytics/media-offer/new", body, options }),
 			analyticsBroadcast: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/analytics/broadcast", body, options }),
+			analyticsBroadcastDeleted: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/analytics/broadcast/deleted", body, options }),
+			analyticsMediaDetail: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/analytics/media/detail", body, options }),
+			analyticsMediaTop: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/analytics/media/top", body, options }),
 			lists: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/lists", body, options }),
 			listsCreate: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/lists/create", body, options }),
 			fansSearch: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/fans/search", body, options }),

@@ -2,6 +2,90 @@
 // Auto-generated from the Posttu OpenAPI 3.1 specification.
 // Run `npm run generate` to regenerate.
 
+export type AccountMediaBundle = {
+	id: string;
+	accountId: string;
+	previewId?: unknown;
+	preview?: {
+		id: string;
+		type: number;
+		status: number;
+		accountId: string;
+		mimetype: string;
+		flags: number;
+		filename: string;
+		location: string;
+		width: number;
+		height: number;
+		metadata: string;
+		updatedAt: number;
+		createdAt: number;
+		variants: Array<{
+			id: string;
+			type: number;
+			status: number;
+			mimetype: string;
+			flags: number;
+			filename: string;
+			location: string;
+			width: number;
+			height: number;
+			metadata: string;
+			updatedAt: number;
+			locations: Array<{
+				locationId: string;
+				location: string;
+			}>;
+		}>;
+		variantHash: Record<string, unknown>;
+		locations: Array<{
+			locationId: string;
+			location: string;
+		}>;
+	} | null;
+	permissionFlags: number;
+	price?: number;
+	createdAt: number;
+	deletedAt?: unknown;
+	deleted: boolean;
+	accountMediaIds: Array<string>;
+	bundleContent: Array<{
+		accountMediaId: string;
+		pos: number;
+	}>;
+	permissions: {
+		permissionFlags: Array<{
+			id?: string;
+			flags: number;
+			verificationFlags?: number | null;
+			metadata?: string | null;
+			validAfter?: number | null;
+			validBefore?: number | null;
+			price?: number;
+			type?: number;
+		}>;
+		accountPermissionFlags?: {
+			flags: number;
+			metadata?: string;
+		} | null;
+	};
+	likeCount?: number;
+	whitelist: Array<{
+		accountId: string;
+		permissionFlags: number;
+	}>;
+	tags?: Array<unknown>;
+	purchased: boolean;
+	whitelisted: boolean;
+	accountPermissionFlags: number;
+	access: boolean;
+	saleStats?: {
+		sales: number;
+		total: number;
+		pending: number;
+	} | null;
+};
+
 export type ApiChannelEntry = (ApiChannelOverride & {
 	channelId: string;
 });
@@ -1472,6 +1556,43 @@ export type FanslyAccountMedia = {
 	accountId: string;
 	mediaId: string;
 	previewId?: unknown;
+	preview?: {
+		id: string;
+		type: number;
+		status: number;
+		accountId: string;
+		mimetype: string;
+		flags: number;
+		filename: string;
+		location: string;
+		width: number;
+		height: number;
+		metadata: string;
+		updatedAt: number;
+		createdAt: number;
+		variants: Array<{
+			id: string;
+			type: number;
+			status: number;
+			mimetype: string;
+			flags: number;
+			filename: string;
+			location: string;
+			width: number;
+			height: number;
+			metadata: string;
+			updatedAt: number;
+			locations: Array<{
+				locationId: string;
+				location: string;
+			}>;
+		}>;
+		variantHash: Record<string, unknown>;
+		locations: Array<{
+			locationId: string;
+			location: string;
+		}>;
+	} | null;
 	permissionFlags: number;
 	price: number;
 	createdAt: number;
@@ -1539,6 +1660,22 @@ export type FanslyAccountMedia = {
 	whitelisted: boolean;
 	accountPermissionFlags: number;
 	access: boolean;
+	bundleTags?: Array<unknown>;
+	saleStats?: {
+		sales: number;
+		total: number;
+		pending: number;
+	} | null;
+};
+
+export type FanslyAccountMediaOrder = {
+	orderId?: string;
+	accountId?: string;
+	accountMediaId?: string;
+	accountMediaBundleId?: string;
+	type?: number;
+	createdAt?: number;
+	[key: string]: unknown;
 };
 
 export type FanslyAckMessagesApiInput = {
@@ -1810,6 +1947,78 @@ export type FanslyCreateWallApiInput = {
 	pos?: number;
 };
 
+export type FanslyCreatorMediaStats = {
+	afterBucket: number;
+	beforeBucket: number;
+	mediaOfferId: string;
+	source: number;
+	media: Array<{
+		mediaId: string;
+		mediaType: number;
+		totals: Record<string, unknown> | null;
+		daily: Array<Record<string, unknown>>;
+		hours: Array<Record<string, unknown>>;
+		retention: Array<{
+			percent: number;
+			stillWatching: number;
+		}>;
+		retentionSampleSize: number;
+		tags: Array<Record<string, unknown>>;
+		[key: string]: unknown;
+	}>;
+	likes?: Array<Record<string, unknown>>;
+	tagSeries?: Array<Record<string, unknown>>;
+	aggregationData?: Record<string, unknown>;
+	[key: string]: unknown;
+} | null;
+
+export type FanslyCreatorMediaStatsApiInput = {
+	channelId: string;
+	mediaOfferId: string;
+	source?: number;
+	after?: number;
+	before?: number;
+	overwriteAccountId?: string;
+};
+
+export type FanslyCreatorMediaStatsResponse = {
+	success: boolean;
+	data: FanslyCreatorMediaStats;
+};
+
+export type FanslyCreatorTopMediaStats = {
+	afterBucket: number;
+	beforeBucket: number;
+	source: number;
+	mediaType: number | null;
+	offers: Array<{
+		mediaOfferId: string;
+		bestMediaId: string;
+		likes: number;
+		unlikes?: number;
+		media: Array<Record<string, unknown>>;
+		[key: string]: unknown;
+	}>;
+	aggregationData?: Record<string, unknown>;
+	[key: string]: unknown;
+} | null;
+
+export type FanslyCreatorTopMediaStatsApiInput = {
+	channelId: string;
+	source?: number;
+	mediaType?: number;
+	after?: number;
+	before?: number;
+	orderBy?: "views" | "uniqueViewers" | "watchMs" | "completedViews";
+	limit?: number;
+	overwriteAccountId?: string;
+};
+
+export type FanslyCreatorTopMediaStatsResponse = {
+	success: boolean;
+	data: FanslyCreatorTopMediaStats;
+};
+
 export type FanslyDeleteCommentApiInput = {
 	channelId: string;
 	externalCommentId: string;
@@ -1855,6 +2064,18 @@ export type FanslyDeletePostResponse = {
 	data: {
 		success: boolean;
 	} | null;
+};
+
+export type FanslyDeletedBroadcastStatsApiInput = {
+	channelId: string;
+	before?: (string | number);
+	limit?: number;
+	broadcastId?: string;
+};
+
+export type FanslyDeletedBroadcastStatsResponse = {
+	success: boolean;
+	data: FanslyMessageBroadcastStats;
 };
 
 export type FanslyEarningsStatsApiInput = {
@@ -1951,6 +2172,43 @@ export type FanslyGetMessage = {
 		accountId: string;
 		mediaId: string;
 		previewId?: unknown;
+		preview?: {
+			id: string;
+			type: number;
+			status: number;
+			accountId: string;
+			mimetype: string;
+			flags: number;
+			filename: string;
+			location: string;
+			width: number;
+			height: number;
+			metadata: string;
+			updatedAt: number;
+			createdAt: number;
+			variants: Array<{
+				id: string;
+				type: number;
+				status: number;
+				mimetype: string;
+				flags: number;
+				filename: string;
+				location: string;
+				width: number;
+				height: number;
+				metadata: string;
+				updatedAt: number;
+				locations: Array<{
+					locationId: string;
+					location: string;
+				}>;
+			}>;
+			variantHash: Record<string, unknown>;
+			locations: Array<{
+				locationId: string;
+				location: string;
+			}>;
+		} | null;
 		permissionFlags: number;
 		price: number;
 		createdAt: number;
@@ -2018,11 +2276,54 @@ export type FanslyGetMessage = {
 		whitelisted: boolean;
 		accountPermissionFlags: number;
 		access: boolean;
+		bundleTags?: Array<unknown>;
+		saleStats?: {
+			sales: number;
+			total: number;
+			pending: number;
+		} | null;
 	}>;
 	accountMediaBundles: Array<{
 		id: string;
 		accountId: string;
 		previewId?: unknown;
+		preview?: {
+			id: string;
+			type: number;
+			status: number;
+			accountId: string;
+			mimetype: string;
+			flags: number;
+			filename: string;
+			location: string;
+			width: number;
+			height: number;
+			metadata: string;
+			updatedAt: number;
+			createdAt: number;
+			variants: Array<{
+				id: string;
+				type: number;
+				status: number;
+				mimetype: string;
+				flags: number;
+				filename: string;
+				location: string;
+				width: number;
+				height: number;
+				metadata: string;
+				updatedAt: number;
+				locations: Array<{
+					locationId: string;
+					location: string;
+				}>;
+			}>;
+			variantHash: Record<string, unknown>;
+			locations: Array<{
+				locationId: string;
+				location: string;
+			}>;
+		} | null;
 		permissionFlags: number;
 		price?: number;
 		createdAt: number;
@@ -2049,14 +2350,21 @@ export type FanslyGetMessage = {
 				metadata?: string;
 			} | null;
 		};
+		likeCount?: number;
 		whitelist: Array<{
 			accountId: string;
 			permissionFlags: number;
 		}>;
+		tags?: Array<unknown>;
 		purchased: boolean;
 		whitelisted: boolean;
 		accountPermissionFlags: number;
 		access: boolean;
+		saleStats?: {
+			sales: number;
+			total: number;
+			pending: number;
+		} | null;
 	}>;
 	tips: Array<unknown>;
 	tipGoals: Array<unknown>;
@@ -2327,6 +2635,26 @@ export type FanslyMeResponse = {
 	data: FanslyUser;
 };
 
+export type FanslyMediaAccountGetApiInput = {
+	channelId: string;
+	ids: Array<string>;
+};
+
+export type FanslyMediaAccountGetResponse = {
+	success: boolean;
+	data: Array<FanslyAccountMedia> | null;
+};
+
+export type FanslyMediaBundlesGetApiInput = {
+	channelId: string;
+	ids: Array<string>;
+};
+
+export type FanslyMediaBundlesGetResponse = {
+	success: boolean;
+	data: Array<AccountMediaBundle> | null;
+};
+
 export type FanslyMediaDeleteApiInput = {
 	channelId: string;
 	mediaId: string;
@@ -2347,6 +2675,22 @@ export type FanslyMediaGetResponse = {
 	data: Array<FanslyAccountMedia> | null;
 };
 
+export type FanslyMediaOfferLocationItem = {
+	id: string;
+	accountId?: string;
+	locationId?: string;
+	locationType?: number;
+	mediaId?: string;
+	mediaType?: number;
+	mediaOfferId?: string;
+	mediaOfferType?: number;
+	mediaOfferBundleId?: string | null;
+	previewId?: string | null;
+	correlationId?: string;
+	createdAt?: number;
+	[key: string]: unknown;
+};
+
 export type FanslyMediaOfferStatsNewResponse = {
 	success: boolean;
 	data: Record<string, unknown> | null;
@@ -2355,6 +2699,60 @@ export type FanslyMediaOfferStatsNewResponse = {
 export type FanslyMediaOfferStatsResponse = {
 	success: boolean;
 	data: Record<string, unknown> | null;
+};
+
+export type FanslyMediaOffersByLocation = {
+	data: Array<FanslyMediaOfferLocationItem>;
+	aggregationData?: {
+		accountMedia?: Array<FanslyAccountMedia>;
+		accountMediaBundles?: Array<AccountMediaBundle>;
+		accounts?: Array<FanslyAccountDetail>;
+		[key: string]: unknown;
+	};
+} | null;
+
+export type FanslyMediaOffersByLocationApiInput = {
+	channelId: string;
+	locationId: string;
+	locationType?: number;
+	accountId?: string;
+	mediaType?: string;
+	before?: (string | number);
+	after?: (string | number);
+	limit?: number;
+	offset?: number;
+};
+
+export type FanslyMediaOffersByLocationResponse = {
+	success: boolean;
+	data: FanslyMediaOffersByLocation;
+};
+
+export type FanslyMediaPermissionsUpdateResponse = {
+	success: boolean;
+	data: Record<string, unknown> | null;
+};
+
+export type FanslyMediaPurchaseHistory = {
+	accountMediaOrderHistory: Array<FanslyAccountMediaOrder>;
+	aggregationData: {
+		accounts: Array<FanslyAccountDetail>;
+	};
+} | null;
+
+export type FanslyMediaPurchaseHistoryApiInput = {
+	channelId: string;
+	accountMediaId?: string;
+	accountMediaBundleId?: string;
+	before?: string;
+	limit?: number;
+	accountQuery?: string;
+	accountIds?: (string | Array<string>);
+};
+
+export type FanslyMediaPurchaseHistoryResponse = {
+	success: boolean;
+	data: FanslyMediaPurchaseHistory;
 };
 
 export type FanslyMessage = {
@@ -2887,6 +3285,31 @@ export type FanslyUnreadMessagesResponse = {
 export type FanslyUnvipResponse = {
 	success: boolean;
 	data: FanslyAccountDetail;
+};
+
+export type FanslyUpdateMediaPermissionsApiInput = {
+	channelId: string;
+	id: string;
+	offerKind?: "media" | "bundle";
+	permissions: Array<{
+		id?: string;
+		accountId?: string;
+		accountMediaId?: string;
+		flags: number;
+		price?: number;
+		metadata?: string | null;
+		type?: number;
+		verificationFlags?: number | null;
+		validAfter?: number | null;
+		validBefore?: number | null;
+		[key: string]: unknown;
+	}>;
+	price?: number;
+	whitelist?: Array<{
+		accountId: string;
+		permissionFlags: number;
+	}>;
+	tags?: Array<unknown>;
 };
 
 export type FanslyUser = {
@@ -7397,6 +7820,43 @@ export type OnlyfansMessageSendResponse = {
 	data: {
 		success: boolean;
 	} | null;
+};
+
+export type OnlyfansMessageStats = {
+	id: number;
+	date: string;
+	responseType?: string;
+	text: string;
+	rawText?: string;
+	giphyId?: string | null;
+	isFree: boolean;
+	isMediaReady?: boolean;
+	mediaCount: number;
+	media: Array<unknown>;
+	previews?: Array<unknown>;
+	isTip?: boolean;
+	isReportedByMe?: boolean;
+	viewedCount: number;
+	sentCount: number;
+	isCanceled?: boolean;
+	template?: string;
+	reactions?: Record<string, number>;
+	reactionsCount?: number;
+	releaseForms?: Array<unknown>;
+	messageId?: number;
+	toUserId?: number;
+	canUnsend?: boolean;
+	unsendSeconds?: number;
+	price?: (string | number);
+	purchasedCount?: number;
+	purchasesSumm?: number;
+	canSendMessageToBuyers?: boolean;
+	[key: string]: unknown;
+} | null;
+
+export type OnlyfansMessageStatsResponse = {
+	success: boolean;
+	data: OnlyfansMessageStats;
 };
 
 export type OnlyfansPost = {
@@ -14851,6 +15311,26 @@ export interface PosttuPaths {
 		body: FanslyMediaGetApiInput;
 		response: FanslyMediaGetResponse;
 	};
+	"POST /api/v1/fansly/media/account/get": {
+		body: FanslyMediaAccountGetApiInput;
+		response: FanslyMediaAccountGetResponse;
+	};
+	"POST /api/v1/fansly/media/bundles/get": {
+		body: FanslyMediaBundlesGetApiInput;
+		response: FanslyMediaBundlesGetResponse;
+	};
+	"POST /api/v1/fansly/media/permissions/update": {
+		body: FanslyUpdateMediaPermissionsApiInput;
+		response: FanslyMediaPermissionsUpdateResponse;
+	};
+	"POST /api/v1/fansly/media/purchase-history": {
+		body: FanslyMediaPurchaseHistoryApiInput;
+		response: FanslyMediaPurchaseHistoryResponse;
+	};
+	"POST /api/v1/fansly/media/offers/location": {
+		body: FanslyMediaOffersByLocationApiInput;
+		response: FanslyMediaOffersByLocationResponse;
+	};
 	"POST /api/v1/fansly/media/delete": {
 		body: FanslyMediaDeleteApiInput;
 		response: FanslyMediaDeleteResponse;
@@ -15027,6 +15507,18 @@ export interface PosttuPaths {
 		body: FanslyAnalyticsBroadcastApiInput;
 		response: FanslyBroadcastStatsResponse;
 	};
+	"POST /api/v1/fansly/analytics/broadcast/deleted": {
+		body: FanslyDeletedBroadcastStatsApiInput;
+		response: FanslyDeletedBroadcastStatsResponse;
+	};
+	"POST /api/v1/fansly/analytics/media/detail": {
+		body: FanslyCreatorMediaStatsApiInput;
+		response: FanslyCreatorMediaStatsResponse;
+	};
+	"POST /api/v1/fansly/analytics/media/top": {
+		body: FanslyCreatorTopMediaStatsApiInput;
+		response: FanslyCreatorTopMediaStatsResponse;
+	};
 	"POST /api/v1/fansly/lists": {
 		body: FanslyAccountListsApiInput;
 		response: FanslyAccountListsResponse;
@@ -15142,6 +15634,12 @@ export interface PosttuPaths {
 	"POST /api/v1/onlyfans/conversations/message/send": {
 		body: (OnlyfansBaseInput & SendMessage);
 		response: OnlyfansMessageSendResponse;
+	};
+	"POST /api/v1/onlyfans/conversations/message/stats": {
+		body: (OnlyfansBaseInput & {
+			queueId: string;
+		});
+		response: OnlyfansMessageStatsResponse;
 	};
 	"POST /api/v1/onlyfans/broadcasts": {
 		body: (OnlyfansBaseInput & {
