@@ -22,6 +22,15 @@ const HTTP_METHODS = ["get", "post", "put", "patch", "delete"];
  * All platform and scraper namespaces are generated deterministically from path segments.
  */
 const CORE_OPERATION_MAP = {
+	// Workspace webhook subscriptions
+	"GET /api/v1/webhooks/messages": { ns: "webhooks", method: "messages" },
+	"GET /api/v1/webhooks/events": { ns: "webhooks", method: "events" },
+	"GET /api/v1/webhooks": { ns: "webhooks", method: "list" },
+	"POST /api/v1/webhooks": { ns: "webhooks", method: "create" },
+	"GET /api/v1/webhooks/{id}": { ns: "webhooks", method: "get" },
+	"PATCH /api/v1/webhooks/{id}": { ns: "webhooks", method: "update" },
+	"DELETE /api/v1/webhooks/{id}": { ns: "webhooks", method: "delete" },
+
 	// posts
 	"POST /api/v1/posts": { ns: "posts", method: "list" },
 	"POST /api/v1/posts/create": { ns: "posts", method: "create" },
@@ -116,6 +125,7 @@ const NAMESPACE_ORDER = [
 	"inbox",
 	"listening",
 	"automations",
+	"webhooks",
 	"workflows",
 	"profile",
 	"onlyfans",

@@ -7,7 +7,7 @@
 
 Zero-dependency TypeScript SDK for the **[Posttu API](https://posttu.com)** — automate **OnlyFans**, **Fansly**, **Fanvue**, and **18+ social platforms** (X/Twitter, Instagram, LinkedIn, TikTok, YouTube, Threads, Bluesky, Facebook, Pinterest, Reddit, Snapchat, Mastodon, Google Business, RedGifs) plus unified inbox, social listening, workflow automation, **164 public scrapers**, and Svix webhook signature verification.
 
-- **677 strongly typed operations** across **667 public `/api/v1/*` paths** generated directly from the OpenAPI 3.1 specification (zero `any`)
+- **703 strongly typed operations** across **687 public `/api/v1/*` paths** generated directly from the OpenAPI 3.1 specification (zero `any`)
 - **Zero runtime dependencies** — powered by native `fetch` and Web Crypto (`crypto.subtle`)
 - **Universal runtime support** — Node.js 18+, Bun, Deno, Cloudflare Workers, Vercel Edge, and Next.js
 - **Built-in resilience** — automatic exponential backoff + jitter retries on `429` (honoring `Retry-After`) and `502/503/504`
@@ -179,7 +179,7 @@ const subreddit = await posttu.scrape.reddit.subreddit({ subreddit: "SideProject
 
 ### Typed Low-Level Requests (`posttu.request`)
 
-Call any of the 677 OpenAPI operations directly with full compile-time checking of path parameters, query parameters, JSON body, and response types:
+Call any of the 703 OpenAPI operations directly with full compile-time checking of path parameters, query parameters, JSON body, and response types:
 
 ```ts
 const keywords = await posttu.request("GET", "/api/v1/inbox/listening/keywords");
@@ -281,6 +281,10 @@ Connecting Claude, Cursor, OpenAI, or custom AI agents to Posttu? Use the hosted
 - **SDK Reference:** [https://docs.posttu.com/sdk](https://docs.posttu.com/sdk)
 - **MCP Server:** [https://docs.posttu.com/mcp-server](https://docs.posttu.com/mcp-server)
 - **GitHub:** [https://github.com/posttu/posttu-sdk](https://github.com/posttu/posttu-sdk)
+
+## Workspace webhooks
+
+Use `client.webhooks.events()`, `messages({ event })`, `list(query)`, `get(id)`, `create({ url, events })`, `update(id, changes)` and `delete(id)`. Recent payloads require `webhooks:messages`, metadata reads require `webhooks:read` and changes require `webhooks:write`. [Delivery and verification](https://docs.posttu.com/webhooks/subscriptions).
 
 ## License
 

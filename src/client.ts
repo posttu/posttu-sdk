@@ -29,6 +29,7 @@ import {
 	type ThreadsNamespace,
 	type TiktokNamespace,
 	type TwitterNamespace,
+	type WebhooksNamespace,
 	type WorkflowsNamespace,
 	type YoutubeNamespace,
 } from "./generated/namespaces";
@@ -227,7 +228,7 @@ function createAttemptSignal(
 /**
  * TypeScript client for the Posttu REST API.
  *
- * Supports all 677 public `/api/v1/*` operations across 26 domain namespaces
+ * Supports all 703 public `/api/v1/*` operations across 28 domain namespaces
  * (OnlyFans, Fansly, Fanvue, X/Twitter, Instagram, LinkedIn, TikTok, YouTube,
  * Threads, Bluesky, Facebook, Pinterest, Reddit, Snapchat, Mastodon, Google Business,
  * RedGifs, Posts, Calendar, Media, Tags, Inbox, Social Listening, Workflows, Profile,
@@ -248,6 +249,7 @@ export class Posttu implements PosttuNamespaces {
 	public readonly inbox: InboxNamespace;
 	public readonly listening: ListeningNamespace;
 	public readonly automations: AutomationsNamespace;
+	public readonly webhooks: WebhooksNamespace;
 	public readonly workflows: WorkflowsNamespace;
 	public readonly profile: ProfileNamespace;
 	public readonly onlyfans: OnlyfansNamespace;
@@ -302,6 +304,7 @@ export class Posttu implements PosttuNamespaces {
 		this.inbox = namespaces.inbox;
 		this.listening = namespaces.listening;
 		this.automations = namespaces.automations;
+		this.webhooks = namespaces.webhooks;
 		this.workflows = namespaces.workflows;
 		this.profile = namespaces.profile;
 		this.onlyfans = namespaces.onlyfans;
@@ -370,7 +373,9 @@ export class Posttu implements PosttuNamespaces {
 		const queryString = serializeQueryString(req.query);
 		const url = `${this.baseUrl}${resolvedPath}${queryString}`;
 
-		const maxRetries = Math.max(0, req.options?.maxRetries ?? this.maxRetries);
+		// A lost create response may already have registered a live receiver.
+		const creatingWebhook = req.method === "POST" && req.path === "/api/v1/webhooks";
+		const maxRetries = Math.max(0, req.options?.maxRetries ?? (creatingWebhook ? 0 : this.maxRetries));
 		const timeoutMs = req.options?.timeoutMs ?? this.timeoutMs;
 		const userSignal = req.options?.signal;
 

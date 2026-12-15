@@ -27,6 +27,7 @@ export type {
 	InboxNamespace,
 	ListeningNamespace,
 	AutomationsNamespace,
+	WebhooksNamespace,
 	WorkflowsNamespace,
 	ProfileNamespace,
 	OnlyfansNamespace,

@@ -12469,6 +12469,120 @@ export type youtubeScrapeVideoTranscriptResponse = {
 export type PosttuHttpMethod = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
 
 export interface PosttuPaths {
+	"GET /api/v1/webhooks/messages": {
+		query: {
+			event: "channel.connected" | "channel.disconnected" | "channel.analytics.updated" | "post.analytics.updated" | "post.publish.scheduled" | "post.publish.approved" | "post.publish.rejected" | "post.publish.success" | "post.publish.failed" | "inbox.comment.created" | "inbox.mention.created" | "inbox.message.created" | "fansly.posts.created" | "fansly.posts.liked" | "fansly.posts.unliked" | "fansly.posts.updated" | "fansly.posts.deleted" | "fansly.media.liked" | "fansly.media.ppv.purchased" | "fansly.media.bundle.purchased" | "fansly.followers.new" | "fansly.followers.removed" | "fansly.messages.received" | "fansly.messages.sent" | "fansly.messages.liked" | "fansly.messages.deleted" | "fansly.users.typing" | "fansly.wallet.balance_updated" | "fansly.tips.received" | "fansly.users.online" | "fansly.users.offline" | "fansly.subscriptions.new" | "fansly.polls.voted" | "fansly.polls.subscribed" | "fansly.polls.unsubscribed" | "fansly.chat.message_received" | "fanvue.followers.new" | "fanvue.messages.received" | "fanvue.messages.sent" | "fanvue.messages.liked" | "fanvue.posts.liked" | "fanvue.posts.commented" | "fanvue.subscriptions.new" | "fanvue.subscriptions.deactivated" | "fanvue.payments.succeeded" | "fanvue.purchases.new" | "onlyfans.transactions.new" | "onlyfans.messages.received" | "onlyfans.messages.sent" | "onlyfans.messages.ppv.unlocked" | "onlyfans.messages.deleted" | "onlyfans.messages.liked" | "onlyfans.chat_queue.updated" | "onlyfans.chat_queue.finished" | "onlyfans.tips.received" | "onlyfans.subscriptions.new" | "onlyfans.subscriptions.renewed" | "onlyfans.posts.liked" | "onlyfans.users.typing" | "onlyfans.users.online" | "onlyfans.users.offline" | "fanvue.disputes.created" | "fanvue.disputes.flagged" | "fanvue.fans.status_changed" | "fanvue.messages.deleted" | "fanvue.messages.read" | "fanvue.payments.failed" | "fanvue.payments.pending" | "fanvue.payouts.paid" | "fanvue.refunds.created" | "fanvue.subscriptions.cancel_at_period_end_changed";
+			limit?: number;
+		};
+		response: {
+			success: true;
+			data: Array<{
+				id: string;
+				event: Record<string, unknown>;
+			}>;
+		};
+	};
+	"GET /api/v1/webhooks/events": {
+		response: {
+			success: true;
+			data: Array<{
+				value: string;
+				label: string;
+			}>;
+		};
+	};
+	"GET /api/v1/webhooks": {
+		query?: {
+			limit?: number;
+			cursor?: string;
+		};
+		response: {
+			success: true;
+			data: {
+				items: Array<{
+					id: string;
+					origin: string;
+					description: string;
+					events: Array<string> | null;
+					disabled: boolean;
+					createdAt: string;
+					updatedAt: string;
+				}>;
+				nextCursor: string | null;
+			};
+		};
+	};
+	"POST /api/v1/webhooks": {
+		body: {
+			url: string;
+			events: Array<"channel.connected" | "channel.disconnected" | "channel.analytics.updated" | "post.analytics.updated" | "post.publish.scheduled" | "post.publish.approved" | "post.publish.rejected" | "post.publish.success" | "post.publish.failed" | "inbox.comment.created" | "inbox.mention.created" | "inbox.message.created" | "fansly.posts.created" | "fansly.posts.liked" | "fansly.posts.unliked" | "fansly.posts.updated" | "fansly.posts.deleted" | "fansly.media.liked" | "fansly.media.ppv.purchased" | "fansly.media.bundle.purchased" | "fansly.followers.new" | "fansly.followers.removed" | "fansly.messages.received" | "fansly.messages.sent" | "fansly.messages.liked" | "fansly.messages.deleted" | "fansly.users.typing" | "fansly.wallet.balance_updated" | "fansly.tips.received" | "fansly.users.online" | "fansly.users.offline" | "fansly.subscriptions.new" | "fansly.polls.voted" | "fansly.polls.subscribed" | "fansly.polls.unsubscribed" | "fansly.chat.message_received" | "fanvue.followers.new" | "fanvue.messages.received" | "fanvue.messages.sent" | "fanvue.messages.liked" | "fanvue.posts.liked" | "fanvue.posts.commented" | "fanvue.subscriptions.new" | "fanvue.subscriptions.deactivated" | "fanvue.payments.succeeded" | "fanvue.purchases.new" | "onlyfans.transactions.new" | "onlyfans.messages.received" | "onlyfans.messages.sent" | "onlyfans.messages.ppv.unlocked" | "onlyfans.messages.deleted" | "onlyfans.messages.liked" | "onlyfans.chat_queue.updated" | "onlyfans.chat_queue.finished" | "onlyfans.tips.received" | "onlyfans.subscriptions.new" | "onlyfans.subscriptions.renewed" | "onlyfans.posts.liked" | "onlyfans.users.typing" | "onlyfans.users.online" | "onlyfans.users.offline" | "fanvue.disputes.created" | "fanvue.disputes.flagged" | "fanvue.fans.status_changed" | "fanvue.messages.deleted" | "fanvue.messages.read" | "fanvue.payments.failed" | "fanvue.payments.pending" | "fanvue.payouts.paid" | "fanvue.refunds.created" | "fanvue.subscriptions.cancel_at_period_end_changed">;
+			description?: string;
+			deliveryToken?: (boolean | string);
+		};
+		response: {
+			success: true;
+			data: {
+				id: string;
+				origin: string;
+				description: string;
+				events: Array<string> | null;
+				disabled: boolean;
+				createdAt: string;
+				updatedAt: string;
+				deliveryToken?: string;
+			};
+		};
+	};
+	"GET /api/v1/webhooks/{id}": {
+		params: {
+			id: string;
+		};
+		response: {
+			success: true;
+			data: {
+				id: string;
+				origin: string;
+				description: string;
+				events: Array<string> | null;
+				disabled: boolean;
+				createdAt: string;
+				updatedAt: string;
+			};
+		};
+	};
+	"PATCH /api/v1/webhooks/{id}": {
+		params: {
+			id: string;
+		};
+		body?: {
+			events?: Array<"channel.connected" | "channel.disconnected" | "channel.analytics.updated" | "post.analytics.updated" | "post.publish.scheduled" | "post.publish.approved" | "post.publish.rejected" | "post.publish.success" | "post.publish.failed" | "inbox.comment.created" | "inbox.mention.created" | "inbox.message.created" | "fansly.posts.created" | "fansly.posts.liked" | "fansly.posts.unliked" | "fansly.posts.updated" | "fansly.posts.deleted" | "fansly.media.liked" | "fansly.media.ppv.purchased" | "fansly.media.bundle.purchased" | "fansly.followers.new" | "fansly.followers.removed" | "fansly.messages.received" | "fansly.messages.sent" | "fansly.messages.liked" | "fansly.messages.deleted" | "fansly.users.typing" | "fansly.wallet.balance_updated" | "fansly.tips.received" | "fansly.users.online" | "fansly.users.offline" | "fansly.subscriptions.new" | "fansly.polls.voted" | "fansly.polls.subscribed" | "fansly.polls.unsubscribed" | "fansly.chat.message_received" | "fanvue.followers.new" | "fanvue.messages.received" | "fanvue.messages.sent" | "fanvue.messages.liked" | "fanvue.posts.liked" | "fanvue.posts.commented" | "fanvue.subscriptions.new" | "fanvue.subscriptions.deactivated" | "fanvue.payments.succeeded" | "fanvue.purchases.new" | "onlyfans.transactions.new" | "onlyfans.messages.received" | "onlyfans.messages.sent" | "onlyfans.messages.ppv.unlocked" | "onlyfans.messages.deleted" | "onlyfans.messages.liked" | "onlyfans.chat_queue.updated" | "onlyfans.chat_queue.finished" | "onlyfans.tips.received" | "onlyfans.subscriptions.new" | "onlyfans.subscriptions.renewed" | "onlyfans.posts.liked" | "onlyfans.users.typing" | "onlyfans.users.online" | "onlyfans.users.offline" | "fanvue.disputes.created" | "fanvue.disputes.flagged" | "fanvue.fans.status_changed" | "fanvue.messages.deleted" | "fanvue.messages.read" | "fanvue.payments.failed" | "fanvue.payments.pending" | "fanvue.payouts.paid" | "fanvue.refunds.created" | "fanvue.subscriptions.cancel_at_period_end_changed">;
+			description?: string;
+			disabled?: boolean;
+		};
+		response: {
+			success: true;
+			data: {
+				id: string;
+				origin: string;
+				description: string;
+				events: Array<string> | null;
+				disabled: boolean;
+				createdAt: string;
+				updatedAt: string;
+			};
+		};
+	};
+	"DELETE /api/v1/webhooks/{id}": {
+		params: {
+			id: string;
+		};
+		response: {
+			success: true;
+			data: {
+				id: string;
+			};
+		};
+	};
 	"GET /api/v1/workflow/pieces": {
 		query?: {
 			category?: string;

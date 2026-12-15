@@ -143,6 +143,23 @@ export interface AutomationsNamespace {
 	attachPosts: (id: string, body: PosttuPaths["POST /api/v1/automations/{id}/posts"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/automations/{id}/posts"]["response"]>;
 }
 
+export interface WebhooksNamespace {
+	/** List recent webhook payloads (`GET /api/v1/webhooks/messages`) */
+	messages: (query: PosttuPaths["GET /api/v1/webhooks/messages"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/webhooks/messages"]["response"]>;
+	/** List supported webhook events (`GET /api/v1/webhooks/events`) */
+	events: (options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/webhooks/events"]["response"]>;
+	/** List workspace webhooks (`GET /api/v1/webhooks`) */
+	list: (query?: PosttuPaths["GET /api/v1/webhooks"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/webhooks"]["response"]>;
+	/** Create a workspace webhook (`POST /api/v1/webhooks`) */
+	create: (body: PosttuPaths["POST /api/v1/webhooks"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/webhooks"]["response"]>;
+	/** Get a workspace webhook (`GET /api/v1/webhooks/{id}`) */
+	get: (id: string, options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/webhooks/{id}"]["response"]>;
+	/** Update a workspace webhook (`PATCH /api/v1/webhooks/{id}`) */
+	update: (id: string, body?: PosttuPaths["PATCH /api/v1/webhooks/{id}"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["PATCH /api/v1/webhooks/{id}"]["response"]>;
+	/** Delete a workspace webhook (`DELETE /api/v1/webhooks/{id}`) */
+	delete: (id: string, options?: PosttuRequestOptions) => Promise<PosttuPaths["DELETE /api/v1/webhooks/{id}"]["response"]>;
+}
+
 export interface WorkflowsNamespace {
 	/** List available workflow pieces (`GET /api/v1/workflow/pieces`) */
 	listPieces: (query?: PosttuPaths["GET /api/v1/workflow/pieces"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/workflow/pieces"]["response"]>;
@@ -1595,6 +1612,7 @@ export interface PosttuNamespaces {
 	inbox: InboxNamespace;
 	listening: ListeningNamespace;
 	automations: AutomationsNamespace;
+	webhooks: WebhooksNamespace;
 	workflows: WorkflowsNamespace;
 	profile: ProfileNamespace;
 	onlyfans: OnlyfansNamespace;
@@ -1680,6 +1698,15 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			convertToDag: (id, body, options) => exec({ method: "POST", path: "/api/v1/automations/{id}/convert-to-dag", params: { id }, body: body ?? {}, options }),
 			dryRun: (id, body, options) => exec({ method: "POST", path: "/api/v1/automations/{id}/dry-run", params: { id }, body: body ?? {}, options }),
 			attachPosts: (id, body, options) => exec({ method: "POST", path: "/api/v1/automations/{id}/posts", params: { id }, body, options }),
+		},
+		webhooks: {
+			messages: (query, options) => exec({ method: "GET", path: "/api/v1/webhooks/messages", query, options }),
+			events: (options) => exec({ method: "GET", path: "/api/v1/webhooks/events", options }),
+			list: (query, options) => exec({ method: "GET", path: "/api/v1/webhooks", query, options }),
+			create: (body, options) => exec({ method: "POST", path: "/api/v1/webhooks", body, options }),
+			get: (id, options) => exec({ method: "GET", path: "/api/v1/webhooks/{id}", params: { id }, options }),
+			update: (id, body, options) => exec({ method: "PATCH", path: "/api/v1/webhooks/{id}", params: { id }, body: body ?? {}, options }),
+			delete: (id, options) => exec({ method: "DELETE", path: "/api/v1/webhooks/{id}", params: { id }, options }),
 		},
 		workflows: {
 			listPieces: (query, options) => exec({ method: "GET", path: "/api/v1/workflow/pieces", query, options }),
