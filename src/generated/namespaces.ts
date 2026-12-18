@@ -93,8 +93,6 @@ export interface InboxNamespace {
 	sendComment: (body: PosttuPaths["POST /api/v1/inbox/send-comment"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/inbox/send-comment"]["response"]>;
 	/** Send a direct message (`POST /api/v1/inbox/send-message`) */
 	sendMessage: (body: PosttuPaths["POST /api/v1/inbox/send-message"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/inbox/send-message"]["response"]>;
-	/** Send a mass message (`POST /api/v1/inbox/send-mass-message`) */
-	sendMassMessage: (body: PosttuPaths["POST /api/v1/inbox/send-mass-message"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/inbox/send-mass-message"]["response"]>;
 	/** Get message history (`POST /api/v1/inbox/message-history`) */
 	messageHistory: (body: PosttuPaths["POST /api/v1/inbox/message-history"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/inbox/message-history"]["response"]>;
 	/** Delete an inbox item or comment (`POST /api/v1/inbox/delete-item`) */
@@ -107,6 +105,23 @@ export interface InboxNamespace {
 	likeItem: (body?: PosttuPaths["POST /api/v1/inbox/like-item"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/inbox/like-item"]["response"]>;
 	/** Unlike an inbox item or comment (`POST /api/v1/inbox/unlike-item`) */
 	unlikeItem: (body?: PosttuPaths["POST /api/v1/inbox/unlike-item"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/inbox/unlike-item"]["response"]>;
+}
+
+export interface BroadcastsNamespace {
+	/** Create a broadcast (`POST /api/v1/broadcasts`) */
+	create: (body: PosttuPaths["POST /api/v1/broadcasts"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/broadcasts"]["response"]>;
+	/** List broadcast jobs (`GET /api/v1/broadcasts/list`) */
+	list: (query?: PosttuPaths["GET /api/v1/broadcasts/list"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/broadcasts/list"]["response"]>;
+	/** Get broadcast progress (`GET /api/v1/broadcasts/progress`) */
+	progress: (query: PosttuPaths["GET /api/v1/broadcasts/progress"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/broadcasts/progress"]["response"]>;
+	/** Cancel a broadcast (`POST /api/v1/broadcasts/cancel`) */
+	cancel: (body: PosttuPaths["POST /api/v1/broadcasts/cancel"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/broadcasts/cancel"]["response"]>;
+	/** Edit a broadcast (`POST /api/v1/broadcasts/edit`) */
+	edit: (body: PosttuPaths["POST /api/v1/broadcasts/edit"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/broadcasts/edit"]["response"]>;
+	/** Resume a broadcast (`POST /api/v1/broadcasts/resume`) */
+	resume: (body: PosttuPaths["POST /api/v1/broadcasts/resume"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/broadcasts/resume"]["response"]>;
+	/** Retry failed recipients (`POST /api/v1/broadcasts/retry-failed`) */
+	retryFailed: (body: PosttuPaths["POST /api/v1/broadcasts/retry-failed"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/broadcasts/retry-failed"]["response"]>;
 }
 
 export interface ListeningNamespace {
@@ -247,8 +262,6 @@ export interface OnlyfansNamespace {
 	conversationsMessageSend: (body: PosttuPaths["POST /api/v1/onlyfans/conversations/message/send"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/conversations/message/send"]["response"]>;
 	/** Get OnlyFans message statistics (`POST /api/v1/onlyfans/conversations/message/stats`) */
 	conversationsMessageStats: (body: PosttuPaths["POST /api/v1/onlyfans/conversations/message/stats"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/conversations/message/stats"]["response"]>;
-	/** Send an OnlyFans mass message broadcast (`POST /api/v1/onlyfans/broadcasts`) */
-	broadcasts: (body: PosttuPaths["POST /api/v1/onlyfans/broadcasts"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/broadcasts"]["response"]>;
 	/** List OnlyFans lists (`POST /api/v1/onlyfans/lists`) */
 	lists: (body: PosttuPaths["POST /api/v1/onlyfans/lists"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/lists"]["response"]>;
 	/** List users in OnlyFans lists (`POST /api/v1/onlyfans/lists/members`) */
@@ -533,8 +546,6 @@ export interface FanvueNamespace {
 	conversationsMessagesStatuses: (body: PosttuPaths["POST /api/v1/fanvue/conversations/messages/statuses"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/conversations/messages/statuses"]["response"]>;
 	/** Send a Fanvue typing indicator (`POST /api/v1/fanvue/conversations/typing`) */
 	conversationsTyping: (body: PosttuPaths["POST /api/v1/fanvue/conversations/typing"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/conversations/typing"]["response"]>;
-	/** Send a Fanvue mass message (`POST /api/v1/fanvue/broadcasts/send`) */
-	broadcastsSend: (body: PosttuPaths["POST /api/v1/fanvue/broadcasts/send"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/broadcasts/send"]["response"]>;
 	/** List Fanvue mass messages (`POST /api/v1/fanvue/broadcasts/list`) */
 	broadcastsList: (body: PosttuPaths["POST /api/v1/fanvue/broadcasts/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/broadcasts/list"]["response"]>;
 	/** Update a Fanvue mass message (`POST /api/v1/fanvue/broadcasts/update`) */
@@ -1624,6 +1635,7 @@ export interface PosttuNamespaces {
 	media: MediaNamespace;
 	tags: TagsNamespace;
 	inbox: InboxNamespace;
+	broadcasts: BroadcastsNamespace;
 	listening: ListeningNamespace;
 	automations: AutomationsNamespace;
 	webhooks: WebhooksNamespace;
@@ -1687,13 +1699,21 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			updateArchived: (body, options) => exec({ method: "PATCH", path: "/api/v1/inbox/update-archived", body, options }),
 			sendComment: (body, options) => exec({ method: "POST", path: "/api/v1/inbox/send-comment", body, options }),
 			sendMessage: (body, options) => exec({ method: "POST", path: "/api/v1/inbox/send-message", body, options }),
-			sendMassMessage: (body, options) => exec({ method: "POST", path: "/api/v1/inbox/send-mass-message", body, options }),
 			messageHistory: (body, options) => exec({ method: "POST", path: "/api/v1/inbox/message-history", body, options }),
 			deleteItem: (body, options) => exec({ method: "POST", path: "/api/v1/inbox/delete-item", body, options }),
 			hideItem: (body, options) => exec({ method: "POST", path: "/api/v1/inbox/hide-item", body, options }),
 			reportItem: (body, options) => exec({ method: "POST", path: "/api/v1/inbox/report-item", body, options }),
 			likeItem: (body, options) => exec({ method: "POST", path: "/api/v1/inbox/like-item", body: body ?? {}, options }),
 			unlikeItem: (body, options) => exec({ method: "POST", path: "/api/v1/inbox/unlike-item", body: body ?? {}, options }),
+		},
+		broadcasts: {
+			create: (body, options) => exec({ method: "POST", path: "/api/v1/broadcasts", body, options }),
+			list: (query, options) => exec({ method: "GET", path: "/api/v1/broadcasts/list", query, options }),
+			progress: (query, options) => exec({ method: "GET", path: "/api/v1/broadcasts/progress", query, options }),
+			cancel: (body, options) => exec({ method: "POST", path: "/api/v1/broadcasts/cancel", body, options }),
+			edit: (body, options) => exec({ method: "POST", path: "/api/v1/broadcasts/edit", body, options }),
+			resume: (body, options) => exec({ method: "POST", path: "/api/v1/broadcasts/resume", body, options }),
+			retryFailed: (body, options) => exec({ method: "POST", path: "/api/v1/broadcasts/retry-failed", body, options }),
 		},
 		listening: {
 			listKeywords: (options) => exec({ method: "GET", path: "/api/v1/inbox/listening/keywords", options }),
@@ -1767,7 +1787,6 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			conversationsUsers: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/conversations/users", body, options }),
 			conversationsMessageSend: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/conversations/message/send", body, options }),
 			conversationsMessageStats: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/conversations/message/stats", body, options }),
-			broadcasts: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/broadcasts", body, options }),
 			lists: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/lists", body, options }),
 			listsMembers: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/lists/members", body, options }),
 			listsMembersAdd: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/lists/members/add", body, options }),
@@ -1911,7 +1930,6 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			conversationsMedia: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/conversations/media", body, options }),
 			conversationsMessagesStatuses: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/conversations/messages/statuses", body, options }),
 			conversationsTyping: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/conversations/typing", body, options }),
-			broadcastsSend: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/broadcasts/send", body, options }),
 			broadcastsList: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/broadcasts/list", body, options }),
 			broadcastsUpdate: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/broadcasts/update", body, options }),
 			broadcastsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/broadcasts/delete", body, options }),

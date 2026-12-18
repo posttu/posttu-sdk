@@ -25,6 +25,7 @@ export type {
 	MediaNamespace,
 	TagsNamespace,
 	InboxNamespace,
+	BroadcastsNamespace,
 	ListeningNamespace,
 	AutomationsNamespace,
 	WebhooksNamespace,

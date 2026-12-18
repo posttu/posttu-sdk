@@ -65,14 +65,15 @@ const posttu = new Posttu({
 
 ### OnlyFans Paywalled Mass DM Broadcast
 
+Use `broadcasts.create` with `inbox:write` and explicit audiences. Inspect `data.results` per channel. Read `broadcasts.list` and `broadcasts.progress` with `inbox:read`. Use `cancel` for pending delivery. X, Mastodon and Bluesky also support `edit`, `resume` and `retryFailed`. See the [migration guide](https://docs.posttu.com/guides/creating-a-mass-broadcast).
+
 ```ts
-const broadcast = await posttu.onlyfans.broadcasts({
-  channelId: "ch_onlyfans_123",
-  text: "Exclusive weekend set is live!",
+const broadcast = await posttu.broadcasts.create({
+  channelFilters: [{channelId: "ch_onlyfans_123", platform: "ONLYFANS", list: ["vip_list_id"]}],
+  message: "Exclusive weekend set is live!",
   price: 15,
-  mediaIds: ["med_01", "med_02"],
-  previewMediaIds: ["med_preview_01"],
-  user_lists: ["fans"],
+  media: [{item: {id: "med_01", source: "POSTTU"}}],
+  mediaPreviewIds: ["med_preview_01"],
 });
 
 // Check subscriber counts (GET query parameters)
@@ -236,9 +237,9 @@ All non-2xx responses throw a structured `PosttuApiError`. On retryable operatio
 import { PosttuApiError } from "@posttu/sdk";
 
 try {
-  await posttu.onlyfans.broadcasts({
-    channelId: "ch_onlyfans_123",
-    text: "Hello VIPs!",
+  await posttu.broadcasts.create({
+    channelFilters: [{channelId: "ch_onlyfans_123", platform: "ONLYFANS", list: ["vip_list_id"]}],
+    message: "Hello VIPs!",
   });
 } catch (err) {
   if (err instanceof PosttuApiError) {

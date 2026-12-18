@@ -112,12 +112,11 @@ describe("Posttu client", () => {
 		const client = new Posttu({ apiKey: "pt_test", fetch: mockFetch });
 
 		// OnlyFans paywalled mass DM broadcast
-		await client.onlyfans.broadcasts({
-			channelId: "ch_of_1",
-			text: "Exclusive weekend drop!",
+		await client.broadcasts.create({
+			channelFilters:[{platform:"ONLYFANS",channelId:"ch_of_1",list:["fans"]}],
+			message: "Exclusive weekend drop!",
 			price: 15,
-			mediaIds: ["med_1", "med_2"],
-			user_lists: ["fans"],
+			media: [{item:{id:"med_1",source:"POSTTU"}}],
 		});
 
 		// Fansly direct message
@@ -163,14 +162,13 @@ describe("Posttu client", () => {
 		expect(mockFetch).toHaveBeenCalledTimes(5);
 
 		// Verify OnlyFans broadcast call
-		expect(mockFetch.mock.calls[0]?.[0]).toBe("https://posttu.com/api/v1/onlyfans/broadcasts");
+		expect(mockFetch.mock.calls[0]?.[0]).toBe("https://posttu.com/api/v1/broadcasts");
 		expect(mockFetch.mock.calls[0]?.[1]?.method).toBe("POST");
 		expect(JSON.parse(String(mockFetch.mock.calls[0]?.[1]?.body))).toEqual({
-			channelId: "ch_of_1",
-			text: "Exclusive weekend drop!",
+			channelFilters:[{platform:"ONLYFANS",channelId:"ch_of_1",list:["fans"]}],
+			message: "Exclusive weekend drop!",
 			price: 15,
-			mediaIds: ["med_1", "med_2"],
-			user_lists: ["fans"],
+			media: [{item:{id:"med_1",source:"POSTTU"}}],
 		});
 
 		// Verify Fansly DM call
@@ -339,4 +337,13 @@ describe("Posttu client", () => {
 		expect(attempts).toBe(2);
 		expect(res).toEqual({ success: true, data: { ok: true } });
 	});
+});
+
+it("uses the broadcast job scope and does not retry ambiguous broadcast actions", async () => {
+ const request=vi.fn(async (_url:string|URL|Request,_init?:RequestInit)=>createJsonResponse({success:false},{status:502}));
+ const client=new Posttu({apiKey:"fake",fetch:request});
+ await expect(client.broadcasts.resume({id:"job",scope:"single"})).rejects.toThrow();
+ expect(request).toHaveBeenCalledTimes(1);
+ expect(request.mock.calls[0]?.[0]).toBe("https://posttu.com/api/v1/broadcasts/resume");
+ expect(JSON.parse(String(request.mock.calls[0]?.[1]?.body))).toEqual({id:"job",scope:"single"});
 });

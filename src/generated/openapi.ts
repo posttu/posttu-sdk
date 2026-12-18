@@ -586,6 +586,115 @@ export type CalendarGroupedResponse = {
 
 export type CalendarPostItem = (PostItem & Record<string, unknown>);
 
+export type CreateBroadcast = {
+	message?: string;
+	scheduledFor?: string;
+	media?: Array<{
+		item: ({
+			id: string;
+			source: "POSTTU";
+		} | {
+			id: string;
+			source: "ONLYFANS" | "FANSLY";
+			sourceChannelId: string;
+		} | {
+			id: string;
+			source: "FANVUE";
+			sourceChannelId: string;
+		});
+		order?: number;
+	}>;
+	campaignName?: string;
+	campaignDescription?: string;
+	campaignId?: string;
+	channelFilters: Array<({
+		platform: "ONLYFANS";
+		channelId: string;
+		list: Array<string>;
+		excludeList?: Array<string>;
+	} | {
+		platform: "FANVUE";
+		channelId: string;
+		list?: Array<string>;
+		excludeList?: Array<string>;
+	} | {
+		platform: "FANSLY";
+		channelId: string;
+		list?: Array<string>;
+		excludeList?: Array<string>;
+		excludeUsers?: Array<string>;
+		fansly?: {
+			includeSubscribers?: {
+				autoRenewOn: boolean;
+				autoRenewOff: boolean;
+				tiers?: ("all" | Array<string>);
+			};
+			includeFollowers?: boolean;
+			includeExpiredSubscribers?: boolean;
+			excludeCreators?: boolean;
+			excludeOfflineUsers?: boolean;
+			media?: Array<{
+				items: Array<({
+					id: string;
+					source: "POSTTU";
+				} | {
+					id: string;
+					source: "ONLYFANS" | "FANSLY";
+					sourceChannelId: string;
+				} | {
+					id: string;
+					source: "FANVUE";
+					sourceChannelId: string;
+				})>;
+				order: number;
+				permissions?: Array<{
+					id?: string;
+					flags: number;
+					verificationFlags?: number | null;
+					metadata?: string | null;
+					validAfter?: number | null;
+					validBefore?: number | null;
+					price?: number;
+					type?: number;
+				}>;
+			}>;
+		};
+	} | {
+		platform: "BLUESKY" | "MASTODON" | "TWITTER";
+		channelId: string;
+		conversationIds?: Array<string>;
+		excludeConversationIds?: Array<string>;
+		selectAll?: boolean;
+	})>;
+	price?: number;
+	mediaPreviewIds?: Array<string>;
+	onlyfans?: {
+		onlineOnly: boolean;
+	};
+	fanvue?: {
+		includedSmartListIds?: Array<"subscribers" | "auto_renewing" | "non_renewing" | "followers" | "free_trial_subscribers" | "expired_subscribers" | "spent_more_than_50" | "muted" | "creators">;
+		excludedSmartListIds?: Array<"subscribers" | "auto_renewing" | "non_renewing" | "followers" | "free_trial_subscribers" | "expired_subscribers" | "spent_more_than_50" | "muted" | "creators">;
+	};
+	fansly?: {
+		lockedText: Array<{
+			text: string;
+			permissions: Array<{
+				id?: string;
+				flags: number;
+				verificationFlags?: number | null;
+				metadata?: string | null;
+				validAfter?: number | null;
+				validBefore?: number | null;
+				price?: number;
+				type?: number;
+			}>;
+		}>;
+	};
+	batchSize?: number;
+	delayBetweenBatchesMs?: number;
+	excludeMessagedWithinHours?: number;
+};
+
 export type CreateComment = {
 	media?: Array<{
 		item: {
@@ -697,135 +806,6 @@ export type CreateKeywordInput = {
 	platforms: Array<"TWITTER" | "INSTAGRAM" | "REDDIT" | "ONLYFANS" | "FANSLY" | "FANVUE" | "TIKTOK" | "REDGIFS" | "THREADS" | "SNAPCHAT" | "BLUESKY" | "YOUTUBE" | "LINKEDIN" | "FACEBOOK" | "PINTEREST" | "MESSENGER" | "SLACK" | "TELEGRAM" | "DISCORD" | "GOOGLE_BUSINESS" | "MASTODON" | "HACKERNEWS" | "SUBSTACK">;
 	color?: string;
 	isActive?: boolean;
-};
-
-export type CreateMassMessage = {
-	message?: string;
-	scheduledFor?: (string | string);
-	media?: Array<{
-		item: {
-			id: string;
-			source?: "ONLYFANS" | "FANSLY" | "FANVUE" | "POSTTU";
-			previewId?: string | null;
-			coverId?: string | null;
-			sourceChannelId?: string;
-			isPreview?: boolean | null;
-			isCover?: boolean | null;
-		};
-		order?: number;
-	}>;
-	mediaPreviewIds?: Array<string>;
-	onlyfans?: {
-		lockedText?: boolean;
-		onlineOnly?: boolean;
-	};
-	price?: number;
-	fansly?: {
-		lockedText?: Array<{
-			text: string;
-			permissions?: (Array<{
-				id?: string;
-				flags: number;
-				verificationFlags?: number | null;
-				metadata?: string | null;
-				validAfter?: number | null;
-				validBefore?: number | null;
-				price?: number;
-				type?: number;
-			}> | Array<({
-				price?: number;
-				tipped?: number;
-				following?: boolean;
-				subscribed?: boolean;
-			} | Record<string, {
-				price?: number;
-				tipped?: number;
-				following?: boolean;
-				subscribed?: boolean;
-			}>)>);
-		}>;
-	};
-	fanvue?: {
-		includedSmartListIds?: Array<"subscribers" | "auto_renewing" | "non_renewing" | "followers" | "free_trial_subscribers" | "expired_subscribers" | "spent_more_than_50" | "muted" | "creators">;
-		excludedSmartListIds?: Array<"subscribers" | "auto_renewing" | "non_renewing" | "followers" | "free_trial_subscribers" | "expired_subscribers" | "spent_more_than_50" | "muted" | "creators">;
-	};
-	channelFilters?: Array<{
-		platform: "ONLYFANS" | "FANSLY" | "FANVUE" | "MASTODON" | "BLUESKY" | "TWITTER";
-		channelId: string;
-		tags?: Array<string>;
-		list?: Array<string>;
-		excludeList?: Array<string>;
-		users?: Array<string>;
-		excludeUsers?: Array<string>;
-		fansly?: {
-			media?: Array<{
-				items: Array<{
-					id: string;
-					source: "POSTTU" | "FANSLY" | "ONLYFANS" | "FANVUE";
-					previewId?: string | null;
-					coverId?: string | null;
-					sourceChannelId?: string | null;
-					isPreview?: boolean | null;
-					isCover?: boolean | null;
-				}>;
-				order?: number;
-				permissions?: (Array<{
-					id?: string;
-					flags: number;
-					verificationFlags?: number | null;
-					metadata?: string | null;
-					validAfter?: number | null;
-					validBefore?: number | null;
-					price?: number;
-					type?: number;
-				}> | Array<({
-					price?: number;
-					validAfter?: number | null;
-					validBefore?: number | null;
-					list?: {
-						id: string;
-						label: string;
-					};
-					subscription?: {
-						id?: string;
-						name?: string;
-						before?: number;
-						after?: number;
-					};
-					following?: boolean;
-					subscribed?: boolean;
-				} | Record<string, {
-					price?: number;
-					validAfter?: number | null;
-					validBefore?: number | null;
-					list?: {
-						id: string;
-						label: string;
-					};
-					subscription?: {
-						id?: string;
-						name?: string;
-						before?: number;
-						after?: number;
-					};
-					following?: boolean;
-					subscribed?: boolean;
-				}>)>);
-			}>;
-			includeSubscribers?: {
-				autoRenewOn?: boolean;
-				autoRenewOff?: boolean;
-				tiers?: ("all" | Array<string>);
-			};
-			includeExpiredSubscribers?: boolean;
-			includeFollowers?: boolean;
-			excludeCreators?: boolean;
-			excludeOfflineUsers?: boolean;
-		};
-		conversationIds?: Array<string>;
-		excludeConversationIds?: Array<string>;
-		selectAll?: boolean;
-	}>;
 };
 
 export type CreateMessage = {
@@ -3767,11 +3747,6 @@ export type FanvueChatMassListResponse = {
 	} | null;
 };
 
-export type FanvueChatMassSendResponse = {
-	success: boolean;
-	data: FanvueSendMassMessageResponse;
-};
-
 export type FanvueChatMassUpdateResponse = {
 	success: boolean;
 	data: {
@@ -4916,29 +4891,6 @@ export type FanvueResolveMessageMediaResponse = {
 	}>;
 } | null;
 
-export type FanvueSendMassMessageApiInput = {
-	channelId: string;
-	text?: string;
-	price?: number;
-	mediaUuids?: Array<string>;
-	mediaIds?: Array<string>;
-	includedLists?: {
-		smart?: Array<string>;
-		custom?: Array<string>;
-	};
-	excludedLists?: {
-		smart?: Array<string>;
-		custom?: Array<string>;
-	};
-	[key: string]: unknown;
-};
-
-export type FanvueSendMassMessageResponse = {
-	id: string;
-	recipientCount: number;
-	createdAt: string | null;
-} | null;
-
 export type FanvueSendMessageApiInput = {
 	channelId: string;
 	chatId: string;
@@ -5907,21 +5859,6 @@ export type InboxSendCommentResponse = {
 		commentId: string;
 		platform: "TWITTER" | "INSTAGRAM" | "REDDIT" | "ONLYFANS" | "FANSLY" | "FANVUE" | "TIKTOK" | "REDGIFS" | "THREADS" | "SNAPCHAT" | "BLUESKY" | "YOUTUBE" | "LINKEDIN" | "FACEBOOK" | "PINTEREST" | "MESSENGER" | "SLACK" | "TELEGRAM" | "DISCORD" | "GOOGLE_BUSINESS" | "MASTODON" | "HACKERNEWS" | "SUBSTACK";
 		postId?: string | null;
-	} | null;
-};
-
-export type InboxSendMassMessageResponse = {
-	success: boolean;
-	error?: string;
-	data: {
-		sentCount: number;
-		failedCount?: number;
-		results?: Array<{
-			channelId: string;
-			success: boolean;
-			messageId: string | null;
-			error: string | null;
-		}>;
 	} | null;
 };
 
@@ -7828,18 +7765,6 @@ export type OnlyfansListsResponse = {
 	} | null;
 };
 
-export type OnlyfansMassMessageResult = {
-	queueId?: string;
-	logId?: string;
-	recipientsCount?: number;
-	status?: string;
-} | null;
-
-export type OnlyfansMassMessageSendResponse = {
-	success: boolean;
-	data: OnlyfansMassMessageResult;
-};
-
 export type OnlyfansMeResponse = {
 	success: boolean;
 	error?: string;
@@ -8227,7 +8152,10 @@ export type OtherPlatformSettings = {
 		status?: "ongoing" | "closed";
 	} | null;
 	TWITTER?: {
-		audienceSettings?: "public" | "subscribers";
+		communityId?: string;
+		paidPartnership?: boolean;
+		madeWithAi?: boolean;
+		audienceSettings?: "public" | "subscribers" | "community";
 		replySettings?: "everyone" | "peopleYouFollow" | "onlyYourSubscribers" | "onlyPeopleYouMention";
 	};
 	REDDIT?: {
@@ -8260,6 +8188,7 @@ export type OtherPlatformSettings = {
 		notifySubscribers?: boolean;
 		visibility?: "public" | "unlisted" | "private";
 		tags?: Array<string>;
+		playlistId?: string;
 		containsSyntheticMedia?: boolean;
 		contentDisclosure?: Array<string>;
 	};
@@ -9969,14 +9898,6 @@ export type SendComment = {
 	externalCommentId?: string | null;
 	inboxItemId?: string | null;
 	isReply?: boolean;
-};
-
-export type SendMassMessage = {
-	selectedChannels: Array<{
-		platform: "ONLYFANS" | "FANSLY" | "FANVUE" | "MASTODON" | "BLUESKY" | "TWITTER";
-		channelId: string;
-	}>;
-	messageData: CreateMassMessage;
 };
 
 export type SendMessage = {
@@ -13098,9 +13019,183 @@ export interface PosttuPaths {
 		body: SendMessage;
 		response: InboxSendMessageResponse;
 	};
-	"POST /api/v1/inbox/send-mass-message": {
-		body: SendMassMessage;
-		response: InboxSendMassMessageResponse;
+	"POST /api/v1/broadcasts": {
+		body: CreateBroadcast;
+		response: {
+			success: true;
+			data: {
+				campaignId: string;
+				results: Array<({
+					channelId: string;
+					platform: "ONLYFANS" | "FANSLY" | "FANVUE" | "MASTODON" | "BLUESKY" | "TWITTER";
+					status: 200;
+					jobId: string;
+				} | {
+					channelId: string;
+					platform: "ONLYFANS" | "FANSLY" | "FANVUE" | "MASTODON" | "BLUESKY" | "TWITTER";
+					status: number;
+					error: string;
+				})>;
+			};
+		};
+	};
+	"GET /api/v1/broadcasts/list": {
+		query?: {
+			campaignId?: string;
+			channelId?: string;
+			platform?: "ONLYFANS" | "FANSLY" | "FANVUE" | "MASTODON" | "BLUESKY" | "TWITTER";
+			status?: "PENDING" | "QUEUED" | "SCHEDULED" | "PROCESSING" | "PAUSED" | "COMPLETED" | "FAILED" | "CANCELLED";
+			cursor?: string;
+			limit?: number;
+		};
+		response: {
+			success: true;
+			data: {
+				jobs: Array<{
+					jobId: string;
+					channelId: string;
+					platform: "ONLYFANS" | "FANSLY" | "FANVUE" | "MASTODON" | "BLUESKY" | "TWITTER";
+					status: "PENDING" | "QUEUED" | "SCHEDULED" | "PROCESSING" | "PAUSED" | "COMPLETED" | "FAILED" | "CANCELLED";
+					totalRecipients: number;
+					sentCount: number;
+					failedCount: number;
+					campaignId: string | null;
+					createdAt: string;
+					scheduledFor: string | null;
+				}>;
+				nextCursor?: string;
+			};
+		};
+	};
+	"GET /api/v1/broadcasts/progress": {
+		query: {
+			id: string;
+			scope: "single" | "campaign";
+		};
+		response: {
+			success: true;
+			data: ({
+				jobId: string;
+				channelId: string;
+				platform: "ONLYFANS" | "FANSLY" | "FANVUE" | "MASTODON" | "BLUESKY" | "TWITTER";
+				status: "PENDING" | "QUEUED" | "SCHEDULED" | "PROCESSING" | "PAUSED" | "COMPLETED" | "FAILED" | "CANCELLED";
+				totalRecipients: number;
+				sentCount: number;
+				failedCount: number;
+				percentComplete: number;
+			} | {
+				status: "PENDING" | "QUEUED" | "SCHEDULED" | "PROCESSING" | "PAUSED" | "COMPLETED" | "FAILED" | "CANCELLED";
+				totalRecipients: number;
+				sentCount: number;
+				failedCount: number;
+				percentComplete: number;
+				campaignId: string;
+				totalJobs: number;
+				jobs: Array<{
+					jobId: string;
+					channelId: string;
+					platform: "ONLYFANS" | "FANSLY" | "FANVUE" | "MASTODON" | "BLUESKY" | "TWITTER";
+					status: "PENDING" | "QUEUED" | "SCHEDULED" | "PROCESSING" | "PAUSED" | "COMPLETED" | "FAILED" | "CANCELLED";
+					totalRecipients: number;
+					sentCount: number;
+					failedCount: number;
+					percentComplete: number;
+				}>;
+			});
+		};
+	};
+	"POST /api/v1/broadcasts/cancel": {
+		body: {
+			id: string;
+			scope: "single" | "campaign";
+		};
+		response: {
+			success: true;
+			data: {
+				scope: "single" | "campaign";
+				results: Array<{
+					jobId: string;
+					channelId: string;
+					platform: "ONLYFANS" | "FANSLY" | "FANVUE" | "MASTODON" | "BLUESKY" | "TWITTER";
+					status: number;
+					error?: string;
+				}>;
+			};
+		};
+	};
+	"POST /api/v1/broadcasts/edit": {
+		body: {
+			id: string;
+			scope: "single" | "campaign";
+			message?: string;
+			scheduledFor?: string;
+			media?: Array<{
+				item: ({
+					id: string;
+					source: "POSTTU";
+				} | {
+					id: string;
+					source: "ONLYFANS" | "FANSLY";
+					sourceChannelId: string;
+				} | {
+					id: string;
+					source: "FANVUE";
+					sourceChannelId: string;
+				});
+				order?: number;
+			}>;
+		};
+		response: {
+			success: true;
+			data: {
+				scope: "single" | "campaign";
+				results: Array<{
+					jobId: string;
+					channelId: string;
+					platform: "ONLYFANS" | "FANSLY" | "FANVUE" | "MASTODON" | "BLUESKY" | "TWITTER";
+					status: number;
+					error?: string;
+				}>;
+			};
+		};
+	};
+	"POST /api/v1/broadcasts/resume": {
+		body: {
+			id: string;
+			scope: "single" | "campaign";
+		};
+		response: {
+			success: true;
+			data: {
+				scope: "single" | "campaign";
+				results: Array<{
+					jobId: string;
+					channelId: string;
+					platform: "ONLYFANS" | "FANSLY" | "FANVUE" | "MASTODON" | "BLUESKY" | "TWITTER";
+					status: number;
+					error?: string;
+				}>;
+			};
+		};
+	};
+	"POST /api/v1/broadcasts/retry-failed": {
+		body: {
+			id: string;
+			scope: "single" | "campaign";
+		};
+		response: {
+			success: true;
+			data: {
+				scope: "single" | "campaign";
+				results: Array<{
+					jobId: string;
+					channelId: string;
+					platform: "ONLYFANS" | "FANSLY" | "FANVUE" | "MASTODON" | "BLUESKY" | "TWITTER";
+					status: number;
+					error?: string;
+				}>;
+			};
+		};
 	};
 	"POST /api/v1/inbox/message-history": {
 		body: GetMessageHistory;
@@ -15221,10 +15316,6 @@ export interface PosttuPaths {
 		body: FanvueUserUuidApiInput;
 		response: FanvueChatTypingResponse;
 	};
-	"POST /api/v1/fanvue/broadcasts/send": {
-		body: FanvueSendMassMessageApiInput;
-		response: FanvueChatMassSendResponse;
-	};
 	"POST /api/v1/fanvue/broadcasts/list": {
 		body: FanvueApiBaseInput;
 		response: FanvueChatMassListResponse;
@@ -16020,35 +16111,6 @@ export interface PosttuPaths {
 			queueId: string;
 		});
 		response: OnlyfansMessageStatsResponse;
-	};
-	"POST /api/v1/onlyfans/broadcasts": {
-		body: (OnlyfansBaseInput & {
-			text?: string;
-			price?: number;
-			mediaIds?: Array<string>;
-			previewMediaIds?: Array<string>;
-			user_lists?: Array<string>;
-			online_only?: boolean;
-			excluded_user_lists?: Array<string>;
-			sendMessageArgs?: {
-				preview?: Array<unknown>;
-				rfTag?: Array<unknown>;
-				rfGuest?: Array<unknown>;
-				rfPartner?: Array<unknown>;
-				text?: string;
-				lockedText?: boolean;
-				price?: number;
-				mediaFiles?: Array<{
-					processId: string;
-					host: string;
-					name: string;
-					extra: string;
-				}>;
-				scheduledDate?: string;
-				isForward?: boolean;
-			};
-		});
-		response: OnlyfansMassMessageSendResponse;
 	};
 	"POST /api/v1/onlyfans/lists": {
 		body: ({

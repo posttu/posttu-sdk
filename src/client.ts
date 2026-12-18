@@ -9,6 +9,7 @@ import {
 	type FanslyNamespace,
 	type FanvueNamespace,
 	type GoogleBusinessNamespace,
+	type BroadcastsNamespace,
 	type InboxNamespace,
 	type InstagramNamespace,
 	type LinkedinNamespace,
@@ -231,6 +232,7 @@ export class Posttu implements PosttuNamespaces {
 	public readonly media: MediaNamespace;
 	public readonly tags: TagsNamespace;
 	public readonly inbox: InboxNamespace;
+	public readonly broadcasts: BroadcastsNamespace;
 	public readonly listening: ListeningNamespace;
 	public readonly automations: AutomationsNamespace;
 	public readonly webhooks: WebhooksNamespace;
@@ -284,6 +286,7 @@ export class Posttu implements PosttuNamespaces {
 		this.media = namespaces.media;
 		this.tags = namespaces.tags;
 		this.inbox = namespaces.inbox;
+		this.broadcasts = namespaces.broadcasts;
 		this.listening = namespaces.listening;
 		this.automations = namespaces.automations;
 		this.webhooks = namespaces.webhooks;
@@ -364,7 +367,7 @@ export class Posttu implements PosttuNamespaces {
 	 * Executes a strictly typed low-level request against any Posttu OpenAPI endpoint.
 	 *
 	 * @param method - HTTP method (`GET`, `POST`, `PATCH`, `DELETE`, `PUT`).
-	 * @param path - OpenAPI path template (e.g. `"/api/v1/onlyfans/broadcasts"`).
+	 * @param path - OpenAPI path template (e.g. `"/api/v1/broadcasts"`).
 	 * @param args - Optional path params, query params, JSON body, and per-request overrides.
 	 * @returns Typed response payload matching the OpenAPI specification.
 	 */
@@ -409,6 +412,7 @@ export class Posttu implements PosttuNamespaces {
 			(req.path === "/api/v1/webhooks" ||
 				req.path === "/api/media/upload" ||
 				req.path.startsWith("/api/v1/posts/") ||
+				req.path.startsWith("/api/v1/broadcasts/") ||
 				/\/(send(?:-message|-mass-message)?|broadcasts)$/.test(req.path));
 		const maxRetries = Math.max(0, req.options?.maxRetries ?? (avoidReplay ? 0 : this.maxRetries));
 		const timeoutMs = req.options?.timeoutMs ?? this.timeoutMs;
