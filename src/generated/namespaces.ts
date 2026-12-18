@@ -57,6 +57,10 @@ export interface CalendarNamespace {
 }
 
 export interface MediaNamespace {
+	/** Request a signed upload URL (`POST /api/media/upload`) */
+	upload: (body: PosttuPaths["POST /api/media/upload"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/media/upload"]["response"]>;
+	/** Check media verification status (`GET /api/media/{id}/status`) */
+	status: (id: string, options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/media/{id}/status"]["response"]>;
 	/** Finalize uploaded media (`POST /api/v1/media/finalize`) */
 	finalize: (body: PosttuPaths["POST /api/v1/media/finalize"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/media/finalize"]["response"]>;
 }
@@ -1664,6 +1668,8 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			list: (body, options) => exec({ method: "POST", path: "/api/v1/calendar", body: body ?? {}, options }),
 		},
 		media: {
+			upload: (body, options) => exec({ method: "POST", path: "/api/media/upload", body, options }),
+			status: (id, options) => exec({ method: "GET", path: "/api/media/{id}/status", params: { id }, options }),
 			finalize: (body, options) => exec({ method: "POST", path: "/api/v1/media/finalize", body, options }),
 		},
 		tags: {

@@ -127,7 +127,7 @@ const created = await posttu.posts.create({
   postDetails: {
     base: {
       text: "Launching our new creator automation toolkit today!",
-      timestamp: "2026-12-10T15:00:00.000Z",
+      timestamp: new Date(Date.now() + 86400000).toISOString(),
       shouldPostImmediately: false,
       media: ["med_banner_01"],
     },
@@ -230,7 +230,7 @@ export async function POST(req: Request): Promise<Response> {
 
 ## Error Handling & Retries
 
-All non-2xx responses throw a structured `PosttuApiError`. Rate limits (`429`, honoring `Retry-After`) and transient gateway errors (`502`, `503`, `504`) are retried automatically with exponential backoff and jitter.
+All non-2xx responses throw a structured `PosttuApiError`. On retryable operations, rate limits (`429`, honoring `Retry-After`) and transient gateway errors (`502`, `503`, `504`) are retried automatically with exponential backoff and jitter.
 
 ```ts
 import { PosttuApiError } from "@posttu/sdk";
@@ -289,3 +289,24 @@ Use `client.webhooks.events()`, `messages({ event })`, `list(query)`, `get(id)`,
 ## License
 
 [MIT](./LICENSE) © Posttu
+
+## Upload and verify a file
+
+Use `posts:write` and `posts:read`. Given a browser File and an initialized client, this helper requests an upload, PUTs the bytes, finalizes and waits for `LIVE`. It stops after two minutes by default. If an error carries a `mediaId`, check that ID before starting another upload.
+
+```ts
+const { mediaId } = await posttu.uploadMedia(file, {
+  filename: file.name,
+  extension: file.name.split(".").pop()!,
+  contentType: file.type,
+  sessionId: crypto.randomUUID()
+});
+await posttu.posts.create({
+  isDraft: true,
+  postDetails: { base: { text: "Preview", media: [mediaId] }, channels: [channelId] }
+});
+```
+
+For separate steps use `posttu.media.upload(input)`, PUT raw bytes using the returned headers without authentication, then `posttu.media.finalize({ mediaIds: [mediaId] })` and `posttu.media.status(mediaId)`. Unified DMs require `inbox:write`. Use `messageData: { message: "Hello", media: [{ item: { id: mediaId, source: "POSTTU" }, order: 0 }] }`. Omit either field for a text-only or media-only message.
+
+Post creation, upload URL requests and direct sends default to zero retries. For post creation and unified sends pass `{ headers: { "Idempotency-Key": requestId } }` as the second argument. Reuse it only for the same request. Inspect history after an ambiguous or partial send.

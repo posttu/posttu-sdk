@@ -48,7 +48,9 @@ const CORE_OPERATION_MAP = {
 	"POST /api/v1/calendar": { ns: "calendar", method: "list" },
 
 	// media
-	"POST /api/v1/media/finalize": { ns: "media", method: "finalize" },
+	"POST /api/media/upload": { ns: "media", method: "upload" },
+"GET /api/media/{id}/status": { ns: "media", method: "status" },
+"POST /api/v1/media/finalize": { ns: "media", method: "finalize" },
 
 	// tags
 	"GET /api/v1/tags": { ns: "tags", method: "list" },

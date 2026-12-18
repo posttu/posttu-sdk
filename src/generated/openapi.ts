@@ -701,7 +701,7 @@ export type CreateKeywordInput = {
 
 export type CreateMassMessage = {
 	message?: string;
-	scheduledFor?: string;
+	scheduledFor?: (string | string);
 	media?: Array<{
 		item: {
 			id: string;
@@ -926,7 +926,7 @@ export type CreateMessage = {
 		order?: number;
 	}>;
 	mediaPreviewIds?: Array<string>;
-	scheduledFor?: string;
+	scheduledFor?: (string | string);
 	replyTo?: string;
 	meta?: {
 		messagingType?: "RESPONSE" | "UPDATE" | "TAGGED_MESSAGE" | "PRIVATE_REPLY";
@@ -3570,6 +3570,7 @@ export type FanvueAccountWarningsPage = {
 
 export type FanvueApiBaseInput = {
 	channelId: string;
+	[key: string]: unknown;
 };
 
 export type FanvueAttachMediaResponse = {
@@ -3631,6 +3632,7 @@ export type FanvueBulkMediaApiInput = {
 	channelId: string;
 	ids: Array<string>;
 	variants?: string;
+	[key: string]: unknown;
 };
 
 export type FanvueBulkMediaResponse = {
@@ -3977,11 +3979,13 @@ export type FanvueCreateCommentApiInput = {
 	channelId: string;
 	postUuid: string;
 	text: string;
+	[key: string]: unknown;
 };
 
 export type FanvueCreateFolderApiInput = {
 	channelId: string;
 	name: string;
+	[key: string]: unknown;
 };
 
 export type FanvueCreatePostApiInput = {
@@ -3991,6 +3995,7 @@ export type FanvueCreatePostApiInput = {
 	audience: "subscribers" | "followers-and-subscribers";
 	price?: number;
 	publishAt?: string;
+	[key: string]: unknown;
 };
 
 export type FanvueCreatePostCommentResponse = {
@@ -4016,11 +4021,13 @@ export type FanvueCreatorListUuidApiInput = {
 	channelId: string;
 	creatorUserUuid: string;
 	uuid: string;
+	[key: string]: unknown;
 };
 
 export type FanvueCreatorUuidApiInput = {
 	channelId: string;
 	creatorUserUuid: string;
+	[key: string]: unknown;
 };
 
 export type FanvueCustomList = {
@@ -4040,6 +4047,7 @@ export type FanvueDeleteCommentApiInput = {
 	channelId: string;
 	postId: string;
 	externalCommentId: string;
+	[key: string]: unknown;
 };
 
 export type FanvueEarningsDatum = {
@@ -4251,12 +4259,14 @@ export type FanvueFlaggedMediaPage = {
 export type FanvueFolderApiInput = {
 	channelId: string;
 	folderName: string;
+	[key: string]: unknown;
 };
 
 export type FanvueFolderMediaApiInput = {
 	channelId: string;
 	folderName: string;
 	mediaUuid: string;
+	[key: string]: unknown;
 };
 
 export type FanvueFolderMediaListResponse = {
@@ -4442,17 +4452,20 @@ export type FanvueListMemberRemoveApiInput = {
 	channelId: string;
 	uuid: string;
 	userUuid: string;
+	[key: string]: unknown;
 };
 
 export type FanvueListPostsApiInput = {
 	channelId: string;
 	page?: number;
 	size?: number;
+	[key: string]: unknown;
 };
 
 export type FanvueListUuidApiInput = {
 	channelId: string;
 	uuid: string;
+	[key: string]: unknown;
 };
 
 export type FanvueMassMessage = {
@@ -4621,11 +4634,13 @@ export type FanvueMessageApiInput = {
 	channelId: string;
 	userUuid: string;
 	messageUuid: string;
+	[key: string]: unknown;
 };
 
 export type FanvueMessageUuidApiInput = {
 	channelId: string;
 	messageUuid: string;
+	[key: string]: unknown;
 };
 
 export type FanvueMessagesApiInput = {
@@ -4633,6 +4648,7 @@ export type FanvueMessagesApiInput = {
 	userUuid: string;
 	page?: number;
 	size?: number;
+	[key: string]: unknown;
 };
 
 export type FanvueNotification = {
@@ -4675,6 +4691,7 @@ export type FanvuePaginationApiInput = {
 	channelId: string;
 	page?: number;
 	size?: number;
+	[key: string]: unknown;
 };
 
 export type FanvuePost = {
@@ -4926,6 +4943,7 @@ export type FanvueSendMessageApiInput = {
 	channelId: string;
 	chatId: string;
 	messageData: (CreateMessage & unknown);
+	[key: string]: unknown;
 };
 
 export type FanvueSendMessageResponse = {
@@ -5016,6 +5034,7 @@ export type FanvueSubscribersResponse = {
 export type FanvueTemplateApiInput = {
 	channelId: string;
 	templateUuid: string;
+	[key: string]: unknown;
 };
 
 export type FanvueTemplateFolder = {
@@ -5211,6 +5230,7 @@ export type FanvueToolsTemplateListResponse = {
 export type FanvueTriggerApiInput = {
 	channelId: string;
 	trigger: string;
+	[key: string]: unknown;
 };
 
 export type FanvueUnreadMessagesResponse = {
@@ -5241,6 +5261,7 @@ export type FanvueUploadCompleteApiInput = {
 	channelId: string;
 	creatorUserUuid: string;
 	uploadId: string;
+	[key: string]: unknown;
 };
 
 export type FanvueUploadPartApiInput = {
@@ -5248,6 +5269,7 @@ export type FanvueUploadPartApiInput = {
 	creatorUserUuid: string;
 	uploadId: string;
 	partNumber: number;
+	[key: string]: unknown;
 };
 
 export type FanvueUploadSession = {
@@ -5335,6 +5357,7 @@ export type FanvueUserAccountWarningsResponse = {
 export type FanvueUserActionApiInput = {
 	channelId: string;
 	userId: string;
+	[key: string]: unknown;
 };
 
 export type FanvueUserBlockResponse = {
@@ -5413,11 +5436,13 @@ export type FanvueUserUnmuteResponse = {
 export type FanvueUserUuidApiInput = {
 	channelId: string;
 	userUuid: string;
+	[key: string]: unknown;
 };
 
 export type FanvueUuidApiInput = {
 	channelId: string;
 	uuid: string;
+	[key: string]: unknown;
 };
 
 export type FanvueVaultFolder = {
@@ -5488,6 +5513,7 @@ export type FanvueVaultListApiInput = {
 	page?: number;
 	size?: number;
 	mediaName?: string;
+	[key: string]: unknown;
 };
 
 export type FanvueVaultMediaGetBulkResponse = {
@@ -5900,10 +5926,13 @@ export type InboxSendMassMessageResponse = {
 };
 
 export type InboxSendMessageResponse = {
+	partial?: boolean;
+	retryable?: boolean;
 	success: boolean;
 	error?: string;
 	data: {
-		messageId: string;
+		messageIds: Array<string>;
+		messageId: string | null;
 		platform: "TWITTER" | "INSTAGRAM" | "REDDIT" | "ONLYFANS" | "FANSLY" | "FANVUE" | "TIKTOK" | "REDGIFS" | "THREADS" | "SNAPCHAT" | "BLUESKY" | "YOUTUBE" | "LINKEDIN" | "FACEBOOK" | "PINTEREST" | "MESSENGER" | "SLACK" | "TELEGRAM" | "DISCORD" | "GOOGLE_BUSINESS" | "MASTODON" | "HACKERNEWS" | "SUBSTACK";
 		timestamp: string;
 	} | null;
@@ -6779,7 +6808,7 @@ export type ListPostsQuery = {
 	to?: string | null;
 	start?: string;
 	end?: string;
-	limit?: number | null;
+	limit?: number;
 	cursor?: string;
 };
 
@@ -7297,6 +7326,7 @@ export type MediaFinalizeItem = {
 
 export type MediaFinalizeResponse = {
 	success: boolean;
+	missingIds?: Array<string>;
 	data: Array<MediaFinalizeItem>;
 	error?: string;
 };
@@ -7311,6 +7341,11 @@ export type MediaProbeStats = {
 	aspect_ratio?: string;
 	duration?: number;
 } | null;
+
+export type MediaStatusResponse = {
+	status: "PENDING" | "PROCESSING" | "LIVE" | "FAILED";
+	reason?: string;
+};
 
 export type MediaVaultAlbumResponse = {
 	albumMedia: Array<{
@@ -9001,6 +9036,10 @@ export type PostBulkStatusResponse = {
 };
 
 export type PostBulkUploadResponse = {
+	outcomes?: Array<{
+		id: string;
+		accepted: boolean;
+	}>;
 	success: boolean;
 	bulkUploadGroupId: string;
 	postIds: Array<string>;
@@ -9018,6 +9057,10 @@ export type PostChannel = {
 } | null;
 
 export type PostCreateResponse = {
+	outcomes?: Array<{
+		id: string;
+		accepted: boolean;
+	}>;
 	data: Array<string>;
 	scheduledFor?: string | null;
 	autoShifted?: boolean;
@@ -11280,6 +11323,58 @@ export type UpdateWorkflow = {
 	definition?: Record<string, unknown>;
 };
 
+export type UploadMedia = {
+	filename: string;
+	contentType: string;
+	extension: string;
+	sessionId: string;
+	id?: string;
+	bytes: number;
+	folder?: string;
+	meta?: UppyMediaMeta;
+};
+
+export type UploadMediaResponse = {
+	url: string;
+	key: string;
+	method: "PUT";
+	headers: {
+		"If-None-Match": "*";
+		"Content-Type": string;
+	};
+	expiresIn: number;
+	maxSize: number;
+	mediaId: string;
+};
+
+export type UppyMediaMeta = ({
+	relativePath?: string | null;
+	name?: string | null;
+	type?: string | null;
+	isVideo?: boolean;
+	videoUrl?: string | null;
+	duration?: number | null;
+	altText?: string | null;
+	previewId?: string | null;
+	coverId?: string | null;
+	isPreview?: boolean | null;
+	isCover?: boolean | null;
+	order?: number | null;
+	parentId?: string | null;
+	fromFansly?: boolean | null;
+	sourceChannelId?: string;
+	bundleId?: string | null;
+	isPaid?: boolean | null;
+	title?: string | null;
+	caption?: string | null;
+	linksTo?: string | null;
+	isNsfw?: boolean | null;
+	forChildPostId?: string | null;
+	externalId?: string | null;
+	source?: "ONLYFANS" | "FANSLY" | "FANVUE" | "POSTTU" | null;
+	fileType?: "image" | "video" | "audio" | "document" | "archive" | "other";
+} & Record<string, unknown>);
+
 export type UpsertWorkflowStep = {
 	workflowId: string;
 	stepId?: string;
@@ -12915,6 +13010,16 @@ export interface PosttuPaths {
 			groupId: string;
 		};
 		response: PostBulkStatusResponse;
+	};
+	"POST /api/media/upload": {
+		body: UploadMedia;
+		response: UploadMediaResponse;
+	};
+	"GET /api/media/{id}/status": {
+		params: {
+			id: string;
+		};
+		response: MediaStatusResponse;
 	};
 	"POST /api/v1/media/finalize": {
 		body: FinalizeMedia;

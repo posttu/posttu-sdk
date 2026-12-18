@@ -1,3 +1,4 @@
+import type { UploadMedia } from "./generated/openapi";
 import { PosttuApiError } from "./errors";
 import {
 	createPosttuNamespaces,
@@ -33,11 +34,7 @@ import {
 	type WorkflowsNamespace,
 	type YoutubeNamespace,
 } from "./generated/namespaces";
-import type {
-	PosttuHttpMethod,
-	PosttuOperation,
-	PosttuPathForMethod,
-} from "./generated/openapi";
+import type { PosttuHttpMethod, PosttuOperation, PosttuPathForMethod } from "./generated/openapi";
 
 export interface PosttuClientOptions {
 	/**
@@ -58,16 +55,8 @@ export interface PosttuClientOptions {
 }
 
 type HasRequiredParams<Op> = "params" extends keyof Op ? true : false;
-type HasRequiredQuery<Op> = "query" extends keyof Op
-	? undefined extends Op["query"]
-		? false
-		: true
-	: false;
-type HasRequiredBody<Op> = "body" extends keyof Op
-	? undefined extends Op["body"]
-		? false
-		: true
-	: false;
+type HasRequiredQuery<Op> = "query" extends keyof Op ? (undefined extends Op["query"] ? false : true) : false;
+type HasRequiredBody<Op> = "body" extends keyof Op ? (undefined extends Op["body"] ? false : true) : false;
 
 type RequiresRequestInput<Op> =
 	HasRequiredParams<Op> extends true
@@ -94,9 +83,7 @@ export type PosttuRequestInput<Op> = ("params" extends keyof Op
 	PosttuRequestOptions;
 
 type RequestArgsTuple<Op> =
-	RequiresRequestInput<Op> extends true
-		? [input: PosttuRequestInput<Op>]
-		: [input?: PosttuRequestInput<Op>];
+	RequiresRequestInput<Op> extends true ? [input: PosttuRequestInput<Op>] : [input?: PosttuRequestInput<Op>];
 
 const DEFAULT_BASE_URL = "https://posttu.com";
 const DEFAULT_TIMEOUT_MS = 30_000;
@@ -106,8 +93,7 @@ const MAX_RETRY_JITTER_MS = 150;
 const RETRYABLE_STATUS_CODES = new Set([429, 502, 503, 504]);
 
 function readEnvApiKey(): string | undefined {
-	const maybeProcess = (globalThis as { process?: { env?: Record<string, string | undefined> } })
-		.process;
+	const maybeProcess = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process;
 	return maybeProcess?.env?.POSTTU_API_KEY;
 }
 
@@ -197,9 +183,7 @@ function createAttemptSignal(
 	let timeoutId: ReturnType<typeof setTimeout> | undefined;
 
 	const onUserAbort = (): void => {
-		controller.abort(
-			userSignal?.reason instanceof Error ? userSignal.reason : new Error("Request aborted"),
-		);
+		controller.abort(userSignal?.reason instanceof Error ? userSignal.reason : new Error("Request aborted"));
 	};
 
 	if (userSignal) {
@@ -281,9 +265,7 @@ export class Posttu implements PosttuNamespaces {
 
 		const fetchFn = options.fetch ?? globalThis.fetch;
 		if (typeof fetchFn !== "function") {
-			throw new Error(
-				"No Fetch API implementation found. Use Node 18+ or pass a custom `fetch` option.",
-			);
+			throw new Error("No Fetch API implementation found. Use Node 18+ or pass a custom `fetch` option.");
 		}
 
 		this.apiKey = resolvedKey;
@@ -293,8 +275,8 @@ export class Posttu implements PosttuNamespaces {
 		this.fetchImpl = fetchFn;
 		this.defaultHeaders = { ...(options.defaultHeaders ?? {}) };
 
-		const namespaces = createPosttuNamespaces(<TResponse>(req: RawRequest): Promise<TResponse> =>
-			this.executeRaw<TResponse>(req),
+		const namespaces = createPosttuNamespaces(
+			<TResponse>(req: RawRequest): Promise<TResponse> => this.executeRaw<TResponse>(req),
 		);
 
 		this.posts = namespaces.posts;
@@ -327,6 +309,57 @@ export class Posttu implements PosttuNamespaces {
 		this.scrape = namespaces.scrape;
 	}
 
+	/** Upload raw bytes and wait for standalone verification. Never forward API headers to storage. */
+	public async uploadMedia(
+		file: Blob,
+		input: Omit<UploadMedia, "bytes">,
+		options: { signal?: AbortSignal; timeoutMs?: number } = {},
+	): Promise<{ mediaId: string; status: "LIVE" }> {
+		const timeout = options.timeoutMs ?? 120000;
+		if (!Number.isFinite(timeout) || timeout <= 0) throw new RangeError("Set a positive upload timeout");
+		const { signal, cleanup } = createAttemptSignal(timeout, options.signal);
+		const request = { signal, maxRetries: 0 };
+		let mediaId: string | undefined;
+		try {
+			const signed = await this.media.upload({ ...input, bytes: file.size }, request);
+			mediaId = signed.mediaId;
+			const response = await this.fetchImpl(signed.url, {
+				method: "PUT",
+				headers: { "Content-Type": input.contentType, "If-None-Match": "*" },
+				body: file,
+				credentials: "omit",
+				redirect: "error",
+				signal,
+			});
+			if (!response.ok) throw new Error("Storage PUT failed (" + response.status + ")");
+			const result = await this.media.finalize({ mediaIds: [mediaId] }, request);
+			const asset = result.data.find((item) => item.id === mediaId);
+			if (!asset?.exists || asset.status === "NOT_FOUND" || asset.status === "FAILED")
+				throw new Error("Verification failed for " + mediaId);
+			if (asset.status === "LIVE") return { mediaId, status: "LIVE" };
+			let delay = 1000;
+			for (let attempt = 0; attempt < 30; attempt++) {
+				await sleepWithAbort(delay, signal);
+				delay = Math.min(10000, delay * 2);
+				try {
+					const state = await this.media.status(mediaId, request);
+					if (state.status === "LIVE") return { mediaId, status: "LIVE" };
+					if (state.status === "FAILED")
+						throw new Error((state.reason ?? "Verification failed") + " for " + mediaId);
+				} catch (error) {
+					if (!(error instanceof PosttuApiError) || error.status !== 429) throw error;
+					delay = Math.max(delay, error.retryAfterMs ?? 60000);
+				}
+			}
+			throw new Error("Verification timed out for " + mediaId);
+		} catch (error) {
+			if (error instanceof Error && mediaId) Object.assign(error, { mediaId });
+			throw error;
+		} finally {
+			cleanup();
+		}
+	}
+
 	/**
 	 * Executes a strictly typed low-level request against any Posttu OpenAPI endpoint.
 	 *
@@ -335,10 +368,7 @@ export class Posttu implements PosttuNamespaces {
 	 * @param args - Optional path params, query params, JSON body, and per-request overrides.
 	 * @returns Typed response payload matching the OpenAPI specification.
 	 */
-	public request<
-		M extends PosttuHttpMethod,
-		P extends PosttuPathForMethod<M>,
-	>(
+	public request<M extends PosttuHttpMethod, P extends PosttuPathForMethod<M>>(
 		method: M,
 		path: P,
 		...args: RequestArgsTuple<PosttuOperation<M, P>>
@@ -374,8 +404,13 @@ export class Posttu implements PosttuNamespaces {
 		const url = `${this.baseUrl}${resolvedPath}${queryString}`;
 
 		// A lost create response may already have registered a live receiver.
-		const creatingWebhook = req.method === "POST" && req.path === "/api/v1/webhooks";
-		const maxRetries = Math.max(0, req.options?.maxRetries ?? (creatingWebhook ? 0 : this.maxRetries));
+		const avoidReplay =
+			req.method === "POST" &&
+			(req.path === "/api/v1/webhooks" ||
+				req.path === "/api/media/upload" ||
+				req.path.startsWith("/api/v1/posts/") ||
+				/\/(send(?:-message|-mass-message)?|broadcasts)$/.test(req.path));
+		const maxRetries = Math.max(0, req.options?.maxRetries ?? (avoidReplay ? 0 : this.maxRetries));
 		const timeoutMs = req.options?.timeoutMs ?? this.timeoutMs;
 		const userSignal = req.options?.signal;
 
