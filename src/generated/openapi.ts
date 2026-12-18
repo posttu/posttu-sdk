@@ -7283,7 +7283,7 @@ export type MastodonUserUpdateResponse = {
 export type MediaFinalizeItem = {
 	id: string;
 	exists: boolean;
-	status: "LIVE" | "NOT_FOUND" | "FAILED";
+	status: "LIVE" | "PROCESSING" | "NOT_FOUND" | "FAILED";
 	stats: MediaProbeStats;
 };
 
@@ -9010,10 +9010,9 @@ export type PostChannel = {
 } | null;
 
 export type PostCreateResponse = {
-	data: {
-		ids: Array<string>;
-		scheduledFor: string | null;
-	};
+	data: Array<string>;
+	scheduledFor?: string | null;
+	autoShifted?: boolean;
 	success: boolean;
 	error?: string;
 	message?: string;
@@ -9028,7 +9027,7 @@ export type PostDeleteResponse = {
 	message?: string;
 };
 
-export type PostGetResponse = {
+export type PostDetail = {
 	id: string;
 	text: string | null;
 	richText?: string | null;
@@ -9040,11 +9039,19 @@ export type PostGetResponse = {
 	isNsfw: boolean;
 	media: Array<PostMedia>;
 	tags: Array<PostTag>;
-	channel: PostChannel;
 	approvedBy?: Array<PostApprovedBy>;
 	assignedApprovers?: Array<PostAssignedApprover>;
 	createdAt: string;
 	updatedAt: string;
+	profile?: PostProfile;
+};
+
+export type PostGetResponse = {
+	success: boolean;
+	data: {
+		posts: Array<PostDetail>;
+		scheduledPosts: Array<ScheduledPostGroup>;
+	};
 };
 
 export type PostItem = {
@@ -9070,6 +9077,7 @@ export type PostMedia = {
 	id: string;
 	width: number | null;
 	height: number | null;
+	status?: string;
 	storageId: string;
 	url: string;
 	mime: string | null;
@@ -9086,6 +9094,14 @@ export type PostMoveToDraftResponse = {
 	error?: string;
 	message?: string;
 };
+
+export type PostProfile = {
+	username: string | null;
+	displayName: string | null;
+	platform: "TWITTER" | "INSTAGRAM" | "REDDIT" | "ONLYFANS" | "FANSLY" | "FANVUE" | "TIKTOK" | "REDGIFS" | "THREADS" | "SNAPCHAT" | "BLUESKY" | "YOUTUBE" | "LINKEDIN" | "FACEBOOK" | "PINTEREST" | "MESSENGER" | "SLACK" | "TELEGRAM" | "DISCORD" | "GOOGLE_BUSINESS" | "MASTODON" | "HACKERNEWS" | "SUBSTACK";
+	profileImgUrl: string | null;
+	channelId: string;
+} | null;
 
 export type PostRejectResponse = {
 	data: {
@@ -9881,6 +9897,17 @@ export type ReportInboxItem = {
 	reason: string;
 	details?: string | null;
 	type?: "MESSAGE" | "COMMENT" | "MENTION" | "REVIEW";
+};
+
+export type ScheduledPostGroup = {
+	id: string;
+	posts: Array<PostDetail>;
+	scheduledFor: string | null;
+	text: string | null;
+	title: string | null;
+	status: string;
+	media?: Array<PostMedia>;
+	channels?: Array<PostProfile>;
 };
 
 export type SendComment = {
