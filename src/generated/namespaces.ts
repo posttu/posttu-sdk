@@ -209,6 +209,16 @@ export interface OnlyfansNamespace {
 	accountMe: (body: PosttuPaths["POST /api/v1/onlyfans/account/me"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/account/me"]["response"]>;
 	/** Get OnlyFans subscriber counts (`GET /api/v1/onlyfans/subscribers/count`) */
 	subscribersCount: (query: PosttuPaths["GET /api/v1/onlyfans/subscribers/count"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/onlyfans/subscribers/count"]["response"]>;
+	/** List OnlyFans posts (`POST /api/v1/onlyfans/posts/list`) */
+	postsList: (body: PosttuPaths["POST /api/v1/onlyfans/posts/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/posts/list"]["response"]>;
+	/** List scheduled OnlyFans posts (`POST /api/v1/onlyfans/posts/scheduled/list`) */
+	postsScheduledList: (body: PosttuPaths["POST /api/v1/onlyfans/posts/scheduled/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/posts/scheduled/list"]["response"]>;
+	/** Read the OnlyFans calendar (`POST /api/v1/onlyfans/schedules/calendar`) */
+	schedulesCalendar: (body: PosttuPaths["POST /api/v1/onlyfans/schedules/calendar"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/schedules/calendar"]["response"]>;
+	/** List OnlyFans posts saved for later (`POST /api/v1/onlyfans/schedules/later/post`) */
+	schedulesLaterPost: (body: PosttuPaths["POST /api/v1/onlyfans/schedules/later/post"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/schedules/later/post"]["response"]>;
+	/** List OnlyFans chats saved for later (`POST /api/v1/onlyfans/schedules/later/chat`) */
+	schedulesLaterChat: (body: PosttuPaths["POST /api/v1/onlyfans/schedules/later/chat"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/schedules/later/chat"]["response"]>;
 	/** Get an OnlyFans post (`POST /api/v1/onlyfans/posts/get`) */
 	postsGet: (body: PosttuPaths["POST /api/v1/onlyfans/posts/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/posts/get"]["response"]>;
 	/** Update an OnlyFans post (`POST /api/v1/onlyfans/posts/update`) */
@@ -1734,6 +1744,11 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 		onlyfans: {
 			accountMe: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/account/me", body, options }),
 			subscribersCount: (query, options) => exec({ method: "GET", path: "/api/v1/onlyfans/subscribers/count", query, options }),
+			postsList: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/posts/list", body, options }),
+			postsScheduledList: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/posts/scheduled/list", body, options }),
+			schedulesCalendar: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/schedules/calendar", body, options }),
+			schedulesLaterPost: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/schedules/later/post", body, options }),
+			schedulesLaterChat: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/schedules/later/chat", body, options }),
 			postsGet: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/posts/get", body, options }),
 			postsUpdate: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/posts/update", body, options }),
 			postsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/posts/delete", body, options }),

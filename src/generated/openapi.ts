@@ -2992,7 +2992,15 @@ export type FanslySchedulePostResponse = {
 
 export type FanslyScheduledPostsResponse = {
 	success: boolean;
-	data: Record<string, unknown> | null;
+	data: {
+		scheduledPosts: Array<{
+			postId: string;
+			scheduledFor: number;
+			postTemplate: string;
+			[key: string]: unknown;
+		}>;
+		[key: string]: unknown;
+	} | null;
 };
 
 export type FanslySearchUsersAccountApiInput = {
@@ -15683,6 +15691,132 @@ export interface PosttuPaths {
 	"GET /api/v1/onlyfans/subscribers/count": {
 		query: OnlyfansGetSubscribersCountInput;
 		response: OnlyfansSubscribersCountResponse;
+	};
+	"POST /api/v1/onlyfans/posts/list": {
+		body: {
+			channelId: string;
+			limit?: number;
+			beforePublishTime?: string;
+		};
+		response: {
+			success: boolean;
+			data: {
+				list: Array<{
+					id: number;
+					rawText?: string;
+					text?: string;
+					postedAt?: string;
+					mediaCount?: number;
+					favoritesCount?: number;
+					tipsAmount?: string;
+					[key: string]: unknown;
+				}>;
+				headMarker?: string;
+				tailMarker?: string;
+				hasMore?: boolean;
+				syncInProcess?: boolean;
+				counters?: Record<string, unknown>;
+				[key: string]: unknown;
+			};
+		};
+	};
+	"POST /api/v1/onlyfans/posts/scheduled/list": {
+		body: {
+			channelId: string;
+			"filter[publishDate]": string;
+			"filter[publishDateEnd]": string;
+			"filter[timeZone]"?: string;
+			limit?: number;
+			offset?: number;
+		};
+		response: {
+			success: boolean;
+			data: {
+				list: Array<{
+					id: number;
+					type: string;
+					publishDateTime: string;
+					createdDateTime: string;
+					entity: {
+						id: number;
+						rawText?: string;
+						text?: string;
+						postedAt?: string;
+						mediaCount?: number;
+						favoritesCount?: number;
+						tipsAmount?: string;
+						[key: string]: unknown;
+					};
+					[key: string]: unknown;
+				}>;
+				syncInProcess: boolean;
+				[key: string]: unknown;
+			};
+		};
+	};
+	"POST /api/v1/onlyfans/schedules/calendar": {
+		body: {
+			channelId: string;
+			"filter[publishDate]": string;
+			"filter[publishDateEnd]": string;
+			"filter[timeZone]"?: string;
+			limit?: number;
+			offset?: number;
+		};
+		response: {
+			success: boolean;
+			data: {
+				list: Array<{
+					id: number;
+					type: string;
+					publishDateTime: string;
+					createdDateTime: string;
+					entity: {
+						id: number;
+						rawText?: string;
+						text?: string;
+						postedAt?: string;
+						mediaCount?: number;
+						favoritesCount?: number;
+						tipsAmount?: string;
+						[key: string]: unknown;
+					};
+					[key: string]: unknown;
+				}>;
+				syncInProcess: boolean;
+				[key: string]: unknown;
+			};
+		};
+	};
+	"POST /api/v1/onlyfans/schedules/later/post": {
+		body: {
+			channelId: string;
+			limit?: number;
+		};
+		response: {
+			success: boolean;
+			data: {
+				list: Array<unknown>;
+				hasMore: boolean;
+				syncInProcess: boolean;
+				[key: string]: unknown;
+			};
+		};
+	};
+	"POST /api/v1/onlyfans/schedules/later/chat": {
+		body: {
+			channelId: string;
+			limit?: number;
+		};
+		response: {
+			success: boolean;
+			data: {
+				list: Array<unknown>;
+				hasMore: boolean;
+				syncInProcess: boolean;
+				[key: string]: unknown;
+			};
+		};
 	};
 	"POST /api/v1/onlyfans/posts/get": {
 		body: (OnlyfansBaseInput & {
