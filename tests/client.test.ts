@@ -36,6 +36,30 @@ describe("Posttu client", () => {
 		vi.restoreAllMocks();
 	});
 
+	it("reads RedGifs pagination from data and surfaces creator verification errors", async (): Promise<void> => {
+		const mockFetch = vi.fn<typeof fetch>()
+			.mockResolvedValueOnce(createJsonResponse({
+				success: true,
+				status: 200,
+				data: { posts: [], raw: [], total: 0, hasMore: false, nextCursor: null },
+			}))
+			.mockResolvedValueOnce(createJsonResponse({
+				success: false,
+				code: "VerifiedOnly",
+				error: "This feature requires a verified creator account on RedGifs.",
+			}, { status: 403 }));
+		const client = new Posttu({ apiKey: "pt_test", fetch: mockFetch });
+		const channelId = "redgifs_abc123";
+		const { data } = await client.redgifs.postsList({ channelId, limit: 10, cursor: "2" });
+		expect(data.posts).toEqual([]);
+		expect(data.nextCursor).toBeNull();
+		expect(mockFetch.mock.calls[0]?.[1]?.body).toBe(JSON.stringify({ channelId, limit: 10, cursor: "2" }));
+		await expect(client.redgifs.analytics({ channelId })).rejects.toMatchObject({
+			status: 403,
+			code: "VerifiedOnly",
+		});
+	});
+
 	it("throws when apiKey is missing and POSTTU_API_KEY is unset", () => {
 		delete env.POSTTU_API_KEY;
 		expect(() => new Posttu()).toThrow(/Posttu API key is required/i);

@@ -9711,23 +9711,54 @@ export type RedgifsAliasLink = {
 
 export type RedgifsAliasListResponse = {
 	data: Array<RedgifsAliasLink>;
-	status: number;
-	success: boolean;
-	[key: string]: unknown;
+	status: 200;
+	success: true;
 };
 
 export type RedgifsAliasResponse = {
 	data: RedgifsAliasLink;
-	status: number;
-	success: boolean;
+	status: 200;
+	success: true;
+};
+
+export type RedgifsAnalyticsData = {
+	datapoints?: number;
+	contentViews?: {
+		current: Array<number>;
+		previous: Array<number>;
+	};
+	profileViews?: {
+		current: Array<number>;
+		previous: Array<number>;
+	};
+	likes?: {
+		current: Array<number>;
+		previous: Array<number>;
+	};
+	followers?: {
+		current: Array<number>;
+		previous: Array<number>;
+	};
+	gifs?: Array<{
+		id: string;
+		views: number;
+		likes: number;
+		image: string;
+		tags: Array<string>;
+	}>;
+	social?: Array<{
+		name: string;
+		link: string;
+		current: Array<number>;
+		previous: Array<number>;
+	}>;
 	[key: string]: unknown;
 };
 
 export type RedgifsAnalyticsResponse = {
-	data: RedgifsAnalyticsResponse;
-	status: number;
-	success: boolean;
-	[key: string]: unknown;
+	data: RedgifsAnalyticsData;
+	status: 200;
+	success: true;
 };
 
 export type RedgifsBaseInput = {
@@ -9736,28 +9767,48 @@ export type RedgifsBaseInput = {
 
 export type RedgifsCreateAliasResponse = {
 	data: RedgifsAliasLink;
-	status: number;
-	success: boolean;
-	[key: string]: unknown;
+	status: 200;
+	success: true;
 };
 
 export type RedgifsDeleteAliasResponse = {
-	data?: unknown;
-	status: number;
-	success: boolean;
-	[key: string]: unknown;
+	data: null;
+	status: 200;
+	success: true;
 };
 
 export type RedgifsDeleteGifResponse = {
 	data: null;
-	status: number;
-	success: boolean;
-	[key: string]: unknown;
+	status: 200;
+	success: true;
+};
+
+export type RedgifsError = {
+	success: false;
+	error: string;
 };
 
 export type RedgifsGetPostInput = {
 	channelId: string;
 	postId: string;
+};
+
+export type RedgifsGif = {
+	id: string;
+	userName: string;
+	description?: string | null;
+	published?: boolean;
+	likes?: number;
+	views?: number;
+	tags?: Array<string>;
+	urls: {
+		hd?: string;
+		sd?: string;
+		poster?: string;
+		thumbnail?: string;
+		[key: string]: unknown;
+	};
+	[key: string]: unknown;
 };
 
 export type RedgifsGifIdInput = {
@@ -9774,9 +9825,14 @@ export type RedgifsHideGifInput = {
 
 export type RedgifsHideGifResponse = {
 	data: null;
-	status: number;
-	success: boolean;
-	[key: string]: unknown;
+	status: 200;
+	success: true;
+};
+
+export type RedgifsInsufficientScope = {
+	error: string;
+	message: string;
+	requiredScope: string;
 };
 
 export type RedgifsListPostsInput = {
@@ -9789,9 +9845,8 @@ export type RedgifsListPostsInput = {
 
 export type RedgifsMeResponse = {
 	data: RedgifsProfile;
-	status: number;
-	success: boolean;
-	[key: string]: unknown;
+	status: 200;
+	success: true;
 };
 
 export type RedgifsPatchGifInput = {
@@ -9807,33 +9862,45 @@ export type RedgifsPatchGifInput = {
 };
 
 export type RedgifsPostListResponse = {
-	posts: Array<RedgifsPostSummary>;
-	nextCursor: string | null;
-	hasMore: boolean;
-	total: number;
-	raw: Array<unknown>;
-	success: boolean;
+	data: RedgifsPostsListResponse;
+	status: 200;
+	success: true;
 };
 
 export type RedgifsPostResponse = {
-	data?: unknown;
-	status: number;
-	success: boolean;
-	[key: string]: unknown;
+	data: {
+		gif: RedgifsGif;
+		user: (RedgifsProfile & Record<string, unknown> | null);
+		niches: Array<{
+			id: string;
+			name: string;
+			[key: string]: unknown;
+		}>;
+	};
+	status: 200;
+	success: true;
 };
 
 export type RedgifsPostSummary = {
 	id: string;
 	platform: "redgifs";
-	text: string | null;
-	mediaUrls: Array<string>;
+	text?: string | null;
+	mediaUrls: Array<string | null>;
 	url: string;
 	createdAt: string;
 	stats: {
 		likes?: number;
 		[key: string]: unknown;
 	};
-	raw?: unknown;
+	raw: RedgifsGif;
+};
+
+export type RedgifsPostsListResponse = {
+	posts: Array<RedgifsPostSummary>;
+	nextCursor: string | null;
+	hasMore: boolean;
+	total: number;
+	raw: Array<RedgifsGif>;
 };
 
 export type RedgifsProfile = {
@@ -9849,18 +9916,25 @@ export type RedgifsProfile = {
 };
 
 export type RedgifsTagsResponse = {
-	data?: unknown;
-	status: number;
-	success: boolean;
-	[key: string]: unknown;
+	data: {
+		tags: Array<{
+			name: string;
+			count: number;
+		}>;
+	};
+	status: 200;
+	success: true;
 };
 
 export type RedgifsUpdateGifResponse = {
-	data?: unknown;
-	status: number;
-	success: boolean;
-	[key: string]: unknown;
+	data: null;
+	status: 200;
+	success: true;
 };
+
+export type RedgifsVerificationRequired = (RedgifsError & {
+	code: "VerifiedOnly";
+});
 
 export type RejectPost = {
 	postIds: Array<string>;
