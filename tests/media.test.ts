@@ -10,7 +10,8 @@ it("isolates the signed PUT and waits for LIVE", async () => {
 		.mockResolvedValueOnce(Response.json({ data: [{ id: "m", exists: true, status: "PROCESSING" }] }))
 		.mockResolvedValueOnce(Response.json({ status: "LIVE" }));
 	const client = new Posttu({ apiKey: "key", fetch });
-	expect(await client.uploadMedia(file, input)).toEqual({ mediaId: "m", status: "LIVE" });
+	expect(await client.uploadMedia(file, { ...input, meta: { isNsfw: true } })).toEqual({ mediaId: "m", status: "LIVE" });
+	expect(JSON.parse(String(fetch.mock.calls[0]?.[1]?.body))).toMatchObject({ meta: { isNsfw: true } });
 	expect(fetch.mock.calls[1]).toEqual([
 		"https://storage.test/put",
 		expect.objectContaining({

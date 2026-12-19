@@ -315,6 +315,7 @@ Use `posts:write` and `posts:read`. Given a browser File and an initialized clie
 
 ```ts
 const { mediaId } = await posttu.uploadMedia(file, {
+  meta: { isNsfw: true }, // Include for 18+ files to apply the library tag.
   filename: file.name,
   extension: file.name.split(".").pop()!,
   contentType: file.type,
