@@ -9015,6 +9015,8 @@ export type PostDetail = {
 	channelId: string;
 	scheduledFor: string | null;
 	postStatus: string;
+	failureReason?: string | null;
+	publishRetryCount?: number;
 	postType?: string | null;
 	isNsfw: boolean;
 	media: Array<PostMedia>;
@@ -9042,6 +9044,8 @@ export type PostItem = {
 	channelId: string;
 	scheduledFor: string | null;
 	postStatus: string;
+	failureReason?: string | null;
+	publishRetryCount?: number;
 	postType?: string | null;
 	isNsfw: boolean;
 	media: Array<PostMedia>;
@@ -9838,7 +9842,7 @@ export type RedgifsInsufficientScope = {
 export type RedgifsListPostsInput = {
 	channelId: string;
 	type?: "g" | "i";
-	order?: "new";
+	order?: "new" | "old" | "recent" | "best" | "trending" | "oldest";
 	limit?: number;
 	cursor?: string;
 };

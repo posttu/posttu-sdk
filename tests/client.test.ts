@@ -36,6 +36,18 @@ describe("Posttu client", () => {
 		vi.restoreAllMocks();
 	});
 
+	it("sends each supported RedGifs order unchanged", async (): Promise<void> => {
+		const mockFetch = vi.fn<typeof fetch>().mockImplementation(async (): Promise<Response> =>
+			createJsonResponse({ success: true, status: 200, data: { posts: [] } }),
+		);
+		const client = new Posttu({ apiKey: "pt_test", fetch: mockFetch });
+		for (const order of ["new", "old", "recent", "best", "trending", "oldest"] as const) {
+			const body = { channelId: "redgifs_abc123", order };
+			await client.redgifs.postsList(body);
+			expect(mockFetch.mock.calls.at(-1)?.[1]?.body).toBe(JSON.stringify(body));
+		}
+	});
+
 	it("reads RedGifs pagination from data and surfaces creator verification errors", async (): Promise<void> => {
 		const mockFetch = vi.fn<typeof fetch>()
 			.mockResolvedValueOnce(createJsonResponse({

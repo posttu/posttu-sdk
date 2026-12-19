@@ -7,7 +7,7 @@
 
 Zero-dependency TypeScript SDK for the **[Posttu API](https://posttu.com)** — automate **OnlyFans**, **Fansly**, **Fanvue**, and **18+ social platforms** (X/Twitter, Instagram, LinkedIn, TikTok, YouTube, Threads, Bluesky, Facebook, Pinterest, Reddit, Snapchat, Mastodon, Google Business, RedGifs) plus unified inbox, social listening, workflow automation, **164 public scrapers**, and Svix webhook signature verification.
 
-- **703 strongly typed operations** across **687 public `/api/v1/*` paths** generated directly from the OpenAPI 3.1 specification (zero `any`)
+- **714 strongly typed operations** across **698 paths** generated directly from the OpenAPI 3.1 specification (zero `any`)
 - **Zero runtime dependencies** — powered by native `fetch` and Web Crypto (`crypto.subtle`)
 - **Universal runtime support** — Node.js 18+, Bun, Deno, Cloudflare Workers, Vercel Edge, and Next.js
 - **Built-in resilience** — automatic exponential backoff + jitter retries on `429` (honoring `Retry-After`) and `502/503/504`
@@ -178,9 +178,27 @@ const xProfile = await posttu.scrape.twitter.profile({ handle: "posttu" });
 const subreddit = await posttu.scrape.reddit.subreddit({ subreddit: "SideProject" });
 ```
 
+### RedGifs clips and publishing status
+
+```ts
+const clips = await posttu.redgifs.postsList({
+  channelId: "redgifs_abc123",
+  order: "best",
+  limit: 10,
+});
+console.log(clips.data.posts, clips.data.nextCursor);
+
+const { data } = await posttu.posts.get("post_abc123");
+for (const post of data.posts) {
+  console.log(post.postStatus, post.failureReason, post.publishRetryCount);
+}
+```
+
+Use `new` (default) or `recent` for latest, `old` or `oldest` for oldest first, `best` for the Views ranking, and `trending` for trending clips. Pass `data.nextCursor` with the same order, type and limit for the next page. Deduplicate trending clips by ID across pages.
+
 ### Typed Low-Level Requests (`posttu.request`)
 
-Call any of the 703 OpenAPI operations directly with full compile-time checking of path parameters, query parameters, JSON body, and response types:
+Call any documented OpenAPI operation directly with full compile-time checking of path parameters, query parameters, JSON body, and response types:
 
 ```ts
 const keywords = await posttu.request("GET", "/api/v1/inbox/listening/keywords");
@@ -262,8 +280,8 @@ try {
 
 | Category | Namespaces |
 | --- | --- |
-| **Core** | `posts`, `calendar`, `media`, `tags`, `inbox`, `listening`, `workflows`, `profile` |
-| **Creator Platforms** | `onlyfans` (24 ops), `fansly` (76 ops), `fanvue` (104 ops) |
+| **Core** | `posts`, `calendar`, `media`, `tags`, `inbox`, `listening`, `broadcasts`, `automations`, `webhooks`, `workflows`, `profile` |
+| **Creator Platforms** | `onlyfans` (29 ops), `fansly` (84 ops), `fanvue` (103 ops) |
 | **Mainstream & Communities** | `twitter` (15), `instagram` (19), `linkedin` (19), `tiktok` (13), `youtube` (8), `threads` (17), `bluesky` (23), `facebook` (22), `pinterest` (22), `reddit` (19), `snapchat` (14), `mastodon` (38), `googleBusiness` (11), `redgifs` (12) |
 | **Public Scrapers** | `scrape` (164 ops across `tiktok`, `instagram`, `youtube`, `twitter`, `reddit`, `linkedin`, `facebook`, `github`, `google`, `rumble`, `truthsocial`, `threads`, `bluesky`, `pinterest`, `twitch`, `appleMusic`, `spotify`, `soundcloud`, `kwai`, `kick`, `snapchat`, `amazon`, plus `linktree`, `komi`, `pillar`, `linkbio`, `linkme`) |
 
