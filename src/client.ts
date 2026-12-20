@@ -1,4 +1,4 @@
-import type { UploadMedia } from "./generated/openapi";
+import type { PostDetail, UploadMedia } from "./generated/openapi";
 import { PosttuApiError } from "./errors";
 import {
 	createPosttuNamespaces,
@@ -36,6 +36,23 @@ import {
 	type YoutubeNamespace,
 } from "./generated/namespaces";
 import type { PosttuHttpMethod, PosttuOperation, PosttuPathForMethod } from "./generated/openapi";
+
+export interface WaitForPublishOptions {
+	/** Total time budget in milliseconds, including reads and backoff. Defaults to 120000. */
+	timeoutMs?: number;
+	signal?: AbortSignal;
+}
+
+export interface PublishWaitResult {
+	id: string;
+	statusUrl: string;
+	outcome: "published" | "stopped" | "unconfirmed" | "timeout";
+	post: PostDetail | null;
+}
+
+export interface PublishingPostsNamespace extends PostsNamespace {
+	waitForPublish(id: string, options?: WaitForPublishOptions): Promise<PublishWaitResult>;
+}
 
 export interface PosttuClientOptions {
 	/**
@@ -213,7 +230,7 @@ function createAttemptSignal(
 /**
  * TypeScript client for the Posttu REST API.
  *
- * Supports all 703 public `/api/v1/*` operations across 28 domain namespaces
+ * Supports the public REST operations across 29 domain namespaces
  * (OnlyFans, Fansly, Fanvue, X/Twitter, Instagram, LinkedIn, TikTok, YouTube,
  * Threads, Bluesky, Facebook, Pinterest, Reddit, Snapchat, Mastodon, Google Business,
  * RedGifs, Posts, Calendar, Media, Tags, Inbox, Social Listening, Workflows, Profile,
@@ -227,7 +244,7 @@ export class Posttu implements PosttuNamespaces {
 	private readonly fetchImpl: typeof globalThis.fetch;
 	private readonly defaultHeaders: Record<string, string>;
 
-	public readonly posts: PostsNamespace;
+	public readonly posts: PublishingPostsNamespace;
 	public readonly calendar: CalendarNamespace;
 	public readonly media: MediaNamespace;
 	public readonly tags: TagsNamespace;
@@ -281,7 +298,7 @@ export class Posttu implements PosttuNamespaces {
 			<TResponse>(req: RawRequest): Promise<TResponse> => this.executeRaw<TResponse>(req),
 		);
 
-		this.posts = namespaces.posts;
+		this.posts = { ...namespaces.posts, waitForPublish: this.waitForPublish.bind(this) };
 		this.calendar = namespaces.calendar;
 		this.media = namespaces.media;
 		this.tags = namespaces.tags;
@@ -310,6 +327,69 @@ export class Posttu implements PosttuNamespaces {
 		this.googleBusiness = namespaces.googleBusiness;
 		this.redgifs = namespaces.redgifs;
 		this.scrape = namespaces.scrape;
+	}
+
+	/** Read one target until publication, a required action, or the caller's deadline. Never submits a post. */
+	private async waitForPublish(id: string, options: WaitForPublishOptions = {}): Promise<PublishWaitResult> {
+		const timeoutMs = options.timeoutMs ?? 120_000;
+		if (!id.trim()) throw new TypeError("A post ID is required");
+		if (!Number.isSafeInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 2_147_483_647) {
+			throw new RangeError("Set a positive timeout of at most 2147483647 milliseconds");
+		}
+		const { signal, cleanup } = createAttemptSignal(timeoutMs, options.signal);
+		const statusUrl = this.baseUrl + "/api/v1/posts/" + encodeURIComponent(id);
+		let post: PostDetail | null = null;
+		const result = (outcome: PublishWaitResult["outcome"]): PublishWaitResult => ({
+			id, statusUrl, outcome, post,
+		});
+		const poll = async (): Promise<PublishWaitResult> => {
+			let backoff = 1_000;
+			while (!signal.aborted) {
+				let delay = backoff;
+				try {
+					const response = await this.posts.get(id, { signal, maxRetries: 0 });
+					const target = response?.data?.posts?.find((row) => row.id === id);
+					if (!target?.publishing) return result("unconfirmed");
+					if (!post || target.publishing.revision >= post.publishing.revision) post = target;
+					const { phase, nextAction, checkAfter, nextAttemptAt } = post.publishing;
+					if (phase === "published") return result("published");
+					if (["verifying", "unknown", "delayed"].includes(phase)) return result("unconfirmed");
+					if (nextAction !== "wait") return result("stopped");
+					if (!["queued", "publishing", "scheduled", "preparing_media", "retry_scheduled"].includes(phase)) {
+						return result("unconfirmed");
+					}
+					const nextRead = checkAfter ?? nextAttemptAt ?? (phase === "scheduled" ? post.scheduledFor : null);
+					if (nextRead && Number.isFinite(Date.parse(nextRead))) {
+						delay = Math.max(delay, Date.parse(nextRead) - Date.now());
+					}
+				} catch (error: unknown) {
+					if (signal.aborted) break;
+					if (error instanceof PosttuApiError) {
+						if (error.status === 404) return result("unconfirmed");
+						if (!RETRYABLE_STATUS_CODES.has(error.status)) throw error;
+						delay = Math.max(delay, error.retryAfterMs ?? (error.status === 429 ? 60_000 : 0));
+					} else {
+						return result("unconfirmed");
+					}
+				}
+				await sleepWithAbort(Math.min(delay, timeoutMs), signal);
+				backoff = Math.min(15_000, backoff * 2);
+			}
+			return result("timeout");
+		};
+		// A custom fetch implementation or body reader might ignore cancellation.
+		let finish: () => void = () => {};
+		const deadline = new Promise<PublishWaitResult>((resolve, reject) => {
+			finish = () => options.signal?.aborted ? reject(signal.reason) : resolve(result("timeout"));
+			if (signal.aborted) finish();
+			else signal.addEventListener("abort", finish, { once: true });
+		});
+		try {
+			return await Promise.race([deadline, poll()]);
+		} finally {
+			signal.removeEventListener("abort", finish);
+			cleanup();
+		}
 	}
 
 	/** Upload raw bytes and wait for standalone verification. Never forward API headers to storage. */
@@ -406,14 +486,14 @@ export class Posttu implements PosttuNamespaces {
 		const queryString = serializeQueryString(req.query);
 		const url = `${this.baseUrl}${resolvedPath}${queryString}`;
 
-		// A lost create response may already have registered a live receiver.
+		// A write can succeed remotely even if the caller never receives its response.
 		const avoidReplay =
-			req.method === "POST" &&
-			(req.path === "/api/v1/webhooks" ||
-				req.path === "/api/media/upload" ||
-				req.path.startsWith("/api/v1/posts/") ||
-				req.path.startsWith("/api/v1/broadcasts/") ||
-				/\/(send(?:-message|-mass-message)?|broadcasts)$/.test(req.path));
+			(req.method !== "GET" && req.path.startsWith("/api/v1/posts/")) ||
+			(req.method === "POST" &&
+				(req.path === "/api/v1/webhooks" ||
+					req.path === "/api/media/upload" ||
+					req.path.startsWith("/api/v1/broadcasts/") ||
+					/\/(send(?:-message|-mass-message)?|broadcasts)$/.test(req.path)));
 		const maxRetries = Math.max(0, req.options?.maxRetries ?? (avoidReplay ? 0 : this.maxRetries));
 		const timeoutMs = req.options?.timeoutMs ?? this.timeoutMs;
 		const userSignal = req.options?.signal;

@@ -190,7 +190,7 @@ console.log(clips.data.posts, clips.data.nextCursor);
 
 const { data } = await posttu.posts.get("post_abc123");
 for (const post of data.posts) {
-  console.log(post.postStatus, post.failureReason, post.publishRetryCount);
+  console.log(post.id, post.publishing.phase, post.publishing.reason, post.publishing.nextAction);
 }
 ```
 
@@ -330,3 +330,16 @@ await posttu.posts.create({
 For separate steps use `posttu.media.upload(input)`, PUT raw bytes using the returned headers without authentication, then `posttu.media.finalize({ mediaIds: [mediaId] })` and `posttu.media.status(mediaId)`. Unified DMs require `inbox:write`. Use `messageData: { message: "Hello", media: [{ item: { id: mediaId, source: "POSTTU" }, order: 0 }] }`. Omit either field for a text-only or media-only message.
 
 Post creation, upload URL requests and direct sends default to zero retries. For post creation and unified sends pass `{ headers: { "Idempotency-Key": requestId } }` as the second argument. Reuse it only for the same request. Inspect history after an ambiguous or partial send.
+
+### Confirm delivery
+
+Use `posts:read` to check each ID after a `posts:write` request. Keep a stable idempotency key per logical submission and supply it as `{ headers: { "Idempotency-Key": key } }` in the second argument of `posts.create`. The SDK avoids automatic create replays by default. On HTTP 502, save the IDs and outcomes in `PosttuApiError.details` and reconcile each one before another write.
+
+```ts
+const result = await posttu.posts.waitForPublish("post_123", { timeoutMs: 120_000 });
+console.log(result.outcome, result.statusUrl, result.post?.publishing);
+const page = await posttu.posts.list({ phase: "delayed", limit: 100 });
+for (const target of page.data) console.log(target.id, target.publishing.nextAction);
+```
+
+The helper reads the requested destination immediately. It backs off between reads and honors `checkAfter` and `Retry-After`. The default budget is 120 seconds. Pass an `AbortSignal` as `signal` to cancel. Outcomes are `published`, `stopped` for a terminal state or a required action, `unconfirmed` for an uncertain or unreadable result and `timeout` for an expired wait. The last known post is null if the first read never succeeded. Authentication errors still throw. [Track publishing and retries](https://docs.posttu.com/guides/publishing-status).

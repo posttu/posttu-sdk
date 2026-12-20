@@ -133,6 +133,7 @@ export type ApiPostBaseConfig = {
 	title?: string | null;
 	firstComment?: string | null;
 	media?: Array<string>;
+	publishDeadline?: string | null;
 	timestamp?: string | null;
 	shouldPostImmediately?: boolean;
 	useNextSlot?: boolean;
@@ -556,6 +557,9 @@ export type BulkPostItem = {
 };
 
 export type BulkStatusPost = {
+	channelId: string;
+	publishing: PublishingSummary;
+	statusUrl: string;
 	id: string;
 	text: string | null;
 	title?: string | null;
@@ -584,7 +588,9 @@ export type CalendarGroupedResponse = {
 	error?: string;
 };
 
-export type CalendarPostItem = (PostItem & Record<string, unknown>);
+export type CalendarPostItem = (PostItem & {
+	channel?: PostChannel;
+});
 
 export type CreateBroadcast = {
 	message?: string;
@@ -5518,6 +5524,8 @@ export type GetMessageHistory = {
 		size?: number;
 	};
 	filters?: {
+		delayed?: boolean;
+		status?: "DRAFT" | "FAILED" | "PENDING" | "PUBLISHED" | "REJECTED" | "SCHEDULED" | "PROCESSING" | "CANCELED";
 		offset?: number;
 		limit?: number;
 		cursor?: string;
@@ -6741,6 +6749,10 @@ export type LinkedinUserOverviewResponse = {
 };
 
 export type ListPostsQuery = {
+	ids?: Array<string>;
+	statuses?: Array<"PENDING" | "PROCESSING" | "SCHEDULED" | "FAILED" | "PUBLISHED" | "CANCELED" | "DRAFT" | "REJECTED">;
+	phase?: "retry_scheduled" | "delayed" | "verifying" | "failed" | "published" | "scheduled" | "preparing_media" | "publishing" | "queued" | "awaiting_approval" | "handed_off" | "draft" | "rejected" | "canceled";
+	updatedSince?: string | null;
 	from?: string | null;
 	to?: string | null;
 	start?: string;
@@ -7389,6 +7401,8 @@ export type MediaVaultResponse = {
 } | null;
 
 export type MoveToDraft = {
+	confirmedNotPublished?: boolean;
+	expectedRevision?: number;
 	postId: string;
 	isMultiPost?: boolean;
 	clientTxId?: string;
@@ -8920,13 +8934,9 @@ export type PlatformProfileOverview = {
 } | null;
 
 export type PostApproveResponse = {
-	data: {
-		approved: Array<string>;
-		updatedCount: number;
-	};
+	data: Array<string>;
+	receipts?: Array<PostReceipt>;
 	success: boolean;
-	error?: string;
-	message?: string;
 };
 
 export type PostApprovedBy = {
@@ -8954,6 +8964,7 @@ export type PostBulkStatusResponse = {
 	data: {
 		posts: Array<BulkStatusPost>;
 		summary: {
+			delivery: PostDelivery;
 			total: number;
 			completed: number;
 			processing: number;
@@ -8986,6 +8997,7 @@ export type PostChannel = {
 } | null;
 
 export type PostCreateResponse = {
+	receipts?: Array<PostReceipt>;
 	outcomes?: Array<{
 		id: string;
 		accepted: boolean;
@@ -9007,7 +9019,19 @@ export type PostDeleteResponse = {
 	message?: string;
 };
 
+export type PostDelivery = {
+	counts: Record<string, number>;
+	total: number;
+	nextAttemptAt: string | null;
+	allPublished: boolean;
+};
+
 export type PostDetail = {
+	publishing: PublishingSummary;
+	postId?: string | null;
+	permalink?: string | null;
+	publishedAt?: string | null;
+	title?: string | null;
 	id: string;
 	text: string | null;
 	richText?: string | null;
@@ -9016,6 +9040,7 @@ export type PostDetail = {
 	scheduledFor: string | null;
 	postStatus: string;
 	failureReason?: string | null;
+	lastPublishError?: string | null;
 	publishRetryCount?: number;
 	postType?: string | null;
 	isNsfw: boolean;
@@ -9026,17 +9051,59 @@ export type PostDetail = {
 	createdAt: string;
 	updatedAt: string;
 	profile?: PostProfile;
+	publishHistory: Array<PublishHistoryEntry>;
+	childrenPosts?: Array<{
+		publishing: PublishingSummary;
+		postId?: string | null;
+		permalink?: string | null;
+		publishedAt?: string | null;
+		title?: string | null;
+		id: string;
+		text: string | null;
+		richText?: string | null;
+		platform: "TWITTER" | "INSTAGRAM" | "REDDIT" | "ONLYFANS" | "FANSLY" | "FANVUE" | "TIKTOK" | "REDGIFS" | "THREADS" | "SNAPCHAT" | "BLUESKY" | "YOUTUBE" | "LINKEDIN" | "FACEBOOK" | "PINTEREST" | "MESSENGER" | "SLACK" | "TELEGRAM" | "DISCORD" | "GOOGLE_BUSINESS" | "MASTODON" | "HACKERNEWS" | "SUBSTACK";
+		channelId: string;
+		scheduledFor: string | null;
+		postStatus: string;
+		failureReason?: string | null;
+		lastPublishError?: string | null;
+		publishRetryCount?: number;
+		postType?: string | null;
+		isNsfw: boolean;
+		media: Array<PostMedia>;
+		approvedBy?: Array<PostApprovedBy>;
+		assignedApprovers?: Array<PostAssignedApprover>;
+		createdAt: string;
+		updatedAt: string;
+		publishHistory?: Array<PublishHistoryEntry>;
+	}>;
+};
+
+export type PostDispatchFailure = {
+	success: false;
+	error: string;
+	data: Array<string>;
+	outcomes: Array<{
+		id: string;
+		accepted: boolean;
+	}>;
 };
 
 export type PostGetResponse = {
 	success: boolean;
 	data: {
+		requestedId: string;
 		posts: Array<PostDetail>;
 		scheduledPosts: Array<ScheduledPostGroup>;
 	};
 };
 
 export type PostItem = {
+	publishing: PublishingSummary;
+	postId?: string | null;
+	permalink?: string | null;
+	publishedAt?: string | null;
+	title?: string | null;
 	id: string;
 	text: string | null;
 	richText?: string | null;
@@ -9045,16 +9112,36 @@ export type PostItem = {
 	scheduledFor: string | null;
 	postStatus: string;
 	failureReason?: string | null;
+	lastPublishError?: string | null;
 	publishRetryCount?: number;
 	postType?: string | null;
 	isNsfw: boolean;
 	media: Array<PostMedia>;
 	tags: Array<PostTag>;
-	channel: PostChannel;
+	channel: (PostChannel & unknown);
 	approvedBy?: Array<PostApprovedBy>;
 	assignedApprovers?: Array<PostAssignedApprover>;
 	createdAt: string;
 	updatedAt: string;
+};
+
+export type PostListItem = {
+	id: string;
+	channelId: string;
+	text: string | null;
+	title?: string | null;
+	platform: "TWITTER" | "INSTAGRAM" | "REDDIT" | "ONLYFANS" | "FANSLY" | "FANVUE" | "TIKTOK" | "REDGIFS" | "THREADS" | "SNAPCHAT" | "BLUESKY" | "YOUTUBE" | "LINKEDIN" | "FACEBOOK" | "PINTEREST" | "MESSENGER" | "SLACK" | "TELEGRAM" | "DISCORD" | "GOOGLE_BUSINESS" | "MASTODON" | "HACKERNEWS" | "SUBSTACK";
+	postStatus: string;
+	scheduledFor: string | null;
+	publishing: PublishingSummary;
+	failureReason?: string | null;
+	lastPublishError?: string | null;
+	publishRetryCount?: number;
+	updatedAt: string;
+	channel: {
+		username: string | null;
+	} | null;
+	metrics?: unknown;
 };
 
 export type PostMedia = {
@@ -9063,7 +9150,7 @@ export type PostMedia = {
 	height: number | null;
 	status?: string;
 	storageId: string;
-	url: string;
+	url?: string;
 	mime: string | null;
 	durationSeconds?: number | null;
 	createdAt: string;
@@ -9071,6 +9158,7 @@ export type PostMedia = {
 
 export type PostMoveToDraftResponse = {
 	data: {
+		count: number;
 		success: boolean;
 		postId: string;
 	};
@@ -9087,9 +9175,19 @@ export type PostProfile = {
 	channelId: string;
 } | null;
 
+export type PostReceipt = {
+	id: string;
+	channelId: string;
+	platform: "TWITTER" | "INSTAGRAM" | "REDDIT" | "ONLYFANS" | "FANSLY" | "FANVUE" | "TIKTOK" | "REDGIFS" | "THREADS" | "SNAPCHAT" | "BLUESKY" | "YOUTUBE" | "LINKEDIN" | "FACEBOOK" | "PINTEREST" | "MESSENGER" | "SLACK" | "TELEGRAM" | "DISCORD" | "GOOGLE_BUSINESS" | "MASTODON" | "HACKERNEWS" | "SUBSTACK";
+	postStatus: string;
+	scheduledFor: string | null;
+	statusUrl: string;
+	publishing: PublishingSummary;
+};
+
 export type PostRejectResponse = {
 	data: {
-		rejected: Array<string>;
+		success: boolean;
 		updatedCount: number;
 	};
 	success: boolean;
@@ -9106,6 +9204,8 @@ export type PostTag = {
 export type PostUpdateResponse = {
 	data: {
 		id: string;
+		replacedRetry: boolean;
+		publishing: PublishingSummary;
 		postStatus: string;
 		scheduledFor: string | null;
 	};
@@ -9115,7 +9215,7 @@ export type PostUpdateResponse = {
 };
 
 export type PostsListResponse = {
-	data: Array<PostItem>;
+	data: Array<PostListItem>;
 	cursor?: string | null;
 	hasMore: boolean;
 	success: boolean;
@@ -9134,6 +9234,17 @@ export type ProfileOverviewResponse = {
 	data: PlatformProfileOverview;
 };
 
+export type PublishHistoryEntry = {
+	at: string;
+	phase: string;
+	reasonCode?: string | null;
+	failedAttempts?: number;
+	nextAttemptAt?: string | null;
+	intent?: string | null;
+	requestedFor?: string | null;
+	initialFor?: string | null;
+};
+
 export type PublishWorkflowResponse = {
 	data: {
 		workflow: {
@@ -9150,6 +9261,25 @@ export type PublishWorkflowResponse = {
 		};
 	};
 	success?: boolean;
+};
+
+export type PublishingSummary = {
+	phase: "queued" | "scheduled" | "awaiting_approval" | "preparing_media" | "publishing" | "retry_scheduled" | "verifying" | "delayed" | "published" | "handed_off" | "failed" | "draft" | "rejected" | "canceled" | "deleted" | "unknown";
+	intent: string;
+	requestedAt: string | null;
+	requestedFor: string | null;
+	initialFor: string | null;
+	deadline: string | null;
+	lastAttemptAt: string | null;
+	failedAttempts: number;
+	nextAttemptAt: string | null;
+	reason: {
+		code: "RATE_LIMITED" | "PLATFORM_UNAVAILABLE" | "CONNECTION_REQUIRED" | "PERMISSION_DENIED" | "ACCOUNT_LIMIT" | "INVALID_MEDIA" | "INVALID_CONTENT" | "POLICY_RESTRICTION" | "DUPLICATE" | "UNCONFIRMED" | "DISPATCH_UNCONFIRMED" | "MEDIA_PENDING" | "MEDIA_FAILED" | "QUOTA_SHIFT" | "DEADLINE_REACHED" | "ATTEMPTS_EXHAUSTED" | "SCHEDULE_MISSED" | "PUBLISH_FAILED" | "RETRY_UNCONFIRMED" | "UPLOAD_WARNING";
+		message: string;
+	} | null;
+	nextAction: "none" | "wait" | "request_approval" | "reconnect" | "review_access" | "edit" | "verify_on_platform" | "contact_support" | "review" | "finish_in_app";
+	checkAfter: string | null;
+	revision: number;
 };
 
 export type RedditBaseInput = {
@@ -9958,6 +10088,7 @@ export type ReportInboxItem = {
 };
 
 export type ScheduledPostGroup = {
+	delivery: PostDelivery;
 	id: string;
 	posts: Array<PostDetail>;
 	scheduledFor: string | null;
@@ -12600,7 +12731,7 @@ export type PosttuHttpMethod = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
 export interface PosttuPaths {
 	"GET /api/v1/webhooks/messages": {
 		query: {
-			event: "channel.connected" | "channel.disconnected" | "channel.analytics.updated" | "post.analytics.updated" | "post.publish.scheduled" | "post.publish.approved" | "post.publish.rejected" | "post.publish.success" | "post.publish.failed" | "inbox.comment.created" | "inbox.mention.created" | "inbox.message.created" | "fansly.posts.created" | "fansly.posts.liked" | "fansly.posts.unliked" | "fansly.posts.updated" | "fansly.posts.deleted" | "fansly.media.liked" | "fansly.media.ppv.purchased" | "fansly.media.bundle.purchased" | "fansly.followers.new" | "fansly.followers.removed" | "fansly.messages.received" | "fansly.messages.sent" | "fansly.messages.liked" | "fansly.messages.deleted" | "fansly.users.typing" | "fansly.wallet.balance_updated" | "fansly.tips.received" | "fansly.users.online" | "fansly.users.offline" | "fansly.subscriptions.new" | "fansly.polls.voted" | "fansly.polls.subscribed" | "fansly.polls.unsubscribed" | "fansly.chat.message_received" | "fanvue.followers.new" | "fanvue.messages.received" | "fanvue.messages.sent" | "fanvue.messages.liked" | "fanvue.posts.liked" | "fanvue.posts.commented" | "fanvue.subscriptions.new" | "fanvue.subscriptions.deactivated" | "fanvue.payments.succeeded" | "fanvue.purchases.new" | "onlyfans.transactions.new" | "onlyfans.messages.received" | "onlyfans.messages.sent" | "onlyfans.messages.ppv.unlocked" | "onlyfans.messages.deleted" | "onlyfans.messages.liked" | "onlyfans.chat_queue.updated" | "onlyfans.chat_queue.finished" | "onlyfans.tips.received" | "onlyfans.subscriptions.new" | "onlyfans.subscriptions.renewed" | "onlyfans.posts.liked" | "onlyfans.users.typing" | "onlyfans.users.online" | "onlyfans.users.offline" | "fanvue.disputes.created" | "fanvue.disputes.flagged" | "fanvue.fans.status_changed" | "fanvue.messages.deleted" | "fanvue.messages.read" | "fanvue.payments.failed" | "fanvue.payments.pending" | "fanvue.payouts.paid" | "fanvue.refunds.created" | "fanvue.subscriptions.cancel_at_period_end_changed";
+			event: "channel.connected" | "channel.disconnected" | "channel.analytics.updated" | "post.analytics.updated" | "post.publish.scheduled" | "post.publish.approved" | "post.publish.rejected" | "post.publish.success" | "post.publish.retry_scheduled" | "post.publish.failed" | "inbox.comment.created" | "inbox.mention.created" | "inbox.message.created" | "fansly.posts.created" | "fansly.posts.liked" | "fansly.posts.unliked" | "fansly.posts.updated" | "fansly.posts.deleted" | "fansly.media.liked" | "fansly.media.ppv.purchased" | "fansly.media.bundle.purchased" | "fansly.followers.new" | "fansly.followers.removed" | "fansly.messages.received" | "fansly.messages.sent" | "fansly.messages.liked" | "fansly.messages.deleted" | "fansly.users.typing" | "fansly.wallet.balance_updated" | "fansly.tips.received" | "fansly.users.online" | "fansly.users.offline" | "fansly.subscriptions.new" | "fansly.polls.voted" | "fansly.polls.subscribed" | "fansly.polls.unsubscribed" | "fansly.chat.message_received" | "fanvue.followers.new" | "fanvue.messages.received" | "fanvue.messages.sent" | "fanvue.messages.liked" | "fanvue.posts.liked" | "fanvue.posts.commented" | "fanvue.subscriptions.new" | "fanvue.subscriptions.deactivated" | "fanvue.payments.succeeded" | "fanvue.purchases.new" | "onlyfans.transactions.new" | "onlyfans.messages.received" | "onlyfans.messages.sent" | "onlyfans.messages.ppv.unlocked" | "onlyfans.messages.deleted" | "onlyfans.messages.liked" | "onlyfans.chat_queue.updated" | "onlyfans.chat_queue.finished" | "onlyfans.tips.received" | "onlyfans.subscriptions.new" | "onlyfans.subscriptions.renewed" | "onlyfans.posts.liked" | "onlyfans.users.typing" | "onlyfans.users.online" | "onlyfans.users.offline" | "fanvue.disputes.created" | "fanvue.disputes.flagged" | "fanvue.fans.status_changed" | "fanvue.messages.deleted" | "fanvue.messages.read" | "fanvue.payments.failed" | "fanvue.payments.pending" | "fanvue.payouts.paid" | "fanvue.refunds.created" | "fanvue.subscriptions.cancel_at_period_end_changed";
 			limit?: number;
 		};
 		response: {
@@ -12644,7 +12775,7 @@ export interface PosttuPaths {
 	"POST /api/v1/webhooks": {
 		body: {
 			url: string;
-			events: Array<"channel.connected" | "channel.disconnected" | "channel.analytics.updated" | "post.analytics.updated" | "post.publish.scheduled" | "post.publish.approved" | "post.publish.rejected" | "post.publish.success" | "post.publish.failed" | "inbox.comment.created" | "inbox.mention.created" | "inbox.message.created" | "fansly.posts.created" | "fansly.posts.liked" | "fansly.posts.unliked" | "fansly.posts.updated" | "fansly.posts.deleted" | "fansly.media.liked" | "fansly.media.ppv.purchased" | "fansly.media.bundle.purchased" | "fansly.followers.new" | "fansly.followers.removed" | "fansly.messages.received" | "fansly.messages.sent" | "fansly.messages.liked" | "fansly.messages.deleted" | "fansly.users.typing" | "fansly.wallet.balance_updated" | "fansly.tips.received" | "fansly.users.online" | "fansly.users.offline" | "fansly.subscriptions.new" | "fansly.polls.voted" | "fansly.polls.subscribed" | "fansly.polls.unsubscribed" | "fansly.chat.message_received" | "fanvue.followers.new" | "fanvue.messages.received" | "fanvue.messages.sent" | "fanvue.messages.liked" | "fanvue.posts.liked" | "fanvue.posts.commented" | "fanvue.subscriptions.new" | "fanvue.subscriptions.deactivated" | "fanvue.payments.succeeded" | "fanvue.purchases.new" | "onlyfans.transactions.new" | "onlyfans.messages.received" | "onlyfans.messages.sent" | "onlyfans.messages.ppv.unlocked" | "onlyfans.messages.deleted" | "onlyfans.messages.liked" | "onlyfans.chat_queue.updated" | "onlyfans.chat_queue.finished" | "onlyfans.tips.received" | "onlyfans.subscriptions.new" | "onlyfans.subscriptions.renewed" | "onlyfans.posts.liked" | "onlyfans.users.typing" | "onlyfans.users.online" | "onlyfans.users.offline" | "fanvue.disputes.created" | "fanvue.disputes.flagged" | "fanvue.fans.status_changed" | "fanvue.messages.deleted" | "fanvue.messages.read" | "fanvue.payments.failed" | "fanvue.payments.pending" | "fanvue.payouts.paid" | "fanvue.refunds.created" | "fanvue.subscriptions.cancel_at_period_end_changed">;
+			events: Array<"channel.connected" | "channel.disconnected" | "channel.analytics.updated" | "post.analytics.updated" | "post.publish.scheduled" | "post.publish.approved" | "post.publish.rejected" | "post.publish.success" | "post.publish.retry_scheduled" | "post.publish.failed" | "inbox.comment.created" | "inbox.mention.created" | "inbox.message.created" | "fansly.posts.created" | "fansly.posts.liked" | "fansly.posts.unliked" | "fansly.posts.updated" | "fansly.posts.deleted" | "fansly.media.liked" | "fansly.media.ppv.purchased" | "fansly.media.bundle.purchased" | "fansly.followers.new" | "fansly.followers.removed" | "fansly.messages.received" | "fansly.messages.sent" | "fansly.messages.liked" | "fansly.messages.deleted" | "fansly.users.typing" | "fansly.wallet.balance_updated" | "fansly.tips.received" | "fansly.users.online" | "fansly.users.offline" | "fansly.subscriptions.new" | "fansly.polls.voted" | "fansly.polls.subscribed" | "fansly.polls.unsubscribed" | "fansly.chat.message_received" | "fanvue.followers.new" | "fanvue.messages.received" | "fanvue.messages.sent" | "fanvue.messages.liked" | "fanvue.posts.liked" | "fanvue.posts.commented" | "fanvue.subscriptions.new" | "fanvue.subscriptions.deactivated" | "fanvue.payments.succeeded" | "fanvue.purchases.new" | "onlyfans.transactions.new" | "onlyfans.messages.received" | "onlyfans.messages.sent" | "onlyfans.messages.ppv.unlocked" | "onlyfans.messages.deleted" | "onlyfans.messages.liked" | "onlyfans.chat_queue.updated" | "onlyfans.chat_queue.finished" | "onlyfans.tips.received" | "onlyfans.subscriptions.new" | "onlyfans.subscriptions.renewed" | "onlyfans.posts.liked" | "onlyfans.users.typing" | "onlyfans.users.online" | "onlyfans.users.offline" | "fanvue.disputes.created" | "fanvue.disputes.flagged" | "fanvue.fans.status_changed" | "fanvue.messages.deleted" | "fanvue.messages.read" | "fanvue.payments.failed" | "fanvue.payments.pending" | "fanvue.payouts.paid" | "fanvue.refunds.created" | "fanvue.subscriptions.cancel_at_period_end_changed">;
 			description?: string;
 			deliveryToken?: (boolean | string);
 		};
@@ -12684,7 +12815,7 @@ export interface PosttuPaths {
 			id: string;
 		};
 		body?: {
-			events?: Array<"channel.connected" | "channel.disconnected" | "channel.analytics.updated" | "post.analytics.updated" | "post.publish.scheduled" | "post.publish.approved" | "post.publish.rejected" | "post.publish.success" | "post.publish.failed" | "inbox.comment.created" | "inbox.mention.created" | "inbox.message.created" | "fansly.posts.created" | "fansly.posts.liked" | "fansly.posts.unliked" | "fansly.posts.updated" | "fansly.posts.deleted" | "fansly.media.liked" | "fansly.media.ppv.purchased" | "fansly.media.bundle.purchased" | "fansly.followers.new" | "fansly.followers.removed" | "fansly.messages.received" | "fansly.messages.sent" | "fansly.messages.liked" | "fansly.messages.deleted" | "fansly.users.typing" | "fansly.wallet.balance_updated" | "fansly.tips.received" | "fansly.users.online" | "fansly.users.offline" | "fansly.subscriptions.new" | "fansly.polls.voted" | "fansly.polls.subscribed" | "fansly.polls.unsubscribed" | "fansly.chat.message_received" | "fanvue.followers.new" | "fanvue.messages.received" | "fanvue.messages.sent" | "fanvue.messages.liked" | "fanvue.posts.liked" | "fanvue.posts.commented" | "fanvue.subscriptions.new" | "fanvue.subscriptions.deactivated" | "fanvue.payments.succeeded" | "fanvue.purchases.new" | "onlyfans.transactions.new" | "onlyfans.messages.received" | "onlyfans.messages.sent" | "onlyfans.messages.ppv.unlocked" | "onlyfans.messages.deleted" | "onlyfans.messages.liked" | "onlyfans.chat_queue.updated" | "onlyfans.chat_queue.finished" | "onlyfans.tips.received" | "onlyfans.subscriptions.new" | "onlyfans.subscriptions.renewed" | "onlyfans.posts.liked" | "onlyfans.users.typing" | "onlyfans.users.online" | "onlyfans.users.offline" | "fanvue.disputes.created" | "fanvue.disputes.flagged" | "fanvue.fans.status_changed" | "fanvue.messages.deleted" | "fanvue.messages.read" | "fanvue.payments.failed" | "fanvue.payments.pending" | "fanvue.payouts.paid" | "fanvue.refunds.created" | "fanvue.subscriptions.cancel_at_period_end_changed">;
+			events?: Array<"channel.connected" | "channel.disconnected" | "channel.analytics.updated" | "post.analytics.updated" | "post.publish.scheduled" | "post.publish.approved" | "post.publish.rejected" | "post.publish.success" | "post.publish.retry_scheduled" | "post.publish.failed" | "inbox.comment.created" | "inbox.mention.created" | "inbox.message.created" | "fansly.posts.created" | "fansly.posts.liked" | "fansly.posts.unliked" | "fansly.posts.updated" | "fansly.posts.deleted" | "fansly.media.liked" | "fansly.media.ppv.purchased" | "fansly.media.bundle.purchased" | "fansly.followers.new" | "fansly.followers.removed" | "fansly.messages.received" | "fansly.messages.sent" | "fansly.messages.liked" | "fansly.messages.deleted" | "fansly.users.typing" | "fansly.wallet.balance_updated" | "fansly.tips.received" | "fansly.users.online" | "fansly.users.offline" | "fansly.subscriptions.new" | "fansly.polls.voted" | "fansly.polls.subscribed" | "fansly.polls.unsubscribed" | "fansly.chat.message_received" | "fanvue.followers.new" | "fanvue.messages.received" | "fanvue.messages.sent" | "fanvue.messages.liked" | "fanvue.posts.liked" | "fanvue.posts.commented" | "fanvue.subscriptions.new" | "fanvue.subscriptions.deactivated" | "fanvue.payments.succeeded" | "fanvue.purchases.new" | "onlyfans.transactions.new" | "onlyfans.messages.received" | "onlyfans.messages.sent" | "onlyfans.messages.ppv.unlocked" | "onlyfans.messages.deleted" | "onlyfans.messages.liked" | "onlyfans.chat_queue.updated" | "onlyfans.chat_queue.finished" | "onlyfans.tips.received" | "onlyfans.subscriptions.new" | "onlyfans.subscriptions.renewed" | "onlyfans.posts.liked" | "onlyfans.users.typing" | "onlyfans.users.online" | "onlyfans.users.offline" | "fanvue.disputes.created" | "fanvue.disputes.flagged" | "fanvue.fans.status_changed" | "fanvue.messages.deleted" | "fanvue.messages.read" | "fanvue.payments.failed" | "fanvue.payments.pending" | "fanvue.payouts.paid" | "fanvue.refunds.created" | "fanvue.subscriptions.cancel_at_period_end_changed">;
 			description?: string;
 			disabled?: boolean;
 		};

@@ -2,6 +2,9 @@ export {
 	Posttu,
 	createPosttuClient,
 	type PosttuClientOptions,
+	type PublishWaitResult,
+	type WaitForPublishOptions,
+	type PublishingPostsNamespace,
 	type PosttuRequestInput,
 } from "./client";
 export {
