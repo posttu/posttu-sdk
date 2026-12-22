@@ -36,6 +36,16 @@ describe("Posttu client", () => {
 		vi.restoreAllMocks();
 	});
 
+	it.each(["started", "queued"] as const)("returns %s draft acceptance with a run ID", async (status): Promise<void> => {
+		const receipt = { success: true, data: { runId: "run_1", status } };
+		const mockFetch = vi.fn<typeof fetch>().mockResolvedValue(createJsonResponse(receipt));
+		const client = new Posttu({ apiKey: "pt_test", fetch: mockFetch });
+		const result = await client.workflows.test("wf_1", { triggerPayload: { event: "release" } });
+		expect(result.data.status).toBe(status);
+		expect(result.data.runId).toBe("run_1");
+		expect(mockFetch.mock.calls[0]?.[0]).toBe("https://posttu.com/api/v1/workflow/wf_1/test");
+	});
+
 	it("sends each supported RedGifs order unchanged", async (): Promise<void> => {
 		const mockFetch = vi.fn<typeof fetch>().mockImplementation(async (): Promise<Response> =>
 			createJsonResponse({ success: true, status: 200, data: { posts: [] } }),

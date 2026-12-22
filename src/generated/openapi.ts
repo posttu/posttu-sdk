@@ -10519,7 +10519,7 @@ export type TagsListResponse = {
 };
 
 export type TestWorkflowRun = {
-	workflowId: string;
+	workflowId?: string;
 	triggerPayload?: Record<string, unknown>;
 };
 
@@ -11506,7 +11506,7 @@ export type UppyMediaMeta = ({
 } & Record<string, unknown>);
 
 export type UpsertWorkflowStep = {
-	workflowId: string;
+	workflowId?: string;
 	stepId?: string;
 	name: string;
 	displayName: string;
@@ -11631,9 +11631,10 @@ export type WorkflowStep = {
 	} | null;
 };
 
-export type WorkflowStepResponse = (WorkflowStep & {
-	workflowId: string;
-});
+export type WorkflowStepResponse = {
+	success: true;
+	data: WorkflowStep;
+};
 
 export type WorkflowTag = {
 	id: string;
@@ -11642,12 +11643,11 @@ export type WorkflowTag = {
 };
 
 export type WorkflowTestRunResponse = {
-	runId: string;
-	workflowId: string;
-	status: "PENDING" | "RUNNING" | "COMPLETED" | "FAILED" | "PAUSED" | "CANCELED";
-	output?: Record<string, unknown>;
-	logs?: Array<WorkflowRunLog>;
-	duration?: number;
+	success: true;
+	data: {
+		runId: string;
+		status: "started" | "queued";
+	};
 };
 
 export type WorkflowTrigger = {
@@ -12948,7 +12948,7 @@ export interface PosttuPaths {
 		params: {
 			id: string;
 		};
-		body: TestWorkflowRun;
+		body?: TestWorkflowRun;
 		response: WorkflowTestRunResponse;
 	};
 	"GET /api/v1/workflow/{id}/runs": {

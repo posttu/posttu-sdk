@@ -209,7 +209,7 @@ export interface WorkflowsNamespace {
 	/** Delete a workflow step (`DELETE /api/v1/workflow/{id}/step/{stepId}`) */
 	deleteStep: (id: string, stepId: string, options?: PosttuRequestOptions) => Promise<PosttuPaths["DELETE /api/v1/workflow/{id}/step/{stepId}"]["response"]>;
 	/** Test run a workflow (`POST /api/v1/workflow/{id}/test`) */
-	test: (id: string, body: PosttuPaths["POST /api/v1/workflow/{id}/test"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/workflow/{id}/test"]["response"]>;
+	test: (id: string, body?: PosttuPaths["POST /api/v1/workflow/{id}/test"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/workflow/{id}/test"]["response"]>;
 	/** Get workflow runs (`GET /api/v1/workflow/{id}/runs`) */
 	listRuns: (id: string, query?: PosttuPaths["GET /api/v1/workflow/{id}/runs"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/workflow/{id}/runs"]["response"]>;
 	/** Get run details (`GET /api/v1/workflow/runs/{runId}`) */
@@ -1759,7 +1759,7 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			trigger: (id, body, options) => exec({ method: "POST", path: "/api/v1/workflow/{id}/trigger", params: { id }, body, options }),
 			addStep: (id, body, options) => exec({ method: "POST", path: "/api/v1/workflow/{id}/step", params: { id }, body, options }),
 			deleteStep: (id, stepId, options) => exec({ method: "DELETE", path: "/api/v1/workflow/{id}/step/{stepId}", params: { id, stepId }, options }),
-			test: (id, body, options) => exec({ method: "POST", path: "/api/v1/workflow/{id}/test", params: { id }, body, options }),
+			test: (id, body, options) => exec({ method: "POST", path: "/api/v1/workflow/{id}/test", params: { id }, body: body ?? {}, options }),
 			listRuns: (id, query, options) => exec({ method: "GET", path: "/api/v1/workflow/{id}/runs", params: { id }, query, options }),
 			getRun: (runId, options) => exec({ method: "GET", path: "/api/v1/workflow/runs/{runId}", params: { runId }, options }),
 			cancelRun: (runId, options) => exec({ method: "POST", path: "/api/v1/workflow/runs/{runId}/cancel", params: { runId }, options }),
