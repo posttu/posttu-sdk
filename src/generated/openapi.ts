@@ -4005,6 +4005,13 @@ export type FanvueCreatorListUuidApiInput = {
 	[key: string]: unknown;
 };
 
+export type FanvueCreatorUserUuidApiInput = {
+	channelId: string;
+	creatorUserUuid: string;
+	userUuid: string;
+	[key: string]: unknown;
+};
+
 export type FanvueCreatorUuidApiInput = {
 	channelId: string;
 	creatorUserUuid: string;
@@ -15582,7 +15589,7 @@ export interface PosttuPaths {
 		response: FanvueInsightsEarningsSummaryResponse;
 	};
 	"POST /api/v1/fanvue/fans/insights": {
-		body: FanvueCreatorUuidApiInput;
+		body: FanvueCreatorUserUuidApiInput;
 		response: FanvueInsightsFansResponse;
 	};
 	"POST /api/v1/fanvue/templates/create": {

@@ -276,9 +276,9 @@ export interface OnlyfansNamespace {
 	fansBlocked: (body: PosttuPaths["POST /api/v1/onlyfans/fans/blocked"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/fans/blocked"]["response"]>;
 	/** List restricted OnlyFans fans (`POST /api/v1/onlyfans/fans/restricted`) */
 	fansRestricted: (body: PosttuPaths["POST /api/v1/onlyfans/fans/restricted"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/fans/restricted"]["response"]>;
-	/** Block an OnlyFans fan (`POST /api/v1/onlyfans/fans/block`) */
+	/** List blocked OnlyFans fans (`POST /api/v1/onlyfans/fans/block`) */
 	fansBlock: (body: PosttuPaths["POST /api/v1/onlyfans/fans/block"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/fans/block"]["response"]>;
-	/** Restrict an OnlyFans fan (`POST /api/v1/onlyfans/fans/restrict`) */
+	/** List restricted OnlyFans fans (`POST /api/v1/onlyfans/fans/restrict`) */
 	fansRestrict: (body: PosttuPaths["POST /api/v1/onlyfans/fans/restrict"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/fans/restrict"]["response"]>;
 	/** List OnlyFans subscribers (`POST /api/v1/onlyfans/subscriptions`) */
 	subscriptions: (body: PosttuPaths["POST /api/v1/onlyfans/subscriptions"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/subscriptions"]["response"]>;
@@ -574,7 +574,7 @@ export interface FanvueNamespace {
 	subscribersUnsubscribeReasons: (body: PosttuPaths["POST /api/v1/fanvue/subscribers/unsubscribe-reasons"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/subscribers/unsubscribe-reasons"]["response"]>;
 	/** Insights earnings summary (`POST /api/v1/fanvue/earnings/summary`) */
 	earningsSummary: (body: PosttuPaths["POST /api/v1/fanvue/earnings/summary"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/earnings/summary"]["response"]>;
-	/** Insights fans (`POST /api/v1/fanvue/fans/insights`) */
+	/** Get insights for one Fanvue fan (`POST /api/v1/fanvue/fans/insights`) */
 	fansInsights: (body: PosttuPaths["POST /api/v1/fanvue/fans/insights"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/fans/insights"]["response"]>;
 	/** Tools template create (`POST /api/v1/fanvue/templates/create`) */
 	templatesCreate: (body: PosttuPaths["POST /api/v1/fanvue/templates/create"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/templates/create"]["response"]>;

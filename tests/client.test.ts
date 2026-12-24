@@ -36,6 +36,15 @@ describe("Posttu client", () => {
 		vi.restoreAllMocks();
 	});
 
+	it("forwards both IDs to Fanvue fan insights", async (): Promise<void> => {
+		const mockFetch = vi.fn<typeof fetch>().mockResolvedValue(createJsonResponse({ success: true }));
+		const client = new Posttu({ apiKey: "pt_test", fetch: mockFetch });
+		const body = { channelId: "channel", creatorUserUuid: "creator", userUuid: "fan" };
+		await client.fanvue.fansInsights(body);
+		expect(String(mockFetch.mock.calls[0]?.[0])).toContain("/api/v1/fanvue/fans/insights");
+		expect(JSON.parse(String(mockFetch.mock.calls[0]?.[1]?.body))).toEqual(body);
+	});
+
 	it.each(["started", "queued"] as const)("returns %s draft acceptance with a run ID", async (status): Promise<void> => {
 		const receipt = { success: true, data: { runId: "run_1", status } };
 		const mockFetch = vi.fn<typeof fetch>().mockResolvedValue(createJsonResponse(receipt));
