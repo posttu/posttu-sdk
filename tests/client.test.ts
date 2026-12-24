@@ -36,6 +36,19 @@ describe("Posttu client", () => {
 		vi.restoreAllMocks();
 	});
 
+	it("sends repeated template filters and accepts CSV queries", async (): Promise<void> => {
+		const mockFetch = vi.fn<typeof fetch>().mockImplementation(async () => createJsonResponse({ success: true, data: { triggers: [{ id: "new_dm", label: "New direct message" }] } }));
+		const client = new Posttu({ apiKey: "pt_test", fetch: mockFetch });
+		const result = await client.automations.listTemplates({ platforms: ["BLUESKY", "MASTODON"], category: "comment_to_dm", triggers: ["new_dm", "new_comment"] });
+		expect(result.data.triggers[0]?.id).toBe("new_dm");
+		const query = new URL(String(mockFetch.mock.calls[0]?.[0])).searchParams;
+		expect(query.getAll("triggers")).toEqual(["new_dm", "new_comment"]);
+		expect(query.getAll("platforms")).toEqual(["BLUESKY", "MASTODON"]);
+		expect(query.get("category")).toBe("comment_to_dm");
+		await client.automations.listTemplates({ platforms: "TWITTER,BLUESKY", triggers: "rss" });
+		expect(String(mockFetch.mock.calls[1]?.[0])).toContain("triggers=rss");
+	});
+
 	it("forwards both IDs to Fanvue fan insights", async (): Promise<void> => {
 		const mockFetch = vi.fn<typeof fetch>().mockResolvedValue(createJsonResponse({ success: true }));
 		const client = new Posttu({ apiKey: "pt_test", fetch: mockFetch });

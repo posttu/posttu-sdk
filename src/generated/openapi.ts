@@ -5523,6 +5523,7 @@ export type GetMessageHistory = {
 	filters?: {
 		delayed?: boolean;
 		status?: "DRAFT" | "FAILED" | "PENDING" | "PUBLISHED" | "REJECTED" | "SCHEDULED" | "PROCESSING" | "CANCELED";
+		search?: string;
 		offset?: number;
 		limit?: number;
 		cursor?: string;
@@ -8373,6 +8374,13 @@ export type OtherPlatformSettings = {
 			start: number;
 			end: number;
 		};
+	};
+	TELEGRAM?: {
+		silent?: boolean;
+	};
+	DISCORD?: {
+		channelId?: string;
+		silent?: boolean;
 	};
 	MASTODON?: {
 		visibility?: "public" | "unlisted" | "private" | "direct";
@@ -12974,10 +12982,37 @@ export interface PosttuPaths {
 	};
 	"GET /api/v1/automations/templates": {
 		query?: {
-			platforms?: string;
+			platforms?: (Array<"TWITTER" | "INSTAGRAM" | "REDDIT" | "ONLYFANS" | "FANSLY" | "TIKTOK" | "REDGIFS" | "YOUTUBE" | "SNAPCHAT" | "BLUESKY" | "THREADS" | "LINKEDIN" | "FACEBOOK" | "PINTEREST" | "MESSENGER" | "SLACK" | "TELEGRAM" | "DISCORD" | "GOOGLE_BUSINESS" | "MASTODON" | "FANVUE" | "HACKERNEWS" | "SUBSTACK"> | string);
 			category?: "auto_plug" | "auto_repost" | "comment_to_dm" | "auto_repurpose" | "auto_moderate" | "auto_cleanup";
+			triggers?: (Array<"rss" | "post_metrics" | "new_comment" | "new_mention" | "new_dm" | "post_published" | "channel_metrics" | "post_failed" | "onlyfans.subscriptions.new" | "onlyfans.subscriptions.renewed" | "onlyfans.messages.ppv.unlocked"> | string);
 		};
-		response: Record<string, unknown>;
+		response: {
+			success: true;
+			data: {
+				platforms: Array<"TWITTER" | "INSTAGRAM" | "REDDIT" | "ONLYFANS" | "FANSLY" | "TIKTOK" | "REDGIFS" | "YOUTUBE" | "SNAPCHAT" | "BLUESKY" | "THREADS" | "LINKEDIN" | "FACEBOOK" | "PINTEREST" | "MESSENGER" | "SLACK" | "TELEGRAM" | "DISCORD" | "GOOGLE_BUSINESS" | "MASTODON" | "FANVUE" | "HACKERNEWS" | "SUBSTACK">;
+				categories: Array<{
+					id: "auto_plug" | "auto_repost" | "comment_to_dm" | "auto_repurpose" | "auto_moderate" | "auto_cleanup";
+					label: string;
+					description: string;
+				}>;
+				triggers: Array<{
+					id: "rss" | "post_metrics" | "new_comment" | "new_mention" | "new_dm" | "post_published" | "channel_metrics" | "post_failed" | "onlyfans.subscriptions.new" | "onlyfans.subscriptions.renewed" | "onlyfans.messages.ppv.unlocked";
+					label: string;
+				}>;
+				templates: Array<{
+					id: string;
+					name: string;
+					description: string;
+					category: "auto_plug" | "auto_repost" | "comment_to_dm" | "auto_repurpose" | "auto_moderate" | "auto_cleanup";
+					categoryLabel: string;
+					supportedPlatforms: Array<"TWITTER" | "INSTAGRAM" | "REDDIT" | "ONLYFANS" | "FANSLY" | "TIKTOK" | "REDGIFS" | "YOUTUBE" | "SNAPCHAT" | "BLUESKY" | "THREADS" | "LINKEDIN" | "FACEBOOK" | "PINTEREST" | "MESSENGER" | "SLACK" | "TELEGRAM" | "DISCORD" | "GOOGLE_BUSINESS" | "MASTODON" | "FANVUE" | "HACKERNEWS" | "SUBSTACK">;
+					recommendedScopes: Array<"GLOBAL" | "CHANNEL" | "POST">;
+					overridableFields: Array<"plugText" | "dmText" | "publicReplyText" | "linkUrl">;
+					triggerKind: "rss" | "post_metrics" | "new_comment" | "new_mention" | "new_dm" | "post_published" | "channel_metrics" | "post_failed" | "onlyfans.subscriptions.new" | "onlyfans.subscriptions.renewed" | "onlyfans.messages.ppv.unlocked";
+					defaultConfig: Record<string, unknown>;
+				}>;
+			};
+		};
 	};
 	"GET /api/v1/automations": {
 		query?: {

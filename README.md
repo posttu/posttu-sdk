@@ -63,6 +63,20 @@ const posttu = new Posttu({
 
 ## Examples
 
+### Find automation templates
+
+Use `workflows:read` to [browse the catalog](https://docs.posttu.com/api-reference/automations/list-templates). Call `listTemplates()` without arguments to discover valid filters. Pass arrays or comma-separated strings for platforms and triggers. A template can match any value in each list and must match every supplied filter.
+
+```ts
+const { data } = await posttu.automations.listTemplates({
+  platforms: ["BLUESKY", "MASTODON"],
+  category: "comment_to_dm",
+  triggers: ["new_dm"],
+});
+console.log(data.platforms, data.categories, data.triggers);
+console.table(data.templates.map(({ id, name }) => ({ id, name })));
+```
+
 ### OnlyFans Paywalled Mass DM Broadcast
 
 Use `broadcasts.create` with `inbox:write` and explicit audiences. Inspect `data.results` per channel. Read `broadcasts.list` and `broadcasts.progress` with `inbox:read`. Use `cancel` for pending delivery. X, Mastodon and Bluesky also support `edit`, `resume` and `retryFailed`. See the [migration guide](https://docs.posttu.com/guides/creating-a-mass-broadcast).
