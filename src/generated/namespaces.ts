@@ -421,8 +421,6 @@ export interface FanslyNamespace {
 	walletList: (body: PosttuPaths["POST /api/v1/fansly/wallet/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/wallet/list"]["response"]>;
 	/** List Fansly wallet transactions (`POST /api/v1/fansly/wallet/transactions`) */
 	walletTransactions: (body: PosttuPaths["POST /api/v1/fansly/wallet/transactions"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/wallet/transactions"]["response"]>;
-	/** Refund a Fansly transaction (`POST /api/v1/fansly/wallet/refund`) */
-	walletRefund: (body: PosttuPaths["POST /api/v1/fansly/wallet/refund"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/wallet/refund"]["response"]>;
 	/** Get Fansly earnings summary (`POST /api/v1/fansly/earnings/summary`) */
 	earningsSummary: (body: PosttuPaths["POST /api/v1/fansly/earnings/summary"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/earnings/summary"]["response"]>;
 	/** List Fansly earnings transactions (`POST /api/v1/fansly/earnings/transactions`) */
@@ -1867,7 +1865,6 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			wallet: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/wallet", body, options }),
 			walletList: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/wallet/list", body, options }),
 			walletTransactions: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/wallet/transactions", body, options }),
-			walletRefund: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/wallet/refund", body, options }),
 			earningsSummary: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/earnings/summary", body, options }),
 			earningsTransactions: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/earnings/transactions", body, options }),
 			earningsStats: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/earnings/stats", body, options }),

@@ -2918,16 +2918,6 @@ export type FanslyPostsListResponse = {
 	raw?: unknown;
 } | null;
 
-export type FanslyRefundApiInput = {
-	channelId: string;
-	transactionId: string;
-};
-
-export type FanslyRefundResponse = {
-	success: boolean;
-	data: FanslyWallet;
-};
-
 export type FanslyReportApiInput = {
 	channelId: string;
 	userId: string;
@@ -16031,10 +16021,6 @@ export interface PosttuPaths {
 	"POST /api/v1/fansly/wallet/transactions": {
 		body: FanslyWalletTransactionsApiInput;
 		response: FanslyWalletTransactionsResponse;
-	};
-	"POST /api/v1/fansly/wallet/refund": {
-		body: FanslyRefundApiInput;
-		response: FanslyRefundResponse;
 	};
 	"POST /api/v1/fansly/earnings/summary": {
 		body: FanslyEarningsSummaryApiInput;
