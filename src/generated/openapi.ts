@@ -545,6 +545,7 @@ export type BlueskyUserUnmuteResponse = {
 };
 
 export type BulkPostItem = {
+	postType?: "singleVideo" | "carousel";
 	platform: "TWITTER" | "INSTAGRAM" | "REDDIT" | "ONLYFANS" | "FANSLY" | "FANVUE" | "TIKTOK" | "REDGIFS" | "THREADS" | "SNAPCHAT" | "BLUESKY" | "YOUTUBE" | "LINKEDIN" | "FACEBOOK" | "PINTEREST" | "MESSENGER" | "SLACK" | "TELEGRAM" | "DISCORD" | "GOOGLE_BUSINESS" | "MASTODON" | "HACKERNEWS" | "SUBSTACK";
 	channelId: string;
 	text?: string | null;
@@ -8184,6 +8185,22 @@ export type OtherPlatformSettings = {
 		redgifsLink?: string;
 	};
 	TIKTOK?: {
+		music?: ({
+			mode: "none";
+		} | {
+			mode: "auto";
+		} | {
+			mode: "track";
+			clipId: string;
+			trackId?: string;
+			title?: string;
+			artist?: string;
+			countryCode?: string;
+			musicVolume?: number;
+			originalVolume?: number;
+			startMs?: number;
+			endMs?: number;
+		});
 		allowDuet?: boolean;
 		allowStitch?: boolean;
 		allowComments?: boolean;
@@ -11027,6 +11044,153 @@ export type TiktokMentionedPostsResponse = {
 
 export type TiktokMentionsInput = {
 	channelId: string;
+};
+
+export type TiktokMusicDetailsInput = {
+	channelId: string;
+	countryCode?: string;
+	trackId: string;
+};
+
+export type TiktokMusicDetailsResponse = {
+	success: boolean;
+	data: {
+		countryCode: string;
+		total: number;
+		nextOffset: number | null;
+		partial: boolean;
+		refreshing: boolean;
+		items: Array<{
+			trackId: string;
+			title: string;
+			artist: string;
+			artwork?: string;
+			genres: Array<string>;
+			rank?: number;
+			clips: Array<{
+				clipId: string;
+				kind: "full" | "trending";
+				previewUrl: string;
+				durationMs: number;
+			}>;
+		}>;
+	} | null;
+};
+
+export type TiktokMusicResolveUrlInput = {
+	channelId: string;
+	countryCode?: string;
+	url: string;
+};
+
+export type TiktokMusicResolveUrlResponse = {
+	success: boolean;
+	data: {
+		countryCode: string;
+		total: number;
+		nextOffset: number | null;
+		partial: boolean;
+		refreshing: boolean;
+		items: Array<{
+			trackId: string;
+			title: string;
+			artist: string;
+			artwork?: string;
+			genres: Array<string>;
+			rank?: number;
+			clips: Array<{
+				clipId: string;
+				kind: "full" | "trending";
+				previewUrl: string;
+				durationMs: number;
+			}>;
+		}>;
+	} | null;
+};
+
+export type TiktokMusicSearchInput = {
+	channelId: string;
+	countryCode?: string;
+	limit?: number;
+	offset?: number;
+	genre?: "ALL" | "ROCK" | "POP" | "LATIN" | "METAL" | "ELECTRONIC" | "HIP_HOP/RAP" | "ALTERNATIVE/INDIE" | "FOLK" | "R&B/SOUL" | "COUNTRY" | "CLASSICAL" | "JAZZ" | "REGGAE" | "CHILDHOOD" | "BLUES" | "EASY_LISTENING" | "NEW_AGE" | "WORLD_MUSIC" | "EXPERIMENTAL" | "DEVOTIONAL" | "CHINESE_TRADITION" | "8_BIT" | "A_CAPPELLA" | "AFRO-POP" | "ALTERNATIVE_HIP_HOP" | "ALTERNATIVE_ROCK" | "AMBIENT" | "ARABIC_POP" | "BASS_HOUSE" | "BGM" | "BOOMBAP" | "BOSSA_NOVA" | "BRAZILIAN_FUNK_STYLE" | "BUDDHIST_MUSIC" | "CANTOPOP" | "CELTIC_POP" | "CHAMBER_MUSIC" | "CHILL_BEATS" | "CHILLOUT" | "CHINESE_FOLK" | "CHINESE_OPERA" | "CHINESE_POP" | "CHINESE_STYLE" | "CHINOISERIE_ELECTRONIC" | "CHINOISERIE_RAP" | "CHRISTIAN_MUSIC" | "CONTEMPORARY_R&B" | "COUNTRY_POP" | "DANCE_POP" | "DISCO" | "DJ" | "DRUM&BASS" | "DUBSTEP" | "EDM" | "EDM_TRAP" | "ELECTRO_POP" | "EPIC" | "FOLK_POP" | "FUNK" | "FUTURE_BASS" | "GOSPEL" | "GUFENG_MUSIC" | "HARD_ROCK" | "HIP_HOUSE" | "HOLIDAY_MUSIC" | "HOUSE" | "INDIAN_POP" | "INDIE_FOLK" | "INDIE_POP" | "INDIE_ROCK" | "INSTRUMENTAL_HIP_HOP" | "INSTRUMENTAL_ROCK" | "IRISH_FOLK" | "J_ROCK" | "JAPANESE_TRADITIONAL_MUSIC" | "JAZZ_FUSION" | "JAZZ_HIP_HOP" | "JAZZ_POP" | "J-POP" | "K-POP" | "LATIN_POP" | "LO-FI" | "MC" | "NOISE" | "OLD_SCHOOL" | "OTHERS" | "POP_RAP" | "POP_ROCK" | "POP_SOUL" | "PSYCHEDELIC_ROCK" | "PUNK" | "R&B_RAP" | "REGGAETON" | "RUSSIAN_POP" | "SERTANEJO" | "SON_CUBANO" | "SOUL" | "SOUNDTRACK" | "SYMPHONY" | "SYNTH_POP" | "TANGO" | "TECHNO" | "TEEN_POP" | "TRADITIONAL_CHINESE_FOLK" | "TRANCE" | "TRAP_RAP" | "TRIP_HOP" | "TROPICAL_HOUSE" | "TURKISH_POP";
+	q?: string;
+};
+
+export type TiktokMusicSearchResponse = {
+	success: boolean;
+	data: {
+		countryCode: string;
+		total: number;
+		nextOffset: number | null;
+		partial: boolean;
+		refreshing: boolean;
+		items: Array<{
+			trackId: string;
+			title: string;
+			artist: string;
+			artwork?: string;
+			genres: Array<string>;
+			rank?: number;
+			clips: Array<{
+				clipId: string;
+				kind: "full" | "trending";
+				previewUrl: string;
+				durationMs: number;
+			}>;
+		}>;
+	} | null;
+};
+
+export type TiktokMusicTrendingInput = {
+	channelId: string;
+	countryCode?: string;
+	limit?: number;
+	offset?: number;
+	genre?: "ALL" | "ROCK" | "POP" | "LATIN" | "METAL" | "ELECTRONIC" | "HIP_HOP/RAP" | "ALTERNATIVE/INDIE" | "FOLK" | "R&B/SOUL" | "COUNTRY" | "CLASSICAL" | "JAZZ" | "REGGAE" | "CHILDHOOD" | "BLUES" | "EASY_LISTENING" | "NEW_AGE" | "WORLD_MUSIC" | "EXPERIMENTAL" | "DEVOTIONAL" | "CHINESE_TRADITION" | "8_BIT" | "A_CAPPELLA" | "AFRO-POP" | "ALTERNATIVE_HIP_HOP" | "ALTERNATIVE_ROCK" | "AMBIENT" | "ARABIC_POP" | "BASS_HOUSE" | "BGM" | "BOOMBAP" | "BOSSA_NOVA" | "BRAZILIAN_FUNK_STYLE" | "BUDDHIST_MUSIC" | "CANTOPOP" | "CELTIC_POP" | "CHAMBER_MUSIC" | "CHILL_BEATS" | "CHILLOUT" | "CHINESE_FOLK" | "CHINESE_OPERA" | "CHINESE_POP" | "CHINESE_STYLE" | "CHINOISERIE_ELECTRONIC" | "CHINOISERIE_RAP" | "CHRISTIAN_MUSIC" | "CONTEMPORARY_R&B" | "COUNTRY_POP" | "DANCE_POP" | "DISCO" | "DJ" | "DRUM&BASS" | "DUBSTEP" | "EDM" | "EDM_TRAP" | "ELECTRO_POP" | "EPIC" | "FOLK_POP" | "FUNK" | "FUTURE_BASS" | "GOSPEL" | "GUFENG_MUSIC" | "HARD_ROCK" | "HIP_HOUSE" | "HOLIDAY_MUSIC" | "HOUSE" | "INDIAN_POP" | "INDIE_FOLK" | "INDIE_POP" | "INDIE_ROCK" | "INSTRUMENTAL_HIP_HOP" | "INSTRUMENTAL_ROCK" | "IRISH_FOLK" | "J_ROCK" | "JAPANESE_TRADITIONAL_MUSIC" | "JAZZ_FUSION" | "JAZZ_HIP_HOP" | "JAZZ_POP" | "J-POP" | "K-POP" | "LATIN_POP" | "LO-FI" | "MC" | "NOISE" | "OLD_SCHOOL" | "OTHERS" | "POP_RAP" | "POP_ROCK" | "POP_SOUL" | "PSYCHEDELIC_ROCK" | "PUNK" | "R&B_RAP" | "REGGAETON" | "RUSSIAN_POP" | "SERTANEJO" | "SON_CUBANO" | "SOUL" | "SOUNDTRACK" | "SYMPHONY" | "SYNTH_POP" | "TANGO" | "TECHNO" | "TEEN_POP" | "TRADITIONAL_CHINESE_FOLK" | "TRANCE" | "TRAP_RAP" | "TRIP_HOP" | "TROPICAL_HOUSE" | "TURKISH_POP";
+	dateRange?: "7DAY" | "30DAY" | "1DAY" | "90DAY";
+};
+
+export type TiktokMusicTrendingResponse = {
+	success: boolean;
+	data: {
+		countryCode: string;
+		total: number;
+		nextOffset: number | null;
+		partial: boolean;
+		refreshing: boolean;
+		items: Array<{
+			trackId: string;
+			title: string;
+			artist: string;
+			artwork?: string;
+			genres: Array<string>;
+			rank?: number;
+			clips: Array<{
+				clipId: string;
+				kind: "full" | "trending";
+				previewUrl: string;
+				durationMs: number;
+			}>;
+		}>;
+	} | null;
+};
+
+export type TiktokMusicVideosInput = {
+	channelId: string;
+	countryCode?: string;
+	trackId: string;
+};
+
+export type TiktokMusicVideosResponse = {
+	success: boolean;
+	data: {
+		videos: Array<{
+			videoId: string;
+			shareUrl: string;
+			embedUrl?: string;
+		}>;
+	} | null;
 };
 
 export type TiktokPostListResponse = {
@@ -16493,6 +16657,26 @@ export interface PosttuPaths {
 	"POST /api/v1/twitter/posts/unrepost": {
 		body: TwitterTweetActionInput;
 		response: TwitterUnrepostResponse;
+	};
+	"POST /api/v1/tiktok/music/videos": {
+		body: TiktokMusicVideosInput;
+		response: TiktokMusicVideosResponse;
+	};
+	"POST /api/v1/tiktok/music/resolve-url": {
+		body: TiktokMusicResolveUrlInput;
+		response: TiktokMusicResolveUrlResponse;
+	};
+	"POST /api/v1/tiktok/music/details": {
+		body: TiktokMusicDetailsInput;
+		response: TiktokMusicDetailsResponse;
+	};
+	"POST /api/v1/tiktok/music/search": {
+		body: TiktokMusicSearchInput;
+		response: TiktokMusicSearchResponse;
+	};
+	"POST /api/v1/tiktok/music/trending": {
+		body: TiktokMusicTrendingInput;
+		response: TiktokMusicTrendingResponse;
 	};
 	"POST /api/v1/tiktok/account/me": {
 		body: TiktokBaseInput;

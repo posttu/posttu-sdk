@@ -778,6 +778,16 @@ export interface LinkedinNamespace {
 }
 
 export interface TiktokNamespace {
+	/** List TikTok videos using a track (`POST /api/v1/tiktok/music/videos`) */
+	musicVideos: (body: PosttuPaths["POST /api/v1/tiktok/music/videos"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/tiktok/music/videos"]["response"]>;
+	/** Match a TikTok sound URL (`POST /api/v1/tiktok/music/resolve-url`) */
+	musicResolveUrl: (body: PosttuPaths["POST /api/v1/tiktok/music/resolve-url"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/tiktok/music/resolve-url"]["response"]>;
+	/** Find a TikTok music track (`POST /api/v1/tiktok/music/details`) */
+	musicDetails: (body: PosttuPaths["POST /api/v1/tiktok/music/details"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/tiktok/music/details"]["response"]>;
+	/** Search TikTok commercial music (`POST /api/v1/tiktok/music/search`) */
+	musicSearch: (body: PosttuPaths["POST /api/v1/tiktok/music/search"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/tiktok/music/search"]["response"]>;
+	/** Browse trending TikTok music (`POST /api/v1/tiktok/music/trending`) */
+	musicTrending: (body: PosttuPaths["POST /api/v1/tiktok/music/trending"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/tiktok/music/trending"]["response"]>;
 	/** Get the authenticated TikTok profile (`POST /api/v1/tiktok/account/me`) */
 	accountMe: (body: PosttuPaths["POST /api/v1/tiktok/account/me"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/tiktok/account/me"]["response"]>;
 	/** List TikTok posts (`POST /api/v1/tiktok/posts/list`) */
@@ -2046,6 +2056,11 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			organizationsRoleRequest: (body, options) => exec({ method: "POST", path: "/api/v1/linkedin/organizations/role/request", body, options }),
 		},
 		tiktok: {
+			musicVideos: (body, options) => exec({ method: "POST", path: "/api/v1/tiktok/music/videos", body, options }),
+			musicResolveUrl: (body, options) => exec({ method: "POST", path: "/api/v1/tiktok/music/resolve-url", body, options }),
+			musicDetails: (body, options) => exec({ method: "POST", path: "/api/v1/tiktok/music/details", body, options }),
+			musicSearch: (body, options) => exec({ method: "POST", path: "/api/v1/tiktok/music/search", body, options }),
+			musicTrending: (body, options) => exec({ method: "POST", path: "/api/v1/tiktok/music/trending", body, options }),
 			accountMe: (body, options) => exec({ method: "POST", path: "/api/v1/tiktok/account/me", body, options }),
 			postsList: (body, options) => exec({ method: "POST", path: "/api/v1/tiktok/posts/list", body, options }),
 			postsListAll: (body, options) => exec({ method: "POST", path: "/api/v1/tiktok/posts/list/all", body, options }),

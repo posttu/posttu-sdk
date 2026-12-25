@@ -8,6 +8,31 @@ function detail(phase: string, extra = {}): Response {
 	] } });
 }
 
+it("passes an exact TikTok clip from regional search into a draft", async () => {
+	const clipId = "7584037896080918529";
+	const fetch = vi.fn<typeof globalThis.fetch>()
+		.mockResolvedValueOnce(Response.json({ success: true, data: {
+			items: [{ trackId: "51", clips: [{ clipId }] }],
+		} }))
+		.mockResolvedValueOnce(Response.json({ success: true, data: ["draft"] }));
+	const client = new Posttu({ apiKey: "test", fetch });
+	const query = { channelId: "ch_tiktok", q: "summer", offset: 100 };
+	const result = await client.tiktok.musicSearch(query);
+	const selected = result.data?.items[0]?.clips[0]?.clipId;
+	if (!selected) throw new Error("No clip returned");
+	const music = { mode: "track", clipId: selected, originalVolume: 0 } as const;
+	await client.posts.create({
+		isDraft: true,
+		postDetails: { channels: [query.channelId], base: {
+			postType: "singleVideo", text: "Example", media: ["med_video"], other: { TIKTOK: { music } },
+		} },
+	});
+	expect(String(fetch.mock.calls[0]?.[0])).toContain("/api/v1/tiktok/music/search");
+	expect(JSON.parse(String(fetch.mock.calls[0]?.[1]?.body))).toEqual(query);
+	expect(JSON.parse(String(fetch.mock.calls[1]?.[1]?.body)).postDetails.base.other.TIKTOK.music)
+		.toEqual({mode:"track", clipId, originalVolume:0});
+});
+
 describe("posts.waitForPublish", () => {
 	afterEach(() => { vi.useRealTimers(); });
 
