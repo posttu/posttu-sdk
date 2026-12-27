@@ -36,6 +36,20 @@ describe("Posttu client", () => {
 		vi.restoreAllMocks();
 	});
 
+	it("types the automation list envelope and its linked channels", async (): Promise<void> => {
+		const mockFetch = vi.fn<typeof fetch>().mockResolvedValueOnce(
+			createJsonResponse({ success: true, data: { automations: [] } }),
+		);
+		const client = new Posttu({ apiKey: "pt_test", fetch: mockFetch });
+		const result = await client.automations.list();
+		const ids: string[] = result.data.automations.flatMap((item) =>
+			item.channelLinks.map((link) => link.channelId),
+		);
+		expect(result.success).toBe(true);
+		expect(ids).toEqual([]);
+		expect(mockFetch.mock.calls[0]?.[0]).toBe("https://posttu.com/api/v1/automations");
+	});
+
 	it("sends repeated template filters and accepts CSV queries", async (): Promise<void> => {
 		const mockFetch = vi.fn<typeof fetch>().mockImplementation(async () => createJsonResponse({ success: true, data: { triggers: [{ id: "new_dm", label: "New direct message" }] } }));
 		const client = new Posttu({ apiKey: "pt_test", fetch: mockFetch });

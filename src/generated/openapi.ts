@@ -6074,13 +6074,13 @@ export type HideItem = {
 export type InboxDeleteItemResponse = {
 	success: boolean;
 	error?: string;
-	data?: unknown;
+	data: null;
 };
 
 export type InboxHideItemResponse = {
 	success: boolean;
 	error?: string;
-	data?: unknown;
+	data: null;
 };
 
 export type InboxItem = {
@@ -6110,9 +6110,11 @@ export type InboxItem = {
 };
 
 export type InboxLikeItemResponse = {
-	success: boolean;
-	error?: string;
-	data?: unknown;
+	success: true;
+	data: {
+		id: string;
+		isLiked: true;
+	};
 };
 
 export type InboxListResponse = {
@@ -6169,7 +6171,7 @@ export type InboxMessageHistoryResponse = {
 export type InboxReportItemResponse = {
 	success: boolean;
 	error?: string;
-	data?: unknown;
+	data: null;
 };
 
 export type InboxSendCommentResponse = {
@@ -6196,9 +6198,11 @@ export type InboxSendMessageResponse = {
 };
 
 export type InboxUnlikeItemResponse = {
-	success: boolean;
-	error?: string;
-	data?: unknown;
+	success: true;
+	data: {
+		id: string;
+		isLiked: false;
+	};
 };
 
 export type InboxUpdateArchivedResponse = {
@@ -10219,6 +10223,204 @@ export type SetWorkflowTrigger = {
 	cronExpression?: string;
 };
 
+export type SimpleAutomationConditionGroup = {
+	id: string;
+	operator: "AND" | "OR";
+	conditions: Array<({
+		id: string;
+		field: string;
+		operator: "TEXT_CONTAINS" | "TEXT_DOES_NOT_CONTAIN" | "TEXT_EXACTLY_MATCHES" | "TEXT_DOES_NOT_EXACTLY_MATCH" | "TEXT_STARTS_WITH" | "TEXT_DOES_NOT_START_WITH" | "TEXT_ENDS_WITH" | "TEXT_DOES_NOT_END_WITH" | "TEXT_REGEX_MATCH" | "TEXT_IS_EMPTY" | "TEXT_IS_NOT_EMPTY" | "NUMBER_IS_GREATER_THAN" | "NUMBER_IS_LESS_THAN" | "NUMBER_IS_GREATER_THAN_OR_EQUAL" | "NUMBER_IS_LESS_THAN_OR_EQUAL" | "NUMBER_IS_EQUAL_TO" | "NUMBER_IS_NOT_EQUAL_TO" | "BOOLEAN_IS_TRUE" | "BOOLEAN_IS_FALSE" | "DATE_IS_BEFORE" | "DATE_IS_AFTER" | "DATE_IS_EQUAL" | "LIST_CONTAINS" | "LIST_DOES_NOT_CONTAIN" | "LIST_IS_EMPTY" | "LIST_IS_NOT_EMPTY" | "EXISTS" | "DOES_NOT_EXIST";
+		value?: (string | number | boolean | Array<string>);
+		caseSensitive?: boolean;
+	} | SimpleAutomationConditionGroup)>;
+};
+
+export type SimpleAutomationConfig = {
+	version?: 1;
+	templateId?: string;
+	category?: "auto_plug" | "auto_repost" | "comment_to_dm" | "auto_repurpose" | "auto_moderate" | "auto_cleanup";
+	scope: {
+		type: "GLOBAL" | "CHANNEL" | "POST";
+		platforms?: Array<string>;
+		channelIds?: Array<string>;
+		postIds?: Array<string>;
+	};
+	trigger: {
+		kind: "rss" | "post_metrics" | "new_comment" | "new_mention" | "new_dm" | "post_published" | "channel_metrics" | "post_failed" | "onlyfans.subscriptions.new" | "onlyfans.subscriptions.renewed" | "onlyfans.messages.ppv.unlocked";
+		postTypes?: string;
+	};
+	conditions: SimpleAutomationConditionGroup;
+	guardrails: {
+		dedupeMode?: "ONCE_PER_POST" | "ONCE_PER_USER_PER_POST" | "ONCE_PER_COMMENT" | "ONCE_PER_CONVERSATION" | "ONCE_PER_EVENT" | "COOLDOWN" | "UNLIMITED";
+		cooldownMinutes?: number;
+		maxRunsPerPost?: number;
+		monitorWindowHours?: number | null;
+		autoCompleteOnFire?: boolean;
+	};
+	delay?: {
+		enabled?: boolean;
+		value?: number;
+		unit?: "seconds" | "minutes" | "hours" | "days";
+	};
+	actions: Array<{
+		id: string;
+		type: "rss_publish" | "auto_plug_comment" | "dm_reply" | "auto_repost" | "comment_to_dm" | "moderate_comment" | "cleanup_post" | "ai_rewrite" | "webhook" | "inbox_assign" | "inbox_status";
+		displayName: string;
+		settings: Record<string, unknown>;
+	}>;
+};
+
+export type SimpleAutomationConvertResponse = {
+	success: true;
+	data: {
+		workflowId: string;
+		mode: "in_place" | "duplicate";
+	};
+};
+
+export type SimpleAutomationDeleteResponse = {
+	success: true;
+	data: {
+		deleted: true;
+		id: string;
+	};
+};
+
+export type SimpleAutomationDetails = {
+	id: string;
+	name: string;
+	description: string | null;
+	isActive: boolean;
+	mode: "SIMPLE";
+	scope: "GLOBAL" | "CHANNEL" | "POST";
+	simpleTemplateId: string | null;
+	simpleLifecycle: ("ACTIVE" | "PAUSED" | "COMPLETED" | "EXPIRED" | null);
+	simpleConfig: (SimpleAutomationConfig | null);
+	isOneOff: boolean;
+	expiresAt: string | null;
+	completedAt: string | null;
+	createdAt: string;
+	updatedAt: string;
+	channelLinks: Array<{
+		channelId: string;
+		channel: {
+			id: string;
+			username: string;
+			displayName: string | null;
+			platform: string;
+			status: string;
+		};
+	}>;
+	_count: {
+		runs: number;
+		channelLinks: number;
+		postLinks: number;
+	};
+	postLinks: Array<{
+		id: string;
+		postId: string;
+		status: "PENDING_PUBLISH" | "ARMED" | "MUTED" | "TRIGGERED" | "EXPIRED";
+		overrideSettings: {
+			plugText?: string;
+			dmText?: string;
+			publicReplyText?: string;
+			linkUrl?: string;
+			customNotes?: string;
+		} | null;
+		triggeredCount: number;
+		lastTriggeredAt: string | null;
+		expiresAt: string | null;
+	}>;
+	runs: Array<{
+		id: string;
+		status: "PENDING" | "RUNNING" | "COMPLETED" | "FAILED" | "PAUSED" | "CANCELED";
+		durationMs: number | null;
+		errorMessage: string | null;
+		startedAt: string | null;
+		finishedAt: string | null;
+		createdAt: string;
+	}>;
+};
+
+export type SimpleAutomationDetailsResponse = {
+	success: true;
+	data: SimpleAutomationDetails;
+};
+
+export type SimpleAutomationDryRunNode = {
+	id: string;
+	kind: "group" | "condition";
+	operator?: "AND" | "OR";
+	field?: string;
+	conditionOperator?: string;
+	expectedValue?: (string | number | boolean | Array<string>);
+	passed: boolean;
+	children?: Array<SimpleAutomationDryRunNode>;
+};
+
+export type SimpleAutomationDryRunResponse = {
+	success: true;
+	data: {
+		matched: boolean;
+		tree: SimpleAutomationDryRunNode;
+		wouldRunActions: Array<{
+			id: string;
+			type: string;
+			displayName: string;
+		}>;
+		delay: {
+			enabled: boolean;
+			value: number;
+			unit: "seconds" | "minutes" | "hours" | "days";
+		} | null;
+	};
+};
+
+export type SimpleAutomationListResponse = {
+	success: true;
+	data: {
+		automations: Array<SimpleAutomationSummary>;
+	};
+};
+
+export type SimpleAutomationPostsResponse = {
+	success: true;
+	data: {
+		updatedPosts: number;
+	};
+};
+
+export type SimpleAutomationSummary = {
+	id: string;
+	name: string;
+	description: string | null;
+	isActive: boolean;
+	mode: "SIMPLE";
+	scope: "GLOBAL" | "CHANNEL" | "POST";
+	simpleTemplateId: string | null;
+	simpleLifecycle: ("ACTIVE" | "PAUSED" | "COMPLETED" | "EXPIRED" | null);
+	simpleConfig: (SimpleAutomationConfig | null);
+	isOneOff: boolean;
+	expiresAt: string | null;
+	completedAt: string | null;
+	createdAt: string;
+	updatedAt: string;
+	channelLinks: Array<{
+		channelId: string;
+		channel: {
+			id: string;
+			username: string;
+			displayName: string | null;
+			platform: string;
+		};
+	}>;
+	_count: {
+		runs: number;
+		channelLinks: number;
+		postLinks: number;
+	};
+};
+
 export type SnapchatAnalyticsStatsResponse = {
 	success: boolean;
 	data: (SnapchatStatsResponse & Record<string, unknown> | null);
@@ -13471,7 +13673,9 @@ export interface PosttuPaths {
 			workflowId: string;
 			stepId: string;
 		};
-		response: Record<string, unknown>;
+		response: {
+			success: true;
+		};
 	};
 	"POST /api/v1/workflow/{id}/test": {
 		params: {
@@ -13546,7 +13750,7 @@ export interface PosttuPaths {
 			includeCompleted?: "true" | "false";
 			onlyReusable?: "true" | "false";
 		};
-		response: Record<string, unknown>;
+		response: SimpleAutomationListResponse;
 	};
 	"POST /api/v1/automations": {
 		body: {
@@ -13568,13 +13772,13 @@ export interface PosttuPaths {
 				customNotes?: string;
 			}>;
 		};
-		response: Record<string, unknown>;
+		response: SimpleAutomationDetailsResponse;
 	};
 	"GET /api/v1/automations/{id}": {
 		params: {
 			id: string;
 		};
-		response: Record<string, unknown>;
+		response: SimpleAutomationDetailsResponse;
 	};
 	"PATCH /api/v1/automations/{id}": {
 		params: {
@@ -13586,13 +13790,13 @@ export interface PosttuPaths {
 			config?: Record<string, unknown>;
 			isActive?: boolean;
 		};
-		response: Record<string, unknown>;
+		response: SimpleAutomationDetailsResponse;
 	};
 	"DELETE /api/v1/automations/{id}": {
 		params: {
 			id: string;
 		};
-		response: Record<string, unknown>;
+		response: SimpleAutomationDeleteResponse;
 	};
 	"POST /api/v1/automations/{id}/active": {
 		params: {
@@ -13601,7 +13805,7 @@ export interface PosttuPaths {
 		body: {
 			isActive: boolean;
 		};
-		response: Record<string, unknown>;
+		response: SimpleAutomationDetailsResponse;
 	};
 	"POST /api/v1/automations/{id}/convert-to-dag": {
 		params: {
@@ -13610,7 +13814,7 @@ export interface PosttuPaths {
 		body?: {
 			mode?: "in_place" | "duplicate";
 		};
-		response: Record<string, unknown>;
+		response: SimpleAutomationConvertResponse;
 	};
 	"POST /api/v1/automations/{id}/dry-run": {
 		params: {
@@ -13621,7 +13825,7 @@ export interface PosttuPaths {
 			samplePayload?: Record<string, unknown>;
 			config?: Record<string, unknown>;
 		};
-		response: Record<string, unknown>;
+		response: SimpleAutomationDryRunResponse;
 	};
 	"POST /api/v1/automations/{id}/posts": {
 		params: {
@@ -13638,7 +13842,7 @@ export interface PosttuPaths {
 				customNotes?: string;
 			} | null;
 		};
-		response: Record<string, unknown>;
+		response: SimpleAutomationPostsResponse;
 	};
 	"POST /api/v1/posts": {
 		body?: ListPostsQuery;
