@@ -1,5 +1,5 @@
 import type { PostDetail, UploadMedia } from "./generated/openapi";
-import { PosttuApiError, readPosttuSuccess } from "./errors";
+import { PosttuApiError, readPosttuSuccess, type PosttuReceipt } from "./errors";
 import { isPosttuRead } from "./retry";
 import {
 	createPosttuNamespaces,
@@ -56,6 +56,8 @@ export interface PublishingPostsNamespace extends PostsNamespace {
 }
 
 export interface PosttuClientOptions {
+	/** Receives replay or storage metadata on success. A per-call handler overrides this one. */
+	onReceipt?: (receipt: PosttuReceipt) => void;
 	/**
 	 * Posttu API key (`Authorization: Bearer <apiKey>`).
 	 * Falls back to `process.env.POSTTU_API_KEY` when omitted in Node/Bun runtimes.
@@ -221,6 +223,7 @@ export class Posttu implements PosttuNamespaces {
 	private readonly maxRetries: number;
 	private readonly fetchImpl: typeof globalThis.fetch;
 	private readonly defaultHeaders: Record<string, string>;
+	private readonly onReceipt?: (receipt: PosttuReceipt) => void;
 
 	public readonly posts: PublishingPostsNamespace;
 	public readonly calendar: CalendarNamespace;
@@ -271,6 +274,7 @@ export class Posttu implements PosttuNamespaces {
 		this.maxRetries = Math.max(0, options.maxRetries ?? DEFAULT_MAX_RETRIES);
 		this.fetchImpl = fetchFn;
 		this.defaultHeaders = { ...(options.defaultHeaders ?? {}) };
+		this.onReceipt = options.onReceipt;
 
 		const namespaces = createPosttuNamespaces(
 			<TResponse>(req: RawRequest): Promise<TResponse> => this.executeRaw<TResponse>(req),
@@ -451,6 +455,7 @@ export class Posttu implements PosttuNamespaces {
 			options: input
 				? {
 						headers: input.headers,
+						onReceipt: input.onReceipt,
 						signal: input.signal,
 						timeoutMs: input.timeoutMs,
 						maxRetries: input.maxRetries,
@@ -509,7 +514,11 @@ export class Posttu implements PosttuNamespaces {
 
 			let error: PosttuApiError;
 			try {
-				if (response.ok) return (await readPosttuSuccess(response, req.method, resolvedPath)) as TResponse;
+				if (response.ok) {
+					return (await readPosttuSuccess(
+						response, req.method, resolvedPath, req.options?.onReceipt ?? this.onReceipt,
+					)) as TResponse;
+				}
 				error = await PosttuApiError.fromResponse(response, req.method, resolvedPath);
 			} finally {
 				cleanup();

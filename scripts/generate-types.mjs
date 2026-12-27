@@ -370,6 +370,7 @@ async function main() {
 
 	// Collect all operations
 	const operations = [];
+	const platformWriteFields = {};
 	for (const [routePath, pathItem] of Object.entries(paths)) {
 		if (!pathItem || typeof pathItem !== "object") continue;
 		for (const methodLower of HTTP_METHODS) {
@@ -417,6 +418,19 @@ async function main() {
 				op.responses?.["204"];
 			const responseSchema = okResponse?.content?.["application/json"]?.schema;
 			const responseType = responseSchema ? schemaToTs(responseSchema, 2) : "Record<string, unknown>";
+
+			// Derive only the public acknowledgement fields. Nested data belongs to
+			// the operation, and unrelated raw or bodyless routes keep their contracts.
+			const platformRoot = routePath.split("/").slice(0, 4).join("/");
+			if (method === "POST" && paths[platformRoot + "/account/me"] &&
+				allParams.some((p) => p.in === "header" && p.name.toLowerCase() === "idempotency-key")) {
+				const envelope = responseSchema?.$ref
+					? components[responseSchema.$ref.replace(/^#\/components\/schemas\//, "")]
+					: responseSchema;
+				if (envelope?.required?.includes("success")) {
+					platformWriteFields[routePath] = envelope.required.filter((field) => field !== "success");
+				}
+			}
 
 			operations.push({
 				opKey,
@@ -592,7 +606,15 @@ async function main() {
 		"",
 		"import type { PosttuHttpMethod, PosttuPaths } from \"./openapi\";",
 		"",
+		'import type { PosttuReceipt } from "../errors";',
+		"",
+		"export const platformWriteFields: Readonly<Record<string, readonly string[]>> = {",
+		...Object.entries(platformWriteFields).map(([path, keys]) => `\t${JSON.stringify(path)}: ${JSON.stringify(keys)},`),
+		"};",
+		"",
 		"export interface PosttuRequestOptions {",
+		"\t/** Receives idempotency metadata separately from a successful payload. */",
+		"\tonReceipt?: (receipt: PosttuReceipt) => void;",
 		"\t/** Additional headers merged with the request headers. */",
 		"\theaders?: Record<string, string>;",
 		"\t/** Optional AbortSignal to cancel the request. */",

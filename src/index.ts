@@ -10,6 +10,8 @@ export {
 export { isPosttuRead } from "./retry";
 export {
 	readPosttuSuccess,
+	readPosttuReceipt,
+	type PosttuReceipt,
 	PosttuApiError,
 	PosttuWebhookVerificationError,
 	type PosttuApiErrorInit,

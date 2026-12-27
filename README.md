@@ -21,6 +21,29 @@ Existing methods still use their original HTTP verbs. SDK 5 adds typed GET alter
 
 On keyed platform writes, pass `{ headers: { "Idempotency-Key": intentId } }` as the request options. Save the key with the intent and use the same credential, operation and payload for recovery. A replay can return the original error. Check `PosttuApiError.code`, `requestId`, `details` and any confirmed IDs before deciding what remains to do. Never issue a new key just to bypass a conflict.
 
+### Acknowledgements and replay metadata
+
+A successful HTTP status alone cannot confirm a platform write. If required acknowledgement fields are missing, the SDK throws a non-retryable `PosttuApiError` with `outcome: "unconfirmed"`. Check the destination before considering another action. Explicitly bodyless endpoints and confirmed OnlyFans posts retain their existing response shapes.
+
+Set `onReceipt` on the client or on one request to observe replay and storage headers separately from the returned payload. The per-request observer takes precedence. The observer runs only when the server supplies receipt metadata on a successful response. Observer failures do not change the result or trigger a retry. On a failed response, inspect `PosttuApiError.receipt`.
+
+```ts
+const result = await posttu.twitter.postsDelete(
+  { channelId, tweetIds: ["101"] },
+  {
+    headers: { "Idempotency-Key": intentId },
+    onReceipt(receipt) {
+      if (receipt.status === "unconfirmed") {
+        console.warn("Receipt storage failed. Verify the returned IDs manually. Do not resubmit.", receipt.requestId);
+      }
+      if (receipt.replayed) console.info("Saved receipt", receipt.originalRequestId);
+    },
+  },
+);
+```
+
+A storage warning can accompany a confirmed provider action. Keep the returned IDs. A replay can include both the current `requestId` and `originalRequestId`. The SDK exposes neither credentials nor the submitted key in receipt metadata.
+
 ## Installation
 
 ```bash

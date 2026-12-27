@@ -1886,8 +1886,14 @@ export type FanslyCreateCommentApiInput = {
 };
 
 export type FanslyCreateCommentResponse = {
-	success: boolean;
-	data: FanslyPost;
+	success: true;
+	data: (FanslyPost | {
+		id: (string | number);
+		[key: string]: unknown;
+	} | {
+		postId: (string | number);
+		[key: string]: unknown;
+	});
 };
 
 export type FanslyCreateListApiInput = {
@@ -1952,8 +1958,14 @@ export type FanslyCreateReplyApiInput = {
 };
 
 export type FanslyCreateReplyResponse = {
-	success: boolean;
-	data: FanslyPost;
+	success: true;
+	data: (FanslyPost | {
+		id: (string | number);
+		[key: string]: unknown;
+	} | {
+		postId: (string | number);
+		[key: string]: unknown;
+	});
 };
 
 export type FanslyCreateTipGoalApiInput = {
@@ -2180,8 +2192,14 @@ export type FanslyEditPostApiInput = {
 };
 
 export type FanslyEditPostResponse = {
-	success: boolean;
-	data: FanslyPost;
+	success: true;
+	data: (FanslyPost | {
+		id: (string | number);
+		[key: string]: unknown;
+	} | {
+		postId: (string | number);
+		[key: string]: unknown;
+	});
 };
 
 export type FanslyFollowersApiInput = {
@@ -2963,7 +2981,7 @@ export type FanslyPost = {
 	replyCount?: number;
 	tipAmount?: number;
 	[key: string]: unknown;
-} | null;
+};
 
 export type FanslyPostIdApiInput = {
 	channelId: string;
@@ -3087,8 +3105,17 @@ export type FanslySendMessageApiInput = {
 };
 
 export type FanslySendMessageResponse = {
-	success: boolean;
-	data: (FanslyMessage & Record<string, unknown> | null);
+	success: true;
+	data: (FanslyMessage | {
+		id: (string | number);
+		[key: string]: unknown;
+	} | {
+		response: {
+			id: (string | number);
+			[key: string]: unknown;
+		};
+		[key: string]: unknown;
+	});
 };
 
 export type FanslyStatPoint = {
