@@ -411,3 +411,7 @@ for (const target of page.data) console.log(target.id, target.publishing.nextAct
 ```
 
 The helper reads the requested destination immediately. It backs off between reads and honors `checkAfter` and `Retry-After`. The default budget is 120 seconds. Pass an `AbortSignal` as `signal` to cancel. Outcomes are `published`, `stopped` for a terminal state or a required action, `unconfirmed` for an uncertain or unreadable result and `timeout` for an expired wait. The last known post is null if the first read never succeeded. Authentication errors still throw. [Track publishing and retries](https://docs.posttu.com/guides/publishing-status).
+
+## Publishing a release
+
+After merging the version and lockfile update, run **Publish verified package** from the GitHub Actions tab on `main`. It installs locked dependencies, checks types, builds and tests the package, then publishes it with npm provenance. Configure the package's npm trusted publisher for this repository and `publish.yml`, or use a scoped `NPM_TOKEN` Actions secret. Never commit registry credentials.
