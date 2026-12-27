@@ -216,8 +216,10 @@ export async function readPosttuSuccess(
 	return payload;
 }
 
-function isReceiptId(value: unknown): boolean {
-	return typeof value === "string" ? value.trim().length > 0 : Number.isSafeInteger(value);
+function isOnlyFansReceiptId(value: unknown): boolean {
+	return typeof value === "string"
+		? /^[A-Za-z0-9_-]{1,128}$/.test(value) && !/^0+$/.test(value)
+		: typeof value === "number" && Number.isSafeInteger(value) && value > 0;
 }
 
 function hasFanslyReceipt(path: string, data: unknown): boolean {
@@ -279,9 +281,9 @@ async function decodeSuccess(response: Response, method: string, endpoint: strin
 			parsed.success !== true ||
 			required.some((field) => !Object.hasOwn(parsed, field)) ||
 			!hasFanslyReceipt(path, parsed.data) ||
-			(required.includes("id") && !isReceiptId(parsed.id)) ||
+			(required.includes("id") && !isOnlyFansReceiptId(parsed.id)) ||
 			(path === "/api/v1/onlyfans/conversations/message/send" &&
-				(!isRecord(parsed.data) || !isReceiptId(parsed.data.id)))
+				(!isRecord(parsed.data) || !isOnlyFansReceiptId(parsed.data.id)))
 		) {
 			throw incompleteResponse(response, method, endpoint);
 		}

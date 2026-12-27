@@ -165,3 +165,16 @@ it("keeps Fansly provider fields opaque only after verifying a receipt", async (
 		}
 	}
 });
+
+it("validates OnlyFans IDs exactly as the server does before confirming delivery or updates", async (): Promise<void> => {
+	for (const op of ["conversations/message/send", "posts/update", "fans/update"]) {
+		const decode = (id: unknown) => readPosttuSuccess(
+			Response.json(op.endsWith("/send") ? { success: true, status: 200, data: { id } } : { success: true, id }),
+			"POST", "/api/v1/onlyfans/" + op,
+		);
+		for (const id of [0, -1, "000", "bad id", "a".repeat(129), 2 ** 53, 0.5])
+			await expect(decode(id)).rejects.toMatchObject({ outcome: "unconfirmed", canRetry: false });
+		for (const id of [1, "10000000000000000001", "a_B-1"])
+			await expect(decode(id)).resolves.toMatchObject({ success: true });
+	}
+});
