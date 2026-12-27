@@ -60,3 +60,5 @@ export type * from "./generated/openapi";
 /** Kept for callers that imported the named input before it became an OpenAPI query parameter. */
 export type OnlyfansGetSubscribersCountInput =
 	import("./generated/openapi").PosttuPaths["GET /api/v1/onlyfans/subscribers/count"]["query"];
+
+export type * from "./legacy";

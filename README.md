@@ -15,6 +15,12 @@ Zero-dependency TypeScript SDK for the **[Posttu API](https://posttu.com)** — 
 
 ---
 
+## Upgrading to SDK 5
+
+Existing methods still use their original HTTP verbs. SDK 5 adds typed GET alternatives and corrects response types, required selectors and optional profile fields. Run TypeScript checks before upgrading. Legacy type exports remain available for existing integrations. Treat authorized OnlyFans, Fansly and RedGIFs data as provider-owned, and check the Posttu success flag before inspecting that data.
+
+On keyed platform writes, pass `{ headers: { "Idempotency-Key": intentId } }` as the request options. Save the key with the intent and use the same credential, operation and payload for recovery. A replay can return the original error. Check `PosttuApiError.code`, `requestId`, `details` and any confirmed IDs before deciding what remains to do. Never issue a new key just to bypass a conflict.
+
 ## Installation
 
 ```bash
@@ -218,6 +224,8 @@ Use the GET method when your server supports it. Existing calls keep sending JSO
 | --- | --- | --- |
 | Bluesky account | `posttu.bluesky.accountMeGet({ channelId })` | `posttu.bluesky.accountMe({ channelId })` |
 | Bluesky posts | `posttu.bluesky.posts({ channelId, limit: 10 })` | `posttu.bluesky.postsList({ channelId, limit: 10 })` |
+| One Bluesky post | `posttu.bluesky.postsItem({ channelId, postId })` | `posttu.bluesky.postsGet({ channelId, postId: [postId] })` |
+| Fanvue subscribers | `posttu.fanvue.subscribersQuery({ channelId })` | `posttu.fanvue.subscribers({ channelId })` |
 
 The existing `posttu.onlyfans.subscribersCount({ channelId })` still uses GET.
 
@@ -370,7 +378,7 @@ Post creation, upload URL requests and direct sends default to zero retries. For
 
 ### Confirm delivery
 
-Use `posts:read` to check each ID after a `posts:write` request. Keep a stable idempotency key per logical submission and supply it as `{ headers: { "Idempotency-Key": key } }` in the second argument of `posts.create`. The SDK avoids automatic create replays by default. On HTTP 502, save the IDs and outcomes in `PosttuApiError.details` and reconcile each one before another write.
+Use `posts:read` to check each ID after a `posts:write` request. Keep a stable idempotency key per logical submission and supply it as `{ headers: { "Idempotency-Key": key } }` in the second argument of `posts.create`. The SDK avoids automatic create replays by default. On HTTP 409, save the IDs and outcomes in `PosttuApiError.details` and reconcile each one before another write.
 
 ```ts
 const result = await posttu.posts.waitForPublish("post_123", { timeoutMs: 120_000 });

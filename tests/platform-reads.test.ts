@@ -84,3 +84,36 @@ it("preserves an opaque OnlyFans post status once v1 confirms success", async ()
 	const client = new Posttu({ apiKey: "test", fetch: async () => Response.json(post) });
 	await expect(client.request("POST", "/api/v1/onlyfans/posts/get", { body: { channelId: "ch", postId: "123" } })).resolves.toEqual(post);
 });
+
+it("keeps existing collection and item POST names when both GET aliases exist", async (): Promise<void> => {
+	const fetchMock = vi.fn<typeof fetch>(async (): Promise<Response> => Response.json({ success: true, data: {} }));
+	const client = new Posttu({ apiKey: "test", fetch: fetchMock });
+	const channelId = "ch";
+	const userUuid = "abc";
+	await client.fanvue.subscribersQuery({ channelId, page: 2 });
+	await client.fanvue.subscribers({ channelId, page: 2 });
+	await client.fanvue.subscribersItem({ channelId, userUuid });
+	await client.fanvue.subscribersGet({ channelId, userUuid });
+	await client.bluesky.postsItem({ channelId, postId: "123" });
+	await client.bluesky.postsGet({ channelId, postId: ["123"] });
+	await client.facebook.postsOverviewGet({ channelId, postId: "123", includeComments: false });
+	const base = "https://posttu.com/api/v1/";
+	expect(fetchMock.mock.calls.map(([url, init]) => [url, init?.method, init?.body])).toEqual([
+		[base + "fanvue/subscribers?channelId=ch&page=2", "GET", undefined],
+		[base + "fanvue/subscribers", "POST", JSON.stringify({ channelId, page: 2 })],
+		[base + "fanvue/subscribers/item?channelId=ch&userUuid=abc", "GET", undefined],
+		[base + "fanvue/subscribers/get", "POST", JSON.stringify({ channelId, userUuid })],
+		[base + "bluesky/posts/item?channelId=ch&postId=123", "GET", undefined],
+		[base + "bluesky/posts/get", "POST", JSON.stringify({ channelId, postId: ["123"] })],
+		[base + "facebook/posts/overview?channelId=ch&postId=123&includeComments=false", "GET", undefined],
+	]);
+});
+
+it("preserves the confirmed OnlyFans update and rejects a transport failure with the same status", async () => {
+ const post = { id:"123",success:true,status:409,code:"UNCONFIRMED",outcome:"unconfirmed",partial:true,warnings:["kept"] };
+ const fetchMock = vi.fn<typeof fetch>().mockResolvedValueOnce(Response.json(post)).mockResolvedValueOnce(Response.json({...post,success:false},{status:409}));
+ const client = new Posttu({apiKey:"test",fetch:fetchMock});
+ const update=()=>client.onlyfans.postsUpdate({channelId:"ch",id:"123",data:{text:"example"}});
+ await expect(update()).resolves.toEqual(post);
+ await expect(update()).rejects.toMatchObject({status:409,code:"UNCONFIRMED",canRetry:false});
+});

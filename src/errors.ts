@@ -177,8 +177,8 @@ export async function readPosttuSuccess(response: Response, method: string, endp
 	if (!isRecord(parsed) && !Array.isArray(parsed)) {
 		throw incompleteResponse(response, method, endpoint);
 	}
-	// The OnlyFans post lookup spreads an opaque record. Its status belongs to the post.
-	const opaquePost = endpoint === "/api/v1/onlyfans/posts/get" && isRecord(parsed) && parsed.success === true;
+	// These OnlyFans operations spread a validated record whose status belongs to the post.
+	const opaquePost = /^\/api\/v1\/onlyfans\/posts\/(?:get|item|update)\/?$/.test(endpoint) && isRecord(parsed) && parsed.success === true;
 	if (!opaquePost && isRecord(parsed) && (parsed.success === false || (typeof parsed.status === "number" && parsed.status >= 400))) {
 		throw decodeError(response, method, endpoint, raw, parsed);
 	}

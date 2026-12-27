@@ -510,7 +510,9 @@ async function main() {
 		const nsName = toCamelCase(rawNs);
 		// Adding a read alias must not rename or change the verb of an existing SDK method.
 		const baseName = toCamelCase(parts.slice(1).join("/"));
-		const methodName = op.method === "GET" && paths[op.path].post ? baseName + "Get" : baseName;
+		// A sibling /get POST already owns the Get suffix (e.g. fanvue.subscribersGet).
+		const suffix = paths[op.path + "/get"]?.post ? "Query" : "Get";
+		const methodName = op.method === "GET" && paths[op.path].post ? baseName + suffix : baseName;
 		if (!namespaces[nsName]) {
 			namespaces[nsName] = [];
 		}
