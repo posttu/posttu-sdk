@@ -456,7 +456,7 @@ export type BlueskyPostView = {
 
 export type BlueskyPostsListResponse = {
 	posts: Array<BlueskyPostSummary>;
-	nextCursor: string | null;
+	nextCursor?: string | null;
 	hasMore: boolean;
 	total: number;
 	raw?: unknown;
@@ -1535,7 +1535,15 @@ export type FanslyAccountListsApiInput = {
 
 export type FanslyAccountListsResponse = {
 	success: boolean;
-	data: Array<FanslyAccountListsResponse> | null;
+	data: Array<FanslyAccountListsResponsePayload> | null;
+};
+
+export type FanslyAccountListsResponsePayload = {
+	id: string;
+	accountId: string;
+	pos?: unknown;
+	type: number;
+	label: string;
 };
 
 export type FanslyAccountMedia = {
@@ -2149,8 +2157,16 @@ export type FanslyFollowersApiInput = {
 
 export type FanslyFollowersResponse = {
 	success: boolean;
-	data: (FanslyFollowersResponse | null);
+	data: FanslyFollowersResponsePayload;
 };
+
+export type FanslyFollowersResponsePayload = {
+	followers: Array<{
+		id: string;
+		followerId: string;
+	}>;
+	aggregationData: Array<FanslyUser>;
+} | null;
 
 export type FanslyGetMessage = {
 	messages: Array<FanslyMessage>;
@@ -2804,6 +2820,17 @@ export type FanslyMessageDeleteApiInput = {
 	messageId: string;
 };
 
+export type FanslyMessageInteraction = {
+	attachments: Array<unknown>;
+	deletedAt: number | null;
+	deliveredAt: number;
+	groupId: string;
+	messageId: string;
+	readAt: number | null;
+	userId: string;
+	validMessage: boolean;
+};
+
 export type FanslyMessageLike = {
 	id: string;
 	messageId: string;
@@ -3264,8 +3291,13 @@ export type FanslyUnmuteResponse = {
 
 export type FanslyUnreadMessagesResponse = {
 	success: boolean;
-	data: (FanslyUnreadMessagesResponse | null);
+	data: FanslyUnreadMessagesResponsePayload;
 };
+
+export type FanslyUnreadMessagesResponsePayload = {
+	messageInteractions: Array<FanslyMessageInteraction>;
+	total: number;
+} | null;
 
 export type FanslyUnvipResponse = {
 	success: boolean;
@@ -3864,8 +3896,44 @@ export type FanvueChatMessageSendResponse = {
 
 export type FanvueChatMessagesBatchResponse = {
 	success: boolean;
-	data: (FanvueChatMessagesBatchResponse | null);
+	data: FanvueChatMessagesBatchResponsePayload;
 };
+
+export type FanvueChatMessagesBatchResponsePayload = {
+	byChat: Record<string, ({
+		messages: Array<{
+			uuid: string;
+			text: string | null;
+			sentAt: string | null;
+			sender: {
+				uuid: string;
+				handle: string;
+			};
+			recipient: {
+				uuid?: string;
+				handle?: string;
+			};
+			hasMedia: boolean | null;
+			mediaType: "image" | "video" | "audio" | "document" | null;
+			mediaUuids: Array<string>;
+			mediaPreviewUuid: string | null;
+			type: "AUTOMATED_CANCELED" | "AUTOMATED_NEW_FOLLOWER" | "AUTOMATED_NEW_PURCHASE" | "AUTOMATED_NEW_SUBSCRIBER" | "AUTOMATED_RE_SUBSCRIBED" | "AUTOMATED_RENEWED" | "AUTOMATED_CHAT_MESSAGE_REPLY" | "AUTOMATED_FIRST_MESSAGE_REPLY" | "CHAT_TEXT_GENERATION" | "CHAT_TEXT_REPLY" | "CHAT_TEXT_REWRITE" | "SINGLE_RECIPIENT" | "TIP" | "VOICE_CALL" | "BROADCAST" | "GHOST_PROMOTION";
+			pricing: {
+				USD: {
+					price: number;
+				};
+			} | null;
+			purchasedAt: string | null;
+			tipSource: "chat" | "post" | "media_link" | null;
+			sentByUserId: string | null;
+			isRead: boolean;
+		}>;
+		hasMore: boolean;
+		oldestMessageUuid: string | null;
+	} | {
+		error: string;
+	})>;
+} | null;
 
 export type FanvueChatMessagesResponse = {
 	success: boolean;
@@ -3930,8 +3998,21 @@ export type FanvueCollectionsRenameResponse = {
 
 export type FanvueCollectionsResponse = {
 	success: boolean;
-	data: (FanvueCollectionsResponse | null);
+	data: FanvueCollectionsResponsePayload;
 };
+
+export type FanvueCollectionsResponsePayload = {
+	data: Array<{
+		uuid: string;
+		label: string;
+		createdAt: string | null;
+	}>;
+	pagination: {
+		page: number;
+		size: number;
+		hasMore: boolean;
+	};
+} | null;
 
 export type FanvueCompleteUploadSessionResponse = {
 	status: "created" | "processing" | "ready" | "error";
@@ -5536,6 +5617,17 @@ export type GetMessageHistory = {
 	cursor?: string | null;
 };
 
+export type GoogleBusinessAccount = {
+	name: string;
+	accountId: string;
+	accountName: string;
+	type?: string;
+	verificationState?: string;
+	vettedState?: string;
+	role?: string;
+	[key: string]: unknown;
+};
+
 export type GoogleBusinessAggregatedMetrics = {
 	totals: Array<GoogleBusinessMetricRecord>;
 	breakdown: Array<GoogleBusinessMetricRecord>;
@@ -5571,8 +5663,13 @@ export type GoogleBusinessDeleteCommentInput = {
 
 export type GoogleBusinessDeleteCommentResponse = {
 	success: boolean;
-	data: (GoogleBusinessDeleteCommentResponse | null);
+	data: GoogleBusinessDeleteCommentResponsePayload;
 };
+
+export type GoogleBusinessDeleteCommentResponsePayload = {
+	success: boolean;
+	[key: string]: unknown;
+} | null;
 
 export type GoogleBusinessDeletePostResult = {
 	status: boolean;
@@ -5633,6 +5730,33 @@ export type GoogleBusinessListMediaInput = {
 	pageSize?: number;
 };
 
+export type GoogleBusinessLocation = {
+	name: string;
+	title: string;
+	storeCode?: string;
+	languageCode?: string;
+	categories?: {
+		primaryCategory?: {
+			name?: string;
+			displayName?: string;
+		};
+		additionalCategories?: Array<{
+			name?: string;
+			displayName?: string;
+		}>;
+	};
+	storefrontAddress?: {
+		regionCode?: string;
+		languageCode?: string;
+		postalCode?: string;
+		administrativeArea?: string;
+		locality?: string;
+		addressLines?: Array<string>;
+	};
+	websiteUri?: string;
+	[key: string]: unknown;
+};
+
 export type GoogleBusinessLocationAnalyticsResponse = {
 	success: boolean;
 	data: GoogleBusinessLocationMetrics;
@@ -5655,13 +5779,25 @@ export type GoogleBusinessLocationMetrics = {
 
 export type GoogleBusinessLocationsResponse = {
 	success: boolean;
-	data: (GoogleBusinessLocationsResponse | null);
+	data: GoogleBusinessLocationsResponsePayload;
 };
+
+export type GoogleBusinessLocationsResponsePayload = {
+	locations?: Array<GoogleBusinessLocation>;
+	nextPageToken?: string;
+	[key: string]: unknown;
+} | null;
 
 export type GoogleBusinessMeResponse = {
 	success: boolean;
-	data: (GoogleBusinessMeResponse | null);
+	data: GoogleBusinessMeResponsePayload;
 };
+
+export type GoogleBusinessMeResponsePayload = {
+	accounts?: Array<GoogleBusinessAccount>;
+	nextPageToken?: string;
+	[key: string]: unknown;
+} | null;
 
 export type GoogleBusinessMediaItem = {
 	name: string;
@@ -6152,8 +6288,37 @@ export type InstagramPostAnalyticsInput = {
 
 export type InstagramPostAnalyticsResponse = {
 	success: boolean;
-	data: (InstagramPostAnalyticsResponse | null);
+	data: InstagramPostAnalyticsResponsePayload;
 };
+
+export type InstagramPostAnalyticsResponsePayload = {
+	data: {
+		data: Array<{
+			name: string;
+			period: string;
+			values: Array<{
+				value: number;
+			}>;
+			title: string;
+			description: string;
+			total_value?: {
+				value: number;
+			};
+		}>;
+		paging?: {
+			previous?: string;
+			next?: string;
+		};
+	};
+	warnings: Array<string>;
+	metadata: {
+		mediaId: string;
+		period: string;
+		totalMetrics: number;
+		availableMetrics: Array<string>;
+		deprecatedMetrics: Array<string>;
+	};
+} | null;
 
 export type InstagramPostCommentCreateResponse = {
 	success: boolean;
@@ -6312,7 +6477,7 @@ export type InstagramUserConversationsResponse = {
 
 export type InstagramUserGetMeResponse = {
 	success: boolean;
-	data: InstagramMeResponse;
+	data: (InstagramMe & Record<string, unknown> | null);
 };
 
 export type InstagramUserMessageSendResponse = {
@@ -6603,8 +6768,19 @@ export type LinkedinPostOverviewInput = {
 
 export type LinkedinPostOverviewResponse = {
 	success: boolean;
-	data: (LinkedinPostOverviewResponse | null);
+	data: LinkedinPostOverviewResponsePayload;
 };
+
+export type LinkedinPostOverviewResponsePayload = {
+	impressionCount?: number;
+	impressionCountAll?: number;
+	clickCount?: number;
+	likeCount?: number;
+	commentCount?: number;
+	shareCount?: number;
+	engagement?: number;
+	[key: string]: unknown;
+} | null;
 
 export type LinkedinPostReshareResponse = {
 	success: boolean;
@@ -6987,16 +7163,16 @@ export type MastodonPoll = {
 	voted?: boolean;
 	own_votes?: Array<number>;
 	emojis?: Array<unknown>;
-} | null;
+};
 
 export type MastodonPollGetResponse = {
-	data: MastodonPoll;
+	data: (MastodonPoll & Record<string, unknown> | null);
 	success: boolean;
 	error?: string;
 };
 
 export type MastodonPollVoteResponse = {
-	data: MastodonPoll;
+	data: (MastodonPoll & Record<string, unknown> | null);
 	success: boolean;
 	error?: string;
 };
@@ -7047,11 +7223,9 @@ export type MastodonPostLikeResponse = {
 };
 
 export type MastodonPostListResponse = {
-	posts: Array<MastodonPostSummary>;
-	nextCursor: string | null;
-	hasMore: boolean;
-	total: number;
-	success: boolean;
+	data: MastodonPostsListResponse;
+	status: 200;
+	success: true;
 };
 
 export type MastodonPostMuteResponse = {
@@ -7074,12 +7248,17 @@ export type MastodonPostReblogResponse = {
 
 export type MastodonPostSummary = {
 	id: string;
-	platform?: string;
-	text?: string;
-	mediaUrls?: Array<unknown>;
-	url?: string | null;
-	timestamp?: string;
-	raw?: unknown;
+	platform: "mastodon";
+	text: string;
+	mediaUrls: Array<string>;
+	url: string | null;
+	createdAt: string;
+	stats: {
+		likes: number;
+		comments: number;
+		shares: number;
+	};
+	raw: MastodonStatus;
 	[key: string]: unknown;
 };
 
@@ -7117,6 +7296,14 @@ export type MastodonPostUpdateResponse = {
 	data: (MastodonStatus & Record<string, unknown> | null);
 	success: boolean;
 	error?: string;
+};
+
+export type MastodonPostsListResponse = {
+	posts: Array<MastodonPostSummary>;
+	nextCursor?: string;
+	hasMore: boolean;
+	total: number;
+	raw: Array<MastodonStatus>;
 };
 
 export type MastodonRelationship = {
@@ -7187,7 +7374,7 @@ export type MastodonStatus = {
 	}>;
 	emojis?: Array<unknown>;
 	card?: unknown;
-	poll: MastodonPoll;
+	poll: (MastodonPoll | null);
 	quote?: (MastodonStatus | null);
 	[key: string]: unknown;
 };
@@ -7277,6 +7464,22 @@ export type MediaFinalizeResponse = {
 	missingIds?: Array<string>;
 	data: Array<MediaFinalizeItem>;
 	error?: string;
+};
+
+export type MediaLibraryPage = {
+	success: true;
+	data: Array<{
+		id: string;
+		filename: string;
+		mime: string | null;
+		bytes: number;
+		fileType: "image" | "video" | "audio" | "document" | "archive" | "other";
+		status: "LIVE";
+		altText: string | null;
+		isNsfw: boolean;
+		createdAt: string;
+	}>;
+	nextCursor: string | null;
 };
 
 export type MediaProbeStats = {
@@ -7718,10 +7921,6 @@ export type OnlyfansGetChat = {
 	hasMore: boolean;
 } | null;
 
-export type OnlyfansGetSubscribersCountInput = {
-	channelId: string;
-};
-
 export type OnlyfansGetUserInboxInput = {
 	channelId: string;
 };
@@ -7901,8 +8100,25 @@ export type OnlyfansPostMedia = {
 };
 
 export type OnlyfansPostResponse = {
-	success: boolean;
-	data: OnlyfansPost;
+	responseType?: string;
+	id: (number | string);
+	postedAt?: string;
+	postedAtPrecise?: string;
+	author?: OnlyfansPostAuthor;
+	text?: string;
+	rawText?: string;
+	favoritesCount?: number;
+	mediaCount?: number;
+	isMediaReady?: boolean;
+	isOpened?: boolean;
+	hasUrl?: boolean;
+	cantCommentReason?: string;
+	mentionedUsers?: Array<OnlyfansPostAuthor>;
+	linkedUsers?: Array<OnlyfansPostAuthor>;
+	media?: Array<OnlyfansPostMedia>;
+	canViewMedia?: boolean;
+	success: true;
+	[key: string]: unknown;
 };
 
 export type OnlyfansPostSource = {
@@ -8943,6 +9159,33 @@ export type PinterestUserGetPinsResponse = {
 	data: PinterestListPinsResponse;
 };
 
+export type PlatformError = {
+	error: string;
+	success?: false;
+	code?: string;
+	requestId?: string;
+	requiredScope?: string;
+	details?: Record<string, unknown>;
+	required?: number;
+	remaining?: number;
+	retryAfter?: number;
+	retryable?: boolean;
+	partial?: boolean;
+	messageIds?: Array<(string | number)>;
+	outcome?: "partial_write" | "unconfirmed";
+	outcomes?: Array<{
+		index: number;
+		success: boolean;
+		code?: string;
+		localSuccess?: boolean;
+	}>;
+	issues?: Array<{
+		path: Array<(string | number)>;
+		code: string;
+	}>;
+	[key: string]: unknown;
+};
+
 export type PlatformProfileOverview = {
 	platform: string;
 	externalSenderId: string;
@@ -9037,6 +9280,16 @@ export type PostDeleteResponse = {
 		success: boolean;
 	};
 	success: boolean;
+	outcomes?: Array<{
+		id: string;
+		platform: string;
+		channelId: string;
+		locationId?: string;
+		outcome: "complete" | "rejected" | "unconfirmed" | "not_attempted";
+		code?: string;
+	}>;
+	partial?: true;
+	retryable?: false;
 	error?: string;
 	message?: string;
 };
@@ -9795,11 +10048,7 @@ export type RedditUserAccount = {
 
 export type RedditUserGetMeResponse = {
 	success: boolean;
-	data: {
-		message: string;
-		status: number;
-		data: RedditMe;
-	} | null;
+	data: RedditMe;
 };
 
 export type RedditUserGetResponse = {
@@ -10093,6 +10342,7 @@ export type RedgifsVerificationRequired = (RedgifsError & {
 });
 
 export type RejectPost = {
+	requestChanges?: boolean;
 	postIds: Array<string>;
 	reason?: string;
 	clientTxId?: string;
@@ -10295,7 +10545,17 @@ export type SnapchatPostOverviewResponse = {
 
 export type SnapchatPostResponse = {
 	success: boolean;
-	data: Record<string, unknown> | null;
+	data: {
+		partial?: true;
+		posts: Array<{
+			postId: string;
+			type: "story" | "spotlight" | "saved_story";
+			media?: Record<string, unknown>;
+			stats?: Record<string, unknown>;
+			code?: string;
+			skipped?: true;
+		}>;
+	} | null;
 };
 
 export type SnapchatProfileLogoUrls = {
@@ -10344,8 +10604,18 @@ export type SnapchatPublicProfile = {
 
 export type SnapchatSavedStoriesResponse = {
 	success: boolean;
-	data: (SnapchatSavedStoriesResponse | null);
+	data: SnapchatSavedStoriesResponsePayload;
 };
+
+export type SnapchatSavedStoriesResponsePayload = {
+	request_id?: string;
+	request_status?: "SUCCESS" | "ERROR" | "PARTIAL";
+	paging?: SnapchatPaging;
+	saved_stories?: Array<(SnapchatSubRequestResult & {
+		saved_story?: SnapchatStory;
+	})>;
+	[key: string]: unknown;
+} | null;
 
 export type SnapchatSavedStorySnapsResponse = {
 	success: boolean;
@@ -10453,7 +10723,29 @@ export type SnapchatStatsResponse = {
 
 export type SnapchatStoriesResponse = {
 	success: boolean;
-	data: (SnapchatStoriesResponse | null);
+	data: SnapchatStoriesResponsePayload;
+};
+
+export type SnapchatStoriesResponsePayload = {
+	request_id?: string;
+	request_status?: "SUCCESS" | "ERROR" | "PARTIAL";
+	paging?: SnapchatPaging;
+	stories?: Array<(SnapchatSubRequestResult & {
+		story?: SnapchatStory;
+	})>;
+	[key: string]: unknown;
+} | null;
+
+export type SnapchatStory = {
+	id?: string;
+	profile_id?: string;
+	thumbnail_url?: string;
+	created_at?: string;
+	ended_at?: string;
+	type?: "PUBLIC_STORY" | "SAVED_STORY";
+	title?: string;
+	updated_at?: string;
+	[key: string]: unknown;
 };
 
 export type SnapchatStorySnapsResponse = {
@@ -10667,6 +10959,17 @@ export type ThreadsListRepostsInput = {
 	limit?: number;
 };
 
+export type ThreadsLocation = {
+	id: number;
+	name: string;
+	address: string;
+	city: string;
+	country: string;
+	latitude: number;
+	longitude: number;
+	postal_code: string;
+};
+
 export type ThreadsLocationSearchInput = {
 	channelId: string;
 	query?: string;
@@ -10677,8 +10980,13 @@ export type ThreadsLocationSearchInput = {
 
 export type ThreadsLocationSearchResponse = {
 	success: boolean;
-	data: (ThreadsLocationSearchResponse | null);
+	data: ThreadsLocationSearchResponsePayload;
 };
+
+export type ThreadsLocationSearchResponsePayload = {
+	data: Array<ThreadsLocation> | null;
+	success: boolean;
+} | null;
 
 export type ThreadsMeResponse = {
 	success: boolean;
@@ -10854,17 +11162,17 @@ export type TiktokBaseInput = {
 export type TiktokBusinessVideo = {
 	item_id: string;
 	media_type?: "VIDEO" | "PHOTO";
-	cover_image_url?: string;
+	thumbnail_url?: string;
 	share_url?: string;
-	video_title?: string;
-	video_description?: string;
-	create_time?: number;
-	duration?: number;
-	height?: number;
-	width?: number;
-	like_count?: number;
-	comment_count?: number;
-	view_count?: number;
+	embed_url?: string;
+	caption?: string;
+	create_time?: string;
+	video_duration?: number;
+	likes?: number;
+	comments?: number;
+	shares?: number;
+	favorites?: number;
+	video_views?: number;
 	[key: string]: unknown;
 };
 
@@ -10896,6 +11204,17 @@ export type TiktokCreateCommentInput = {
 
 export type TiktokCreateCommentResponse = {
 	success: boolean;
+	data: {
+		comment_id: string;
+		parent_comment_id?: string;
+		video_id?: string;
+		create_time?: string;
+		text?: string;
+		unique_identifier?: string;
+		user_id?: string;
+		image_url?: string;
+		[key: string]: unknown;
+	};
 };
 
 export type TiktokDeleteCommentInput = {
@@ -11194,20 +11513,27 @@ export type TiktokMusicVideosResponse = {
 };
 
 export type TiktokPostListResponse = {
-	posts: Array<{
-		id: string;
-		platform: "tiktok";
-		text?: string;
-		mediaUrls: Array<unknown>;
-		url: string;
-		createdAt: number;
-		raw?: unknown;
-	}>;
-	nextCursor: string;
-	hasMore: boolean;
+	data: TiktokPostsListResponse;
+	status: 200;
+	success: true;
+};
+
+export type TiktokPostSummary = {
+	id: string;
+	platform: "tiktok";
+	text?: string;
+	mediaUrls: Array<string>;
+	url?: string;
+	createdAt?: string;
+	raw: TiktokBusinessVideo;
+};
+
+export type TiktokPostsListResponse = {
+	posts: Array<TiktokPostSummary>;
+	nextCursor?: number;
+	hasMore?: boolean;
 	total: number;
-	raw: Array<unknown>;
-	success: boolean;
+	raw: Array<TiktokBusinessVideo>;
 };
 
 export type TiktokProfile = {
@@ -11313,7 +11639,11 @@ export type TwitterDeletePostsInput = {
 
 export type TwitterDeletePostsResponse = {
 	success: boolean;
-	data: number | null;
+	data: Array<{
+		status: 200;
+		data: string;
+		message: string;
+	}> | null;
 };
 
 export type TwitterDmConversationsResponse = {
@@ -11395,9 +11725,8 @@ export type TwitterListPostsInput = {
 export type TwitterMeResponse = {
 	success: boolean;
 	data: {
-		message: string;
-		status: number;
 		data: TwitterUser;
+		[key: string]: unknown;
 	} | null;
 };
 
@@ -11416,16 +11745,40 @@ export type TwitterPaginationInput = {
 
 export type TwitterPostListResponse = {
 	success: boolean;
-	data: TwitterTimelineResponse;
+	data: {
+		posts: Array<{
+			id: string;
+			platform: "twitter";
+			text?: string;
+			mediaUrls: Array<string>;
+			url: string;
+			createdAt?: string;
+			thumbnailUrl?: string;
+			raw: TwitterTweet;
+		}>;
+		nextCursor?: string;
+		hasMore: boolean;
+		total: number;
+		raw: {
+			data: Array<TwitterTweet>;
+			includes?: {
+				media?: Array<Record<string, unknown>>;
+				polls?: Array<Record<string, unknown>>;
+				users?: Array<TwitterUser>;
+				tweets?: Array<TwitterTweet>;
+			};
+		};
+	} | null;
 };
 
 export type TwitterPostResponse = {
-	success: boolean;
-	data: {
-		message: string;
-		status: number;
-		data: Array<TwitterTweetWithIncludes>;
-	} | null;
+	success: true;
+	data: Array<TwitterTweetWithIncludes>;
+	partial?: true;
+	warnings?: Array<{
+		index?: number;
+		code: string;
+	}>;
 };
 
 export type TwitterRepostResponse = {
@@ -12030,9 +12383,9 @@ export type YoutubePostSummary = {
 
 export type YoutubePostsListResponse = {
 	posts: Array<YoutubePostSummary>;
-	nextCursor: string | null;
+	nextCursor?: string | null;
 	hasMore: boolean;
-	total: number;
+	total?: number;
 	raw: Array<unknown>;
 } | null;
 
@@ -13340,6 +13693,16 @@ export interface PosttuPaths {
 	"POST /api/media/upload": {
 		body: UploadMedia;
 		response: UploadMediaResponse;
+	};
+	"GET /api/media": {
+		query?: {
+			search?: string;
+			fileType?: "image" | "video" | "audio" | "document" | "archive" | "other";
+			folder?: string;
+			limit?: number;
+			cursor?: string;
+		};
+		response: MediaLibraryPage;
 	};
 	"GET /api/media/{id}/status": {
 		params: {
@@ -14909,6 +15272,12 @@ export interface PosttuPaths {
 		};
 		response: linkmeScrapeResponse;
 	};
+	"GET /api/v1/mastodon/account/me": {
+		query: {
+			channelId: string;
+		};
+		response: MastodonUserGetMeResponse;
+	};
 	"POST /api/v1/mastodon/account/me": {
 		body: {
 			channelId: string;
@@ -15011,6 +15380,14 @@ export interface PosttuPaths {
 			postIds: Array<string>;
 		};
 		response: MastodonPostGetResponse;
+	};
+	"GET /api/v1/mastodon/posts": {
+		query: {
+			channelId: string;
+			limit?: number;
+			cursor?: string;
+		};
+		response: MastodonPostListResponse;
 	};
 	"POST /api/v1/mastodon/posts/list": {
 		body: {
@@ -15209,6 +15586,12 @@ export interface PosttuPaths {
 		};
 		response: MastodonMediaUpdateResponse;
 	};
+	"GET /api/v1/linkedin/account/me": {
+		query: {
+			channelId: string;
+		};
+		response: LinkedinUserGetMeResponse;
+	};
 	"POST /api/v1/linkedin/account/me": {
 		body: LinkedinGetMeInput;
 		response: LinkedinUserGetMeResponse;
@@ -15220,6 +15603,14 @@ export interface PosttuPaths {
 	"POST /api/v1/linkedin/posts/get": {
 		body: LinkedinGetPostsInput;
 		response: LinkedinPostGetResponse;
+	};
+	"GET /api/v1/linkedin/posts": {
+		query: {
+			channelId: string;
+			limit?: number;
+			cursor?: string;
+		};
+		response: LinkedinPostListResponse;
 	};
 	"POST /api/v1/linkedin/posts/list": {
 		body: LinkedinListPostsInput;
@@ -15285,6 +15676,12 @@ export interface PosttuPaths {
 		body: LinkedinOrganizationRoleRequestInput;
 		response: LinkedinOrganizationRoleRequestResponse;
 	};
+	"GET /api/v1/instagram/account/me": {
+		query: {
+			channelId: string;
+		};
+		response: InstagramUserGetMeResponse;
+	};
 	"POST /api/v1/instagram/account/me": {
 		body: InstagramBaseInput;
 		response: InstagramUserGetMeResponse;
@@ -15320,6 +15717,14 @@ export interface PosttuPaths {
 	"POST /api/v1/instagram/posts/get": {
 		body: InstagramGetPostInput;
 		response: InstagramPostGetResponse;
+	};
+	"GET /api/v1/instagram/posts": {
+		query: {
+			channelId: string;
+			limit?: number;
+			cursor?: string;
+		};
+		response: InstagramPostListResponse;
 	};
 	"POST /api/v1/instagram/posts/list": {
 		body: InstagramListPostsInput;
@@ -15361,6 +15766,12 @@ export interface PosttuPaths {
 		body: InstagramGetPostMetricsInput;
 		response: InstagramPostMetricsGetResponse;
 	};
+	"GET /api/v1/bluesky/account/me": {
+		query: {
+			channelId: string;
+		};
+		response: BlueskyAuthUserGetMeResponse;
+	};
 	"POST /api/v1/bluesky/account/me": {
 		body: BlueskyBaseInput;
 		response: BlueskyAuthUserGetMeResponse;
@@ -15400,6 +15811,14 @@ export interface PosttuPaths {
 	"POST /api/v1/bluesky/posts/get": {
 		body: BlueskyGetPostsInput;
 		response: BlueskyPostGetResponse;
+	};
+	"GET /api/v1/bluesky/posts": {
+		query: {
+			channelId: string;
+			limit?: number;
+			cursor?: string;
+		};
+		response: BlueskyPostListResponse;
 	};
 	"POST /api/v1/bluesky/posts/list": {
 		body: BlueskyListPostsInput;
@@ -15452,6 +15871,12 @@ export interface PosttuPaths {
 	"POST /api/v1/bluesky/conversations/messages": {
 		body: BlueskyConversationMessagesInput;
 		response: BlueskyConversationMessagesResponse;
+	};
+	"GET /api/v1/facebook/account/me": {
+		query: {
+			channelId: string;
+		};
+		response: FacebookUserGetMeResponse;
 	};
 	"POST /api/v1/facebook/account/me": {
 		body: FacebookGetMeInput;
@@ -15513,6 +15938,14 @@ export interface PosttuPaths {
 		body: FacebookGetPostInput;
 		response: FacebookPostGetResponse;
 	};
+	"GET /api/v1/facebook/posts": {
+		query: {
+			channelId: string;
+			limit?: number;
+			cursor?: string;
+		};
+		response: FacebookPostListResponse;
+	};
 	"POST /api/v1/facebook/posts/list": {
 		body: FacebookListPostsInput;
 		response: FacebookPostListResponse;
@@ -15540,6 +15973,12 @@ export interface PosttuPaths {
 	"POST /api/v1/facebook/posts/comments/hide": {
 		body: FacebookCommentActionInput;
 		response: FacebookPostCommentHideResponse;
+	};
+	"GET /api/v1/fanvue/account/me": {
+		query: {
+			channelId: string;
+		};
+		response: FanvueMeResponse;
 	};
 	"POST /api/v1/fanvue/account/me": {
 		body: FanvueApiBaseInput;
@@ -15624,6 +16063,14 @@ export interface PosttuPaths {
 	"POST /api/v1/fanvue/posts/comments/delete": {
 		body: FanvueDeleteCommentApiInput;
 		response: FanvuePostCommentDeleteResponse;
+	};
+	"GET /api/v1/fanvue/posts": {
+		query: {
+			channelId: string;
+			page?: number;
+			size?: number;
+		};
+		response: FanvuePostListResponse;
 	};
 	"POST /api/v1/fanvue/posts/list": {
 		body: FanvueListPostsApiInput;
@@ -15953,6 +16400,12 @@ export interface PosttuPaths {
 		body: FanvueUuidApiInput;
 		response: FanvueCollectionsDeleteResponse;
 	};
+	"GET /api/v1/fansly/account/me": {
+		query: {
+			channelId: string;
+		};
+		response: FanslyMeResponse;
+	};
 	"POST /api/v1/fansly/account/me": {
 		body: FanslyApiBaseInput;
 		response: FanslyMeResponse;
@@ -16000,6 +16453,14 @@ export interface PosttuPaths {
 	"POST /api/v1/fansly/posts/delete": {
 		body: FanslyDeletePostApiInput;
 		response: FanslyDeletePostResponse;
+	};
+	"GET /api/v1/fansly/posts": {
+		query: {
+			channelId: string;
+			limit?: number;
+			cursor?: string;
+		};
+		response: FanslyListPostsResponse;
 	};
 	"POST /api/v1/fansly/posts/list": {
 		body: FanslyListPostsApiInput;
@@ -16281,13 +16742,49 @@ export interface PosttuPaths {
 		body: FanslySearchUsersAccountApiInput;
 		response: FanslySearchUsersAccountResponse;
 	};
+	"GET /api/v1/onlyfans/account/me": {
+		query: {
+			channelId: string;
+		};
+		response: OnlyfansMeResponse;
+	};
 	"POST /api/v1/onlyfans/account/me": {
 		body: OnlyfansBaseInput;
 		response: OnlyfansMeResponse;
 	};
 	"GET /api/v1/onlyfans/subscribers/count": {
-		query: OnlyfansGetSubscribersCountInput;
+		query: {
+			channelId: string;
+		};
 		response: OnlyfansSubscribersCountResponse;
+	};
+	"GET /api/v1/onlyfans/posts": {
+		query: {
+			channelId: string;
+			limit?: number;
+			beforePublishTime?: string;
+		};
+		response: {
+			success: boolean;
+			data: {
+				list: Array<{
+					id: number;
+					rawText?: string;
+					text?: string;
+					postedAt?: string;
+					mediaCount?: number;
+					favoritesCount?: number;
+					tipsAmount?: string;
+					[key: string]: unknown;
+				}>;
+				headMarker?: string;
+				tailMarker?: string;
+				hasMore?: boolean;
+				syncInProcess?: boolean;
+				counters?: Record<string, unknown>;
+				[key: string]: unknown;
+			};
+		};
 	};
 	"POST /api/v1/onlyfans/posts/list": {
 		body: {
@@ -16598,6 +17095,12 @@ export interface PosttuPaths {
 		});
 		response: OnlyfansSubscriptionsListResponse;
 	};
+	"GET /api/v1/twitter/account/me": {
+		query: {
+			channelId: string;
+		};
+		response: TwitterMeResponse;
+	};
 	"POST /api/v1/twitter/account/me": {
 		body: TwitterBaseInput;
 		response: TwitterMeResponse;
@@ -16625,6 +17128,14 @@ export interface PosttuPaths {
 	"POST /api/v1/twitter/posts/get": {
 		body: TwitterGetPostsInput;
 		response: TwitterPostResponse;
+	};
+	"GET /api/v1/twitter/posts": {
+		query: {
+			channelId: string;
+			limit?: number;
+			cursor?: string;
+		};
+		response: TwitterPostListResponse;
 	};
 	"POST /api/v1/twitter/posts/list": {
 		body: TwitterListPostsInput;
@@ -16678,9 +17189,23 @@ export interface PosttuPaths {
 		body: TiktokMusicTrendingInput;
 		response: TiktokMusicTrendingResponse;
 	};
+	"GET /api/v1/tiktok/account/me": {
+		query: {
+			channelId: string;
+		};
+		response: TiktokMeResponse;
+	};
 	"POST /api/v1/tiktok/account/me": {
 		body: TiktokBaseInput;
 		response: TiktokMeResponse;
+	};
+	"GET /api/v1/tiktok/posts": {
+		query: {
+			channelId: string;
+			limit?: number;
+			cursor?: string;
+		};
+		response: TiktokPostListResponse;
 	};
 	"POST /api/v1/tiktok/posts/list": {
 		body: TiktokListPostsInput;
@@ -16730,6 +17255,12 @@ export interface PosttuPaths {
 		body: TiktokHashtagValidInput;
 		response: TiktokValidHashtagsResponse;
 	};
+	"GET /api/v1/threads/account/me": {
+		query: {
+			channelId: string;
+		};
+		response: ThreadsMeResponse;
+	};
 	"POST /api/v1/threads/account/me": {
 		body: ThreadsBaseInput;
 		response: ThreadsMeResponse;
@@ -16745,6 +17276,14 @@ export interface PosttuPaths {
 	"POST /api/v1/threads/posts/get": {
 		body: ThreadsGetPostsInput;
 		response: ThreadsPostsResponse;
+	};
+	"GET /api/v1/threads/posts": {
+		query: {
+			channelId: string;
+			limit?: number;
+			cursor?: string;
+		};
+		response: ThreadsPostListResponse;
 	};
 	"POST /api/v1/threads/posts/list": {
 		body: ThreadsListPostsInput;
@@ -16798,6 +17337,12 @@ export interface PosttuPaths {
 		body: ThreadsSearchInput;
 		response: ThreadsSearchResponse;
 	};
+	"GET /api/v1/youtube/account/me": {
+		query: {
+			channelId: string;
+		};
+		response: YoutubeMeResponse;
+	};
 	"POST /api/v1/youtube/account/me": {
 		body: YoutubeBaseInput;
 		response: YoutubeMeResponse;
@@ -16805,6 +17350,14 @@ export interface PosttuPaths {
 	"POST /api/v1/youtube/posts/get": {
 		body: YoutubeGetPostInput;
 		response: YoutubePostResponse;
+	};
+	"GET /api/v1/youtube/posts": {
+		query: {
+			channelId: string;
+			limit?: number;
+			cursor?: string;
+		};
+		response: YoutubePostListResponse;
 	};
 	"POST /api/v1/youtube/posts/list": {
 		body: YoutubeListPostsInput;
@@ -16829,6 +17382,12 @@ export interface PosttuPaths {
 	"POST /api/v1/youtube/media/upload": {
 		body: YoutubeUploadMediaInput;
 		response: YoutubeUploadMediaResponse;
+	};
+	"GET /api/v1/pinterest/account/me": {
+		query: {
+			channelId: string;
+		};
+		response: PinterestUserGetMeResponse;
 	};
 	"POST /api/v1/pinterest/account/me": {
 		body: PinterestBaseInput;
@@ -16878,6 +17437,14 @@ export interface PosttuPaths {
 		body: PinterestListBoardSectionPinsInput;
 		response: PinterestUserBoardSectionPinsResponse;
 	};
+	"GET /api/v1/pinterest/posts": {
+		query: {
+			channelId: string;
+			limit?: number;
+			cursor?: string;
+		};
+		response: PinterestPostListResponse;
+	};
 	"POST /api/v1/pinterest/posts/list": {
 		body: PinterestListPostsInput;
 		response: PinterestPostListResponse;
@@ -16918,6 +17485,12 @@ export interface PosttuPaths {
 		body: PinterestGetUserPinsInput;
 		response: PinterestUserGetPinsResponse;
 	};
+	"GET /api/v1/reddit/account/me": {
+		query: {
+			channelId: string;
+		};
+		response: RedditUserGetMeResponse;
+	};
 	"POST /api/v1/reddit/account/me": {
 		body: RedditBaseInput;
 		response: RedditUserGetMeResponse;
@@ -16949,6 +17522,14 @@ export interface PosttuPaths {
 	"POST /api/v1/reddit/posts/get": {
 		body: RedditGetPostInput;
 		response: RedditPostGetResponse;
+	};
+	"GET /api/v1/reddit/posts": {
+		query: {
+			channelId: string;
+			limit?: number;
+			cursor?: string;
+		};
+		response: RedditPostListResponse;
 	};
 	"POST /api/v1/reddit/posts/list": {
 		body: RedditListPostsInput;
@@ -16998,6 +17579,12 @@ export interface PosttuPaths {
 		body: ProfileOverviewInput;
 		response: ProfileOverviewResponse;
 	};
+	"GET /api/v1/redgifs/account/me": {
+		query: {
+			channelId: string;
+		};
+		response: RedgifsMeResponse;
+	};
 	"POST /api/v1/redgifs/account/me": {
 		body: RedgifsBaseInput;
 		response: RedgifsMeResponse;
@@ -17009,6 +17596,16 @@ export interface PosttuPaths {
 	"POST /api/v1/redgifs/posts/get": {
 		body: RedgifsGetPostInput;
 		response: RedgifsPostResponse;
+	};
+	"GET /api/v1/redgifs/posts": {
+		query: {
+			channelId: string;
+			limit?: number;
+			cursor?: string;
+			type?: "g" | "i";
+			order?: "new" | "old" | "recent" | "best" | "trending" | "oldest";
+		};
+		response: RedgifsPostListResponse;
 	};
 	"POST /api/v1/redgifs/posts/list": {
 		body: RedgifsListPostsInput;
@@ -17045,6 +17642,12 @@ export interface PosttuPaths {
 	"POST /api/v1/redgifs/analytics": {
 		body: RedgifsBaseInput;
 		response: RedgifsAnalyticsResponse;
+	};
+	"GET /api/v1/snapchat/account/me": {
+		query: {
+			channelId: string;
+		};
+		response: SnapchatMeResponse;
 	};
 	"POST /api/v1/snapchat/account/me": {
 		body: SnapchatGetMeInput;
@@ -17101,6 +17704,12 @@ export interface PosttuPaths {
 	"POST /api/v1/snapchat/analytics/stats": {
 		body: SnapchatGetAnalyticsStatsInput;
 		response: SnapchatAnalyticsStatsResponse;
+	};
+	"GET /api/v1/google-business/account/me": {
+		query: {
+			channelId: string;
+		};
+		response: GoogleBusinessMeResponse;
 	};
 	"POST /api/v1/google-business/account/me": {
 		body: GoogleBusinessBaseInput;

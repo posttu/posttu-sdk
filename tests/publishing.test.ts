@@ -69,6 +69,17 @@ describe("posts.waitForPublish", () => {
 		expect(fetch).toHaveBeenCalledTimes(2);
 	});
 
+	it("stops polling when the server explicitly forbids retrying a transient error", async (): Promise<void> => {
+		const fetch = vi.fn<typeof globalThis.fetch>().mockResolvedValueOnce(Response.json({
+			error: "Daily limit reached", code: "DAILY_LIMIT_EXCEEDED", retryable: false,
+		}, { status: 429 }));
+		const client = new Posttu({ apiKey: "test", fetch });
+		await expect(client.posts.waitForPublish("target")).rejects.toMatchObject({
+			code: "DAILY_LIMIT_EXCEEDED", retryable: false,
+		});
+		expect(fetch).toHaveBeenCalledTimes(1);
+	});
+
 	it.each(["handed_off", "awaiting_approval", "failed", "draft"])("stops on %s", async (phase) => {
 		const client = new Posttu({ apiKey:"test", fetch: async () => detail(phase, {nextAction:"review"}) });
 		expect((await client.posts.waitForPublish("target")).outcome).toBe("stopped");

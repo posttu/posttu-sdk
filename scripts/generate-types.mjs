@@ -48,9 +48,10 @@ const CORE_OPERATION_MAP = {
 	"POST /api/v1/calendar": { ns: "calendar", method: "list" },
 
 	// media
+	"GET /api/media": { ns: "media", method: "list" },
 	"POST /api/media/upload": { ns: "media", method: "upload" },
-"GET /api/media/{id}/status": { ns: "media", method: "status" },
-"POST /api/v1/media/finalize": { ns: "media", method: "finalize" },
+	"GET /api/media/{id}/status": { ns: "media", method: "status" },
+	"POST /api/v1/media/finalize": { ns: "media", method: "finalize" },
 
 	// tags
 	"GET /api/v1/tags": { ns: "tags", method: "list" },
@@ -390,7 +391,7 @@ async function main() {
 
 			const rawBodySchema = op.requestBody?.content?.["application/json"]?.schema;
 
-			// Handle GET endpoints that specify their query schema in requestBody (e.g. GET /api/v1/onlyfans/subscribers/count)
+			// Keep compatibility with older specs that put GET query fields in requestBody.
 			let queryType = null;
 			let queryRequired = false;
 			let bodyType = null;
@@ -507,7 +508,9 @@ async function main() {
 		}
 
 		const nsName = toCamelCase(rawNs);
-		const methodName = toCamelCase(parts.slice(1).join("/"));
+		// Adding a read alias must not rename or change the verb of an existing SDK method.
+		const baseName = toCamelCase(parts.slice(1).join("/"));
+		const methodName = op.method === "GET" && paths[op.path].post ? baseName + "Get" : baseName;
 		if (!namespaces[nsName]) {
 			namespaces[nsName] = [];
 		}
@@ -594,7 +597,7 @@ async function main() {
 		"\tsignal?: AbortSignal;",
 		"\t/** Per-request timeout override in milliseconds. */",
 		"\ttimeoutMs?: number;",
-		"\t/** Per-request maximum retry count override. */",
+		"\t/** Per-request retry limit. A positive override opts writes into replay. Use only for idempotent operations. */",
 		"\tmaxRetries?: number;",
 		"}",
 		"",

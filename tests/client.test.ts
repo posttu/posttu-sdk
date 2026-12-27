@@ -350,6 +350,72 @@ describe("Posttu client", () => {
 		expect(mockFetch).toHaveBeenCalledTimes(1);
 	});
 
+	it("does not replay platform writes after a gateway error or a lost response", async (): Promise<void> => {
+		const lostResponse = new TypeError("Connection lost");
+		const mockFetch = vi.fn<typeof fetch>()
+			.mockResolvedValueOnce(createJsonResponse({ msg: "Gateway error" }, { status: 502 }))
+			.mockRejectedValueOnce(lostResponse);
+		const client = new Posttu({ apiKey: "pt_test", fetch: mockFetch, maxRetries: 2 });
+		const body = { channelId: "ch_1", tweetIds: ["101", "102"] };
+		await expect(client.twitter.postsDelete(body)).rejects.toMatchObject({ status: 502, message: "Gateway error" });
+		expect(mockFetch).toHaveBeenCalledTimes(1);
+		await expect(client.request("POST", "/api/v1/twitter/posts/delete", { body })).rejects.toBe(lostResponse);
+		expect(mockFetch).toHaveBeenCalledTimes(2);
+	});
+
+	it("keeps gateway status and request ID without echoing HTML", async (): Promise<void> => {
+		const mockFetch = vi.fn<typeof fetch>().mockResolvedValueOnce(new Response("<html>Proxy diagnostics</html>", {
+			status: 502,
+			statusText: "Bad Gateway",
+			headers: { "content-type": "text/html", "x-request-id": "req_gateway" },
+		}));
+		const client = new Posttu({ apiKey: "pt_test", fetch: mockFetch });
+		await expect(client.twitter.postsDelete({ channelId: "ch_1", tweetIds: "101" })).rejects.toMatchObject({
+			message: "Posttu API error (502 Bad Gateway)", status: 502, requestId: "req_gateway",
+		});
+	});
+
+	it("keeps partial receipts alongside structured details even with an explicit retry budget", async (): Promise<void> => {
+		const details = { action: "check_status", items: [{ id: "102", outcome: "unconfirmed" }] };
+		const mockFetch = vi.fn<typeof fetch>().mockResolvedValueOnce(createJsonResponse({
+			error: "One post was deleted",
+			code: "PARTIAL_WRITE",
+			outcome: "partial_write",
+			requestId: "req_body",
+			partial: true,
+			retryable: false,
+			data: ["101"],
+			details,
+		}, { status: 502 }));
+		const client = new Posttu({ apiKey: "pt_test", fetch: mockFetch });
+		await expect(client.twitter.postsDelete({ channelId: "ch_1", tweetIds: ["101", "102"] }, { maxRetries: 2 }))
+			.rejects.toMatchObject({
+				code: "PARTIAL_WRITE",
+				outcome: "partial_write",
+				requestId: "req_body",
+				partial: true,
+				retryable: false,
+				details: { ...details, data: ["101"] },
+			});
+		expect(mockFetch).toHaveBeenCalledTimes(1);
+	});
+
+	it.each([
+		{ retryable: false },
+		{ partial: true },
+		{ outcome: "unconfirmed" },
+		{ details: { retryable: false } },
+	])("honors a retry veto on a transient read error %j", async (fields): Promise<void> => {
+		const mockFetch = vi.fn<typeof fetch>(async () => createJsonResponse({
+			error: "Requires review", retryAfterSeconds: 0.125, ...fields,
+		}, { status: 503, headers: { "retry-after": "0.01", "x-request-id": "req_header" } }));
+		const client = new Posttu({ apiKey: "pt_test", fetch: mockFetch });
+		await expect(client.listening.listKeywords()).rejects.toMatchObject({
+			canRetry: false, retryAfterMs: 125, requestId: "req_header",
+		});
+		expect(mockFetch).toHaveBeenCalledTimes(1);
+	});
+
 	it("retries 429 honoring Retry-After and succeeds when subsequent attempt returns 200", async () => {
 		let attempts = 0;
 		const mockFetch = vi.fn<typeof fetch>(async () => {
@@ -414,4 +480,49 @@ it("uses the broadcast job scope and does not retry ambiguous broadcast actions"
  expect(request).toHaveBeenCalledTimes(1);
  expect(request.mock.calls[0]?.[0]).toBe("https://posttu.com/api/v1/broadcasts/resume");
  expect(JSON.parse(String(request.mock.calls[0]?.[1]?.body))).toEqual({id:"job",scope:"single"});
+});
+
+it("keeps cancellation active after headers and never replays an unreadable error body", async (): Promise<void> => {
+	const controller = new AbortController();
+	const mockFetch = vi.fn<typeof fetch>(async (_, init) => {
+		const response = new Response(null, { status: 503, headers: { "x-request-id": "req_1" } });
+		response.text = async () => {
+			controller.abort();
+			if (!init?.signal?.aborted) return '{"error":"cancellation ignored"}';
+			throw new Error("body interrupted");
+		};
+		return response;
+	});
+	const client = new Posttu({ apiKey: "pt_test", fetch: mockFetch });
+	await expect(client.twitter.postsDelete({ channelId: "ch", tweetIds: "1" }, { signal: controller.signal }))
+		.rejects.toMatchObject({ status: 503, requestId: "req_1", canRetry: false });
+	expect(mockFetch).toHaveBeenCalledTimes(1);
+});
+
+it("keeps the longest delay and the strictest outcome across both metadata levels", async (): Promise<void> => {
+	const error = await PosttuApiError.fromResponse(createJsonResponse({
+		retryAfter: 20, retryAfterSeconds: 11, outcome: "failed", retryable: true,
+		details: { outcome: "unconfirmed", retryAfterSeconds: 1 },
+	}, { status: 503, headers: { "retry-after": "7" } }), "POST", "/example");
+	expect(error).toMatchObject({ retryAfterMs: 20000, canRetry: false, outcome: "unconfirmed" });
+});
+
+it("does not replay a write when an interrupted body could conceal a retry veto", async (): Promise<void> => {
+	const mockFetch = vi.fn<typeof fetch>(async () => {
+		const response = new Response(null, { status: 502 });
+		response.text = async () => { throw new Error("interrupted"); };
+		return response;
+	});
+	const client = new Posttu({ apiKey: "pt_test", fetch: mockFetch });
+	await expect(client.twitter.postsDelete({ channelId: "ch", tweetIds: "1" }, { maxRetries: 1 }))
+		.rejects.toMatchObject({ status: 502, retryable: false, canRetry: false });
+	expect(mockFetch).toHaveBeenCalledTimes(1);
+});
+
+it("does not echo a truncated JSON error or retry without its receipts", async (): Promise<void> => {
+	const error = await PosttuApiError.fromResponse(new Response('{"data":"private","partial":', {
+		status: 502, headers: { "content-type": "application/json", "x-request-id": "req_partial" },
+	}), "POST", "/api/v1/twitter/posts/delete");
+	expect(error).toMatchObject({ status: 502, requestId: "req_partial", canRetry: false, outcome: "unconfirmed" });
+	expect(error.message).not.toContain("private");
 });

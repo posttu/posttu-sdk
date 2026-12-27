@@ -11,7 +11,7 @@ export interface PosttuRequestOptions {
 	signal?: AbortSignal;
 	/** Per-request timeout override in milliseconds. */
 	timeoutMs?: number;
-	/** Per-request maximum retry count override. */
+	/** Per-request retry limit. A positive override opts writes into replay. Use only for idempotent operations. */
 	maxRetries?: number;
 }
 
@@ -59,6 +59,8 @@ export interface CalendarNamespace {
 export interface MediaNamespace {
 	/** Request a signed upload URL (`POST /api/media/upload`) */
 	upload: (body: PosttuPaths["POST /api/media/upload"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/media/upload"]["response"]>;
+	/** List media (`GET /api/media`) */
+	list: (query?: PosttuPaths["GET /api/media"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/media"]["response"]>;
 	/** Check media verification status (`GET /api/media/{id}/status`) */
 	status: (id: string, options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/media/{id}/status"]["response"]>;
 	/** Finalize uploaded media (`POST /api/v1/media/finalize`) */
@@ -224,10 +226,14 @@ export interface ProfileNamespace {
 }
 
 export interface OnlyfansNamespace {
+	/** Get the authenticated OnlyFans creator profile (GET) (`GET /api/v1/onlyfans/account/me`) */
+	accountMeGet: (query: PosttuPaths["GET /api/v1/onlyfans/account/me"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/onlyfans/account/me"]["response"]>;
 	/** Get the authenticated OnlyFans creator profile (`POST /api/v1/onlyfans/account/me`) */
 	accountMe: (body: PosttuPaths["POST /api/v1/onlyfans/account/me"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/account/me"]["response"]>;
 	/** Get OnlyFans subscriber counts (`GET /api/v1/onlyfans/subscribers/count`) */
 	subscribersCount: (query: PosttuPaths["GET /api/v1/onlyfans/subscribers/count"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/onlyfans/subscribers/count"]["response"]>;
+	/** List OnlyFans posts (GET) (`GET /api/v1/onlyfans/posts`) */
+	posts: (query: PosttuPaths["GET /api/v1/onlyfans/posts"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/onlyfans/posts"]["response"]>;
 	/** List OnlyFans posts (`POST /api/v1/onlyfans/posts/list`) */
 	postsList: (body: PosttuPaths["POST /api/v1/onlyfans/posts/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/posts/list"]["response"]>;
 	/** List scheduled OnlyFans posts (`POST /api/v1/onlyfans/posts/scheduled/list`) */
@@ -287,6 +293,8 @@ export interface OnlyfansNamespace {
 export interface FanslyNamespace {
 	/** Generate Fansly permissions payload (`POST /api/v1/fansly/account/permissions`) */
 	accountPermissions: (body?: PosttuPaths["POST /api/v1/fansly/account/permissions"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/account/permissions"]["response"]>;
+	/** Get the authenticated Fansly creator profile (GET) (`GET /api/v1/fansly/account/me`) */
+	accountMeGet: (query: PosttuPaths["GET /api/v1/fansly/account/me"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/fansly/account/me"]["response"]>;
 	/** Get the authenticated Fansly creator profile (`POST /api/v1/fansly/account/me`) */
 	accountMe: (body: PosttuPaths["POST /api/v1/fansly/account/me"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/account/me"]["response"]>;
 	/** List Fansly tip goals (`POST /api/v1/fansly/tip-goals`) */
@@ -311,6 +319,8 @@ export interface FanslyNamespace {
 	followers: (body: PosttuPaths["POST /api/v1/fansly/followers"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/followers"]["response"]>;
 	/** Delete a Fansly post (`POST /api/v1/fansly/posts/delete`) */
 	postsDelete: (body: PosttuPaths["POST /api/v1/fansly/posts/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/posts/delete"]["response"]>;
+	/** List Fansly posts (GET) (`GET /api/v1/fansly/posts`) */
+	posts: (query: PosttuPaths["GET /api/v1/fansly/posts"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/fansly/posts"]["response"]>;
 	/** List Fansly posts (`POST /api/v1/fansly/posts/list`) */
 	postsList: (body: PosttuPaths["POST /api/v1/fansly/posts/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/posts/list"]["response"]>;
 	/** Create a Fansly post comment (`POST /api/v1/fansly/posts/comments/create`) */
@@ -454,6 +464,8 @@ export interface FanslyNamespace {
 }
 
 export interface FanvueNamespace {
+	/** Get the authenticated Fanvue creator profile (GET) (`GET /api/v1/fanvue/account/me`) */
+	accountMeGet: (query: PosttuPaths["GET /api/v1/fanvue/account/me"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/fanvue/account/me"]["response"]>;
 	/** Get the authenticated Fanvue creator profile (`POST /api/v1/fanvue/account/me`) */
 	accountMe: (body: PosttuPaths["POST /api/v1/fanvue/account/me"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/account/me"]["response"]>;
 	/** Get a Fanvue account overview (`POST /api/v1/fanvue/account/overview`) */
@@ -496,6 +508,8 @@ export interface FanvueNamespace {
 	postsCommentsCreate: (body: PosttuPaths["POST /api/v1/fanvue/posts/comments/create"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/posts/comments/create"]["response"]>;
 	/** Delete a Fanvue post comment (`POST /api/v1/fanvue/posts/comments/delete`) */
 	postsCommentsDelete: (body: PosttuPaths["POST /api/v1/fanvue/posts/comments/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/posts/comments/delete"]["response"]>;
+	/** List Fanvue posts (GET) (`GET /api/v1/fanvue/posts`) */
+	posts: (query: PosttuPaths["GET /api/v1/fanvue/posts"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/fanvue/posts"]["response"]>;
 	/** List Fanvue posts (`POST /api/v1/fanvue/posts/list`) */
 	postsList: (body: PosttuPaths["POST /api/v1/fanvue/posts/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fanvue/posts/list"]["response"]>;
 	/** Posts get (`POST /api/v1/fanvue/posts/get`) */
@@ -663,6 +677,8 @@ export interface FanvueNamespace {
 }
 
 export interface TwitterNamespace {
+	/** Get the authenticated X creator profile (GET) (`GET /api/v1/twitter/account/me`) */
+	accountMeGet: (query: PosttuPaths["GET /api/v1/twitter/account/me"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/twitter/account/me"]["response"]>;
 	/** Get the authenticated X creator profile (`POST /api/v1/twitter/account/me`) */
 	accountMe: (body: PosttuPaths["POST /api/v1/twitter/account/me"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/twitter/account/me"]["response"]>;
 	/** Look up an X user (`POST /api/v1/twitter/profile`) */
@@ -677,6 +693,8 @@ export interface TwitterNamespace {
 	conversationsByUser: (body: PosttuPaths["POST /api/v1/twitter/conversations/by-user"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/twitter/conversations/by-user"]["response"]>;
 	/** Get tweets (`POST /api/v1/twitter/posts/get`) */
 	postsGet: (body: PosttuPaths["POST /api/v1/twitter/posts/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/twitter/posts/get"]["response"]>;
+	/** List X posts (GET) (`GET /api/v1/twitter/posts`) */
+	posts: (query: PosttuPaths["GET /api/v1/twitter/posts"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/twitter/posts"]["response"]>;
 	/** List X posts (`POST /api/v1/twitter/posts/list`) */
 	postsList: (body: PosttuPaths["POST /api/v1/twitter/posts/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/twitter/posts/list"]["response"]>;
 	/** Delete X posts (`POST /api/v1/twitter/posts/delete`) */
@@ -696,6 +714,8 @@ export interface TwitterNamespace {
 }
 
 export interface InstagramNamespace {
+	/** Get the authenticated Instagram creator profile (GET) (`GET /api/v1/instagram/account/me`) */
+	accountMeGet: (query: PosttuPaths["GET /api/v1/instagram/account/me"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/instagram/account/me"]["response"]>;
 	/** Get the authenticated Instagram creator profile (`POST /api/v1/instagram/account/me`) */
 	accountMe: (body: PosttuPaths["POST /api/v1/instagram/account/me"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/instagram/account/me"]["response"]>;
 	/** List Instagram DM conversations (`POST /api/v1/instagram/conversations`) */
@@ -714,6 +734,8 @@ export interface InstagramNamespace {
 	analyticsProfileActivity: (body: PosttuPaths["POST /api/v1/instagram/analytics/profile-activity"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/instagram/analytics/profile-activity"]["response"]>;
 	/** Get an Instagram post (`POST /api/v1/instagram/posts/get`) */
 	postsGet: (body: PosttuPaths["POST /api/v1/instagram/posts/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/instagram/posts/get"]["response"]>;
+	/** List Instagram posts (GET) (`GET /api/v1/instagram/posts`) */
+	posts: (query: PosttuPaths["GET /api/v1/instagram/posts"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/instagram/posts"]["response"]>;
 	/** List Instagram posts (`POST /api/v1/instagram/posts/list`) */
 	postsList: (body: PosttuPaths["POST /api/v1/instagram/posts/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/instagram/posts/list"]["response"]>;
 	/** Create an Instagram comment (`POST /api/v1/instagram/posts/comments/create`) */
@@ -737,12 +759,16 @@ export interface InstagramNamespace {
 }
 
 export interface LinkedinNamespace {
+	/** Get the authenticated LinkedIn member profile (GET) (`GET /api/v1/linkedin/account/me`) */
+	accountMeGet: (query: PosttuPaths["GET /api/v1/linkedin/account/me"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/linkedin/account/me"]["response"]>;
 	/** Get the authenticated LinkedIn member profile (`POST /api/v1/linkedin/account/me`) */
 	accountMe: (body: PosttuPaths["POST /api/v1/linkedin/account/me"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/linkedin/account/me"]["response"]>;
 	/** Get a LinkedIn profile page overview (`POST /api/v1/linkedin/account/overview`) */
 	accountOverview: (body: PosttuPaths["POST /api/v1/linkedin/account/overview"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/linkedin/account/overview"]["response"]>;
 	/** Get LinkedIn posts (`POST /api/v1/linkedin/posts/get`) */
 	postsGet: (body: PosttuPaths["POST /api/v1/linkedin/posts/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/linkedin/posts/get"]["response"]>;
+	/** List LinkedIn posts (GET) (`GET /api/v1/linkedin/posts`) */
+	posts: (query: PosttuPaths["GET /api/v1/linkedin/posts"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/linkedin/posts"]["response"]>;
 	/** List LinkedIn posts (`POST /api/v1/linkedin/posts/list`) */
 	postsList: (body: PosttuPaths["POST /api/v1/linkedin/posts/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/linkedin/posts/list"]["response"]>;
 	/** Delete LinkedIn posts (`POST /api/v1/linkedin/posts/delete`) */
@@ -788,8 +814,12 @@ export interface TiktokNamespace {
 	musicSearch: (body: PosttuPaths["POST /api/v1/tiktok/music/search"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/tiktok/music/search"]["response"]>;
 	/** Browse trending TikTok music (`POST /api/v1/tiktok/music/trending`) */
 	musicTrending: (body: PosttuPaths["POST /api/v1/tiktok/music/trending"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/tiktok/music/trending"]["response"]>;
+	/** Get the authenticated TikTok profile (GET) (`GET /api/v1/tiktok/account/me`) */
+	accountMeGet: (query: PosttuPaths["GET /api/v1/tiktok/account/me"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/tiktok/account/me"]["response"]>;
 	/** Get the authenticated TikTok profile (`POST /api/v1/tiktok/account/me`) */
 	accountMe: (body: PosttuPaths["POST /api/v1/tiktok/account/me"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/tiktok/account/me"]["response"]>;
+	/** List TikTok posts (GET) (`GET /api/v1/tiktok/posts`) */
+	posts: (query: PosttuPaths["GET /api/v1/tiktok/posts"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/tiktok/posts"]["response"]>;
 	/** List TikTok posts (`POST /api/v1/tiktok/posts/list`) */
 	postsList: (body: PosttuPaths["POST /api/v1/tiktok/posts/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/tiktok/posts/list"]["response"]>;
 	/** List all TikTok posts (`POST /api/v1/tiktok/posts/list/all`) */
@@ -817,10 +847,14 @@ export interface TiktokNamespace {
 }
 
 export interface YoutubeNamespace {
+	/** Get the authenticated YouTube channel profile (GET) (`GET /api/v1/youtube/account/me`) */
+	accountMeGet: (query: PosttuPaths["GET /api/v1/youtube/account/me"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/youtube/account/me"]["response"]>;
 	/** Get the authenticated YouTube channel profile (`POST /api/v1/youtube/account/me`) */
 	accountMe: (body: PosttuPaths["POST /api/v1/youtube/account/me"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/youtube/account/me"]["response"]>;
 	/** Get a YouTube video (`POST /api/v1/youtube/posts/get`) */
 	postsGet: (body: PosttuPaths["POST /api/v1/youtube/posts/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/youtube/posts/get"]["response"]>;
+	/** List YouTube videos (GET) (`GET /api/v1/youtube/posts`) */
+	posts: (query: PosttuPaths["GET /api/v1/youtube/posts"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/youtube/posts"]["response"]>;
 	/** List YouTube videos (`POST /api/v1/youtube/posts/list`) */
 	postsList: (body: PosttuPaths["POST /api/v1/youtube/posts/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/youtube/posts/list"]["response"]>;
 	/** Delete YouTube videos (`POST /api/v1/youtube/posts/delete`) */
@@ -836,6 +870,8 @@ export interface YoutubeNamespace {
 }
 
 export interface ThreadsNamespace {
+	/** Get the authenticated Threads creator profile (GET) (`GET /api/v1/threads/account/me`) */
+	accountMeGet: (query: PosttuPaths["GET /api/v1/threads/account/me"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/threads/account/me"]["response"]>;
 	/** Get the authenticated Threads creator profile (`POST /api/v1/threads/account/me`) */
 	accountMe: (body: PosttuPaths["POST /api/v1/threads/account/me"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/threads/account/me"]["response"]>;
 	/** Look up a Threads profile (`POST /api/v1/threads/users/get`) */
@@ -844,6 +880,8 @@ export interface ThreadsNamespace {
 	locationsSearch: (body: PosttuPaths["POST /api/v1/threads/locations/search"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/threads/locations/search"]["response"]>;
 	/** Get Threads posts (`POST /api/v1/threads/posts/get`) */
 	postsGet: (body: PosttuPaths["POST /api/v1/threads/posts/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/threads/posts/get"]["response"]>;
+	/** List Threads posts (GET) (`GET /api/v1/threads/posts`) */
+	posts: (query: PosttuPaths["GET /api/v1/threads/posts"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/threads/posts"]["response"]>;
 	/** List Threads posts (`POST /api/v1/threads/posts/list`) */
 	postsList: (body: PosttuPaths["POST /api/v1/threads/posts/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/threads/posts/list"]["response"]>;
 	/** Delete Threads posts (`POST /api/v1/threads/posts/delete`) */
@@ -873,6 +911,8 @@ export interface ThreadsNamespace {
 }
 
 export interface BlueskyNamespace {
+	/** Get the authenticated Bluesky profile (GET) (`GET /api/v1/bluesky/account/me`) */
+	accountMeGet: (query: PosttuPaths["GET /api/v1/bluesky/account/me"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/bluesky/account/me"]["response"]>;
 	/** Get the authenticated Bluesky profile (`POST /api/v1/bluesky/account/me`) */
 	accountMe: (body: PosttuPaths["POST /api/v1/bluesky/account/me"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/bluesky/account/me"]["response"]>;
 	/** List Bluesky lists (`POST /api/v1/bluesky/lists`) */
@@ -893,6 +933,8 @@ export interface BlueskyNamespace {
 	conversationsMessageSend: (body: PosttuPaths["POST /api/v1/bluesky/conversations/message/send"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/bluesky/conversations/message/send"]["response"]>;
 	/** Get Bluesky posts (`POST /api/v1/bluesky/posts/get`) */
 	postsGet: (body: PosttuPaths["POST /api/v1/bluesky/posts/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/bluesky/posts/get"]["response"]>;
+	/** List Bluesky posts (GET) (`GET /api/v1/bluesky/posts`) */
+	posts: (query: PosttuPaths["GET /api/v1/bluesky/posts"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/bluesky/posts"]["response"]>;
 	/** List Bluesky posts (`POST /api/v1/bluesky/posts/list`) */
 	postsList: (body: PosttuPaths["POST /api/v1/bluesky/posts/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/bluesky/posts/list"]["response"]>;
 	/** Delete Bluesky posts (`POST /api/v1/bluesky/posts/delete`) */
@@ -922,6 +964,8 @@ export interface BlueskyNamespace {
 }
 
 export interface FacebookNamespace {
+	/** Get the Facebook page profile (GET) (`GET /api/v1/facebook/account/me`) */
+	accountMeGet: (query: PosttuPaths["GET /api/v1/facebook/account/me"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/facebook/account/me"]["response"]>;
 	/** Get the Facebook page profile (`POST /api/v1/facebook/account/me`) */
 	accountMe: (body: PosttuPaths["POST /api/v1/facebook/account/me"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/facebook/account/me"]["response"]>;
 	/** Get the Facebook page picture (`POST /api/v1/facebook/account/picture`) */
@@ -952,6 +996,8 @@ export interface FacebookNamespace {
 	conversationsMessageSendImages: (body: PosttuPaths["POST /api/v1/facebook/conversations/message/send/images"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/facebook/conversations/message/send/images"]["response"]>;
 	/** Get a Facebook post (`POST /api/v1/facebook/posts/get`) */
 	postsGet: (body: PosttuPaths["POST /api/v1/facebook/posts/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/facebook/posts/get"]["response"]>;
+	/** List Facebook posts (GET) (`GET /api/v1/facebook/posts`) */
+	posts: (query: PosttuPaths["GET /api/v1/facebook/posts"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/facebook/posts"]["response"]>;
 	/** List Facebook posts (`POST /api/v1/facebook/posts/list`) */
 	postsList: (body: PosttuPaths["POST /api/v1/facebook/posts/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/facebook/posts/list"]["response"]>;
 	/** Delete Facebook posts (`POST /api/v1/facebook/posts/delete`) */
@@ -969,6 +1015,8 @@ export interface FacebookNamespace {
 }
 
 export interface PinterestNamespace {
+	/** Get the authenticated Pinterest account (GET) (`GET /api/v1/pinterest/account/me`) */
+	accountMeGet: (query: PosttuPaths["GET /api/v1/pinterest/account/me"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/pinterest/account/me"]["response"]>;
 	/** Get the authenticated Pinterest account (`POST /api/v1/pinterest/account/me`) */
 	accountMe: (body: PosttuPaths["POST /api/v1/pinterest/account/me"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/pinterest/account/me"]["response"]>;
 	/** List Pinterest boards (`POST /api/v1/pinterest/boards/list`) */
@@ -993,6 +1041,8 @@ export interface PinterestNamespace {
 	boardsSectionsDelete: (body: PosttuPaths["POST /api/v1/pinterest/boards/sections/delete"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/pinterest/boards/sections/delete"]["response"]>;
 	/** List pins on a Pinterest board section (`POST /api/v1/pinterest/boards/sections/pins`) */
 	boardsSectionsPins: (body: PosttuPaths["POST /api/v1/pinterest/boards/sections/pins"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/pinterest/boards/sections/pins"]["response"]>;
+	/** List Pinterest pins (GET) (`GET /api/v1/pinterest/posts`) */
+	posts: (query: PosttuPaths["GET /api/v1/pinterest/posts"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/pinterest/posts"]["response"]>;
 	/** List Pinterest pins (`POST /api/v1/pinterest/posts/list`) */
 	postsList: (body: PosttuPaths["POST /api/v1/pinterest/posts/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/pinterest/posts/list"]["response"]>;
 	/** Get a Pinterest pin (`POST /api/v1/pinterest/posts/get`) */
@@ -1016,6 +1066,8 @@ export interface PinterestNamespace {
 }
 
 export interface RedditNamespace {
+	/** Get the authenticated Reddit creator profile (GET) (`GET /api/v1/reddit/account/me`) */
+	accountMeGet: (query: PosttuPaths["GET /api/v1/reddit/account/me"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/reddit/account/me"]["response"]>;
 	/** Get the authenticated Reddit creator profile (`POST /api/v1/reddit/account/me`) */
 	accountMe: (body: PosttuPaths["POST /api/v1/reddit/account/me"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/reddit/account/me"]["response"]>;
 	/** Look up a Reddit user profile (`POST /api/v1/reddit/users/profile`) */
@@ -1032,6 +1084,8 @@ export interface RedditNamespace {
 	subredditsWikiPage: (body: PosttuPaths["POST /api/v1/reddit/subreddits/wiki/page"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/reddit/subreddits/wiki/page"]["response"]>;
 	/** Get a Reddit post (`POST /api/v1/reddit/posts/get`) */
 	postsGet: (body: PosttuPaths["POST /api/v1/reddit/posts/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/reddit/posts/get"]["response"]>;
+	/** List Reddit posts (GET) (`GET /api/v1/reddit/posts`) */
+	posts: (query: PosttuPaths["GET /api/v1/reddit/posts"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/reddit/posts"]["response"]>;
 	/** List Reddit posts (`POST /api/v1/reddit/posts/list`) */
 	postsList: (body: PosttuPaths["POST /api/v1/reddit/posts/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/reddit/posts/list"]["response"]>;
 	/** Delete Reddit posts (`POST /api/v1/reddit/posts/delete`) */
@@ -1057,6 +1111,8 @@ export interface RedditNamespace {
 }
 
 export interface SnapchatNamespace {
+	/** Get the authenticated Snapchat profile (GET) (`GET /api/v1/snapchat/account/me`) */
+	accountMeGet: (query: PosttuPaths["GET /api/v1/snapchat/account/me"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/snapchat/account/me"]["response"]>;
 	/** Get the authenticated Snapchat profile (`POST /api/v1/snapchat/account/me`) */
 	accountMe: (body: PosttuPaths["POST /api/v1/snapchat/account/me"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/snapchat/account/me"]["response"]>;
 	/** Get a Snapchat user profile (`POST /api/v1/snapchat/users/get`) */
@@ -1088,6 +1144,8 @@ export interface SnapchatNamespace {
 }
 
 export interface MastodonNamespace {
+	/** Get the authenticated Mastodon account (GET) (`GET /api/v1/mastodon/account/me`) */
+	accountMeGet: (query: PosttuPaths["GET /api/v1/mastodon/account/me"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/mastodon/account/me"]["response"]>;
 	/** Get the authenticated Mastodon account (`POST /api/v1/mastodon/account/me`) */
 	accountMe: (body: PosttuPaths["POST /api/v1/mastodon/account/me"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/account/me"]["response"]>;
 	/** Get a Mastodon account (`POST /api/v1/mastodon/users/get`) */
@@ -1114,6 +1172,8 @@ export interface MastodonNamespace {
 	search: (body: PosttuPaths["POST /api/v1/mastodon/search"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/search"]["response"]>;
 	/** Get Mastodon statuses (`POST /api/v1/mastodon/posts/get`) */
 	postsGet: (body: PosttuPaths["POST /api/v1/mastodon/posts/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/posts/get"]["response"]>;
+	/** List Mastodon statuses (GET) (`GET /api/v1/mastodon/posts`) */
+	posts: (query: PosttuPaths["GET /api/v1/mastodon/posts"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/mastodon/posts"]["response"]>;
 	/** List Mastodon statuses (`POST /api/v1/mastodon/posts/list`) */
 	postsList: (body: PosttuPaths["POST /api/v1/mastodon/posts/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/mastodon/posts/list"]["response"]>;
 	/** Delete Mastodon statuses (`POST /api/v1/mastodon/posts/delete`) */
@@ -1167,6 +1227,8 @@ export interface MastodonNamespace {
 }
 
 export interface GoogleBusinessNamespace {
+	/** Get the authenticated Google Business account (GET) (`GET /api/v1/google-business/account/me`) */
+	accountMeGet: (query: PosttuPaths["GET /api/v1/google-business/account/me"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/google-business/account/me"]["response"]>;
 	/** Get the authenticated Google Business account (`POST /api/v1/google-business/account/me`) */
 	accountMe: (body: PosttuPaths["POST /api/v1/google-business/account/me"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/google-business/account/me"]["response"]>;
 	/** List Google Business locations (`POST /api/v1/google-business/locations`) */
@@ -1192,12 +1254,16 @@ export interface GoogleBusinessNamespace {
 }
 
 export interface RedgifsNamespace {
+	/** Get the authenticated RedGifs creator profile (GET) (`GET /api/v1/redgifs/account/me`) */
+	accountMeGet: (query: PosttuPaths["GET /api/v1/redgifs/account/me"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/redgifs/account/me"]["response"]>;
 	/** Get the authenticated RedGifs creator profile (`POST /api/v1/redgifs/account/me`) */
 	accountMe: (body: PosttuPaths["POST /api/v1/redgifs/account/me"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/redgifs/account/me"]["response"]>;
 	/** List RedGifs tags (`POST /api/v1/redgifs/tags`) */
 	tags: (body: PosttuPaths["POST /api/v1/redgifs/tags"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/redgifs/tags"]["response"]>;
 	/** Get a RedGifs post (`POST /api/v1/redgifs/posts/get`) */
 	postsGet: (body: PosttuPaths["POST /api/v1/redgifs/posts/get"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/redgifs/posts/get"]["response"]>;
+	/** List RedGifs posts (GET) (`GET /api/v1/redgifs/posts`) */
+	posts: (query: PosttuPaths["GET /api/v1/redgifs/posts"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/redgifs/posts"]["response"]>;
 	/** List RedGifs posts (`POST /api/v1/redgifs/posts/list`) */
 	postsList: (body: PosttuPaths["POST /api/v1/redgifs/posts/list"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/redgifs/posts/list"]["response"]>;
 	/** Create a RedGifs alias link (`POST /api/v1/redgifs/posts/aliases/create`) */
@@ -1689,6 +1755,7 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 		},
 		media: {
 			upload: (body, options) => exec({ method: "POST", path: "/api/media/upload", body, options }),
+			list: (query, options) => exec({ method: "GET", path: "/api/media", query, options }),
 			status: (id, options) => exec({ method: "GET", path: "/api/media/{id}/status", params: { id }, options }),
 			finalize: (body, options) => exec({ method: "POST", path: "/api/v1/media/finalize", body, options }),
 		},
@@ -1776,8 +1843,10 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			overview: (body, options) => exec({ method: "POST", path: "/api/v1/profile/overview", body, options }),
 		},
 		onlyfans: {
+			accountMeGet: (query, options) => exec({ method: "GET", path: "/api/v1/onlyfans/account/me", query, options }),
 			accountMe: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/account/me", body, options }),
 			subscribersCount: (query, options) => exec({ method: "GET", path: "/api/v1/onlyfans/subscribers/count", query, options }),
+			posts: (query, options) => exec({ method: "GET", path: "/api/v1/onlyfans/posts", query, options }),
 			postsList: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/posts/list", body, options }),
 			postsScheduledList: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/posts/scheduled/list", body, options }),
 			schedulesCalendar: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/schedules/calendar", body, options }),
@@ -1808,6 +1877,7 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 		},
 		fansly: {
 			accountPermissions: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/account/permissions", body: body ?? {}, options }),
+			accountMeGet: (query, options) => exec({ method: "GET", path: "/api/v1/fansly/account/me", query, options }),
 			accountMe: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/account/me", body, options }),
 			tipGoals: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/tip-goals", body, options }),
 			tipGoalsCreate: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/tip-goals/create", body, options }),
@@ -1820,6 +1890,7 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			fansReport: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/fans/report", body, options }),
 			followers: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/followers", body, options }),
 			postsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/posts/delete", body, options }),
+			posts: (query, options) => exec({ method: "GET", path: "/api/v1/fansly/posts", query, options }),
 			postsList: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/posts/list", body, options }),
 			postsCommentsCreate: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/posts/comments/create", body, options }),
 			postsCommentsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/posts/comments/delete", body, options }),
@@ -1892,6 +1963,7 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			fansSearchAccount: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/fans/search/account", body, options }),
 		},
 		fanvue: {
+			accountMeGet: (query, options) => exec({ method: "GET", path: "/api/v1/fanvue/account/me", query, options }),
 			accountMe: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/account/me", body, options }),
 			accountOverview: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/account/overview", body, options }),
 			account: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/account", body, options }),
@@ -1913,6 +1985,7 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			postsCreate: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/posts/create", body, options }),
 			postsCommentsCreate: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/posts/comments/create", body, options }),
 			postsCommentsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/posts/comments/delete", body, options }),
+			posts: (query, options) => exec({ method: "GET", path: "/api/v1/fanvue/posts", query, options }),
 			postsList: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/posts/list", body, options }),
 			postsGet: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/posts/get", body, options }),
 			postsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/posts/delete", body, options }),
@@ -1997,6 +2070,7 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			collectionsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/fanvue/collections/delete", body, options }),
 		},
 		twitter: {
+			accountMeGet: (query, options) => exec({ method: "GET", path: "/api/v1/twitter/account/me", query, options }),
 			accountMe: (body, options) => exec({ method: "POST", path: "/api/v1/twitter/account/me", body, options }),
 			profile: (body, options) => exec({ method: "POST", path: "/api/v1/twitter/profile", body, options }),
 			conversations: (body, options) => exec({ method: "POST", path: "/api/v1/twitter/conversations", body, options }),
@@ -2004,6 +2078,7 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			conversationsMessageSend: (body, options) => exec({ method: "POST", path: "/api/v1/twitter/conversations/message/send", body, options }),
 			conversationsByUser: (body, options) => exec({ method: "POST", path: "/api/v1/twitter/conversations/by-user", body, options }),
 			postsGet: (body, options) => exec({ method: "POST", path: "/api/v1/twitter/posts/get", body, options }),
+			posts: (query, options) => exec({ method: "GET", path: "/api/v1/twitter/posts", query, options }),
 			postsList: (body, options) => exec({ method: "POST", path: "/api/v1/twitter/posts/list", body, options }),
 			postsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/twitter/posts/delete", body, options }),
 			postsCommentsCreate: (body, options) => exec({ method: "POST", path: "/api/v1/twitter/posts/comments/create", body, options }),
@@ -2014,6 +2089,7 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			postsUnrepost: (body, options) => exec({ method: "POST", path: "/api/v1/twitter/posts/unrepost", body, options }),
 		},
 		instagram: {
+			accountMeGet: (query, options) => exec({ method: "GET", path: "/api/v1/instagram/account/me", query, options }),
 			accountMe: (body, options) => exec({ method: "POST", path: "/api/v1/instagram/account/me", body, options }),
 			conversations: (body, options) => exec({ method: "POST", path: "/api/v1/instagram/conversations", body, options }),
 			conversationsMessages: (body, options) => exec({ method: "POST", path: "/api/v1/instagram/conversations/messages", body, options }),
@@ -2023,6 +2099,7 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			analyticsFollowerGrowth: (body, options) => exec({ method: "POST", path: "/api/v1/instagram/analytics/follower-growth", body, options }),
 			analyticsProfileActivity: (body, options) => exec({ method: "POST", path: "/api/v1/instagram/analytics/profile-activity", body, options }),
 			postsGet: (body, options) => exec({ method: "POST", path: "/api/v1/instagram/posts/get", body, options }),
+			posts: (query, options) => exec({ method: "GET", path: "/api/v1/instagram/posts", query, options }),
 			postsList: (body, options) => exec({ method: "POST", path: "/api/v1/instagram/posts/list", body, options }),
 			postsCommentsCreate: (body, options) => exec({ method: "POST", path: "/api/v1/instagram/posts/comments/create", body, options }),
 			postsCommentsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/instagram/posts/comments/delete", body, options }),
@@ -2035,9 +2112,11 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			postsMetrics: (body, options) => exec({ method: "POST", path: "/api/v1/instagram/posts/metrics", body, options }),
 		},
 		linkedin: {
+			accountMeGet: (query, options) => exec({ method: "GET", path: "/api/v1/linkedin/account/me", query, options }),
 			accountMe: (body, options) => exec({ method: "POST", path: "/api/v1/linkedin/account/me", body, options }),
 			accountOverview: (body, options) => exec({ method: "POST", path: "/api/v1/linkedin/account/overview", body, options }),
 			postsGet: (body, options) => exec({ method: "POST", path: "/api/v1/linkedin/posts/get", body, options }),
+			posts: (query, options) => exec({ method: "GET", path: "/api/v1/linkedin/posts", query, options }),
 			postsList: (body, options) => exec({ method: "POST", path: "/api/v1/linkedin/posts/list", body, options }),
 			postsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/linkedin/posts/delete", body, options }),
 			postsUpdate: (body, options) => exec({ method: "POST", path: "/api/v1/linkedin/posts/update", body, options }),
@@ -2061,7 +2140,9 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			musicDetails: (body, options) => exec({ method: "POST", path: "/api/v1/tiktok/music/details", body, options }),
 			musicSearch: (body, options) => exec({ method: "POST", path: "/api/v1/tiktok/music/search", body, options }),
 			musicTrending: (body, options) => exec({ method: "POST", path: "/api/v1/tiktok/music/trending", body, options }),
+			accountMeGet: (query, options) => exec({ method: "GET", path: "/api/v1/tiktok/account/me", query, options }),
 			accountMe: (body, options) => exec({ method: "POST", path: "/api/v1/tiktok/account/me", body, options }),
+			posts: (query, options) => exec({ method: "GET", path: "/api/v1/tiktok/posts", query, options }),
 			postsList: (body, options) => exec({ method: "POST", path: "/api/v1/tiktok/posts/list", body, options }),
 			postsListAll: (body, options) => exec({ method: "POST", path: "/api/v1/tiktok/posts/list/all", body, options }),
 			postsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/tiktok/posts/delete", body, options }),
@@ -2076,8 +2157,10 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			mentionsHashtagsValid: (body, options) => exec({ method: "POST", path: "/api/v1/tiktok/mentions/hashtags/valid", body, options }),
 		},
 		youtube: {
+			accountMeGet: (query, options) => exec({ method: "GET", path: "/api/v1/youtube/account/me", query, options }),
 			accountMe: (body, options) => exec({ method: "POST", path: "/api/v1/youtube/account/me", body, options }),
 			postsGet: (body, options) => exec({ method: "POST", path: "/api/v1/youtube/posts/get", body, options }),
+			posts: (query, options) => exec({ method: "GET", path: "/api/v1/youtube/posts", query, options }),
 			postsList: (body, options) => exec({ method: "POST", path: "/api/v1/youtube/posts/list", body, options }),
 			postsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/youtube/posts/delete", body, options }),
 			postsCommentsCreate: (body, options) => exec({ method: "POST", path: "/api/v1/youtube/posts/comments/create", body, options }),
@@ -2086,10 +2169,12 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			mediaUpload: (body, options) => exec({ method: "POST", path: "/api/v1/youtube/media/upload", body, options }),
 		},
 		threads: {
+			accountMeGet: (query, options) => exec({ method: "GET", path: "/api/v1/threads/account/me", query, options }),
 			accountMe: (body, options) => exec({ method: "POST", path: "/api/v1/threads/account/me", body, options }),
 			usersGet: (body, options) => exec({ method: "POST", path: "/api/v1/threads/users/get", body, options }),
 			locationsSearch: (body, options) => exec({ method: "POST", path: "/api/v1/threads/locations/search", body, options }),
 			postsGet: (body, options) => exec({ method: "POST", path: "/api/v1/threads/posts/get", body, options }),
+			posts: (query, options) => exec({ method: "GET", path: "/api/v1/threads/posts", query, options }),
 			postsList: (body, options) => exec({ method: "POST", path: "/api/v1/threads/posts/list", body, options }),
 			postsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/threads/posts/delete", body, options }),
 			postsCreatePoll: (body, options) => exec({ method: "POST", path: "/api/v1/threads/posts/create/poll", body, options }),
@@ -2105,6 +2190,7 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			search: (body, options) => exec({ method: "POST", path: "/api/v1/threads/search", body, options }),
 		},
 		bluesky: {
+			accountMeGet: (query, options) => exec({ method: "GET", path: "/api/v1/bluesky/account/me", query, options }),
 			accountMe: (body, options) => exec({ method: "POST", path: "/api/v1/bluesky/account/me", body, options }),
 			lists: (body, options) => exec({ method: "POST", path: "/api/v1/bluesky/lists", body, options }),
 			usersBlock: (body, options) => exec({ method: "POST", path: "/api/v1/bluesky/users/block", body, options }),
@@ -2115,6 +2201,7 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			feeds: (body, options) => exec({ method: "POST", path: "/api/v1/bluesky/feeds", body, options }),
 			conversationsMessageSend: (body, options) => exec({ method: "POST", path: "/api/v1/bluesky/conversations/message/send", body, options }),
 			postsGet: (body, options) => exec({ method: "POST", path: "/api/v1/bluesky/posts/get", body, options }),
+			posts: (query, options) => exec({ method: "GET", path: "/api/v1/bluesky/posts", query, options }),
 			postsList: (body, options) => exec({ method: "POST", path: "/api/v1/bluesky/posts/list", body, options }),
 			postsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/bluesky/posts/delete", body, options }),
 			postsLike: (body, options) => exec({ method: "POST", path: "/api/v1/bluesky/posts/like", body, options }),
@@ -2130,6 +2217,7 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			conversationsMessages: (body, options) => exec({ method: "POST", path: "/api/v1/bluesky/conversations/messages", body, options }),
 		},
 		facebook: {
+			accountMeGet: (query, options) => exec({ method: "GET", path: "/api/v1/facebook/account/me", query, options }),
 			accountMe: (body, options) => exec({ method: "POST", path: "/api/v1/facebook/account/me", body, options }),
 			accountPicture: (body, options) => exec({ method: "POST", path: "/api/v1/facebook/account/picture", body, options }),
 			accountOverview: (body, options) => exec({ method: "POST", path: "/api/v1/facebook/account/overview", body, options }),
@@ -2145,6 +2233,7 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			conversationsMessageSendMedia: (body, options) => exec({ method: "POST", path: "/api/v1/facebook/conversations/message/send/media", body, options }),
 			conversationsMessageSendImages: (body, options) => exec({ method: "POST", path: "/api/v1/facebook/conversations/message/send/images", body, options }),
 			postsGet: (body, options) => exec({ method: "POST", path: "/api/v1/facebook/posts/get", body, options }),
+			posts: (query, options) => exec({ method: "GET", path: "/api/v1/facebook/posts", query, options }),
 			postsList: (body, options) => exec({ method: "POST", path: "/api/v1/facebook/posts/list", body, options }),
 			postsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/facebook/posts/delete", body, options }),
 			postsOverview: (body, options) => exec({ method: "POST", path: "/api/v1/facebook/posts/overview", body, options }),
@@ -2154,6 +2243,7 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			postsCommentsHide: (body, options) => exec({ method: "POST", path: "/api/v1/facebook/posts/comments/hide", body, options }),
 		},
 		pinterest: {
+			accountMeGet: (query, options) => exec({ method: "GET", path: "/api/v1/pinterest/account/me", query, options }),
 			accountMe: (body, options) => exec({ method: "POST", path: "/api/v1/pinterest/account/me", body, options }),
 			boardsList: (body, options) => exec({ method: "POST", path: "/api/v1/pinterest/boards/list", body, options }),
 			boardsGet: (body, options) => exec({ method: "POST", path: "/api/v1/pinterest/boards/get", body, options }),
@@ -2166,6 +2256,7 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			boardsSectionsUpdate: (body, options) => exec({ method: "POST", path: "/api/v1/pinterest/boards/sections/update", body, options }),
 			boardsSectionsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/pinterest/boards/sections/delete", body, options }),
 			boardsSectionsPins: (body, options) => exec({ method: "POST", path: "/api/v1/pinterest/boards/sections/pins", body, options }),
+			posts: (query, options) => exec({ method: "GET", path: "/api/v1/pinterest/posts", query, options }),
 			postsList: (body, options) => exec({ method: "POST", path: "/api/v1/pinterest/posts/list", body, options }),
 			postsGet: (body, options) => exec({ method: "POST", path: "/api/v1/pinterest/posts/get", body, options }),
 			postsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/pinterest/posts/delete", body, options }),
@@ -2178,6 +2269,7 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			postsPins: (body, options) => exec({ method: "POST", path: "/api/v1/pinterest/posts/pins", body, options }),
 		},
 		reddit: {
+			accountMeGet: (query, options) => exec({ method: "GET", path: "/api/v1/reddit/account/me", query, options }),
 			accountMe: (body, options) => exec({ method: "POST", path: "/api/v1/reddit/account/me", body, options }),
 			usersProfile: (body, options) => exec({ method: "POST", path: "/api/v1/reddit/users/profile", body, options }),
 			subredditsSearchByName: (body, options) => exec({ method: "POST", path: "/api/v1/reddit/subreddits/search-by-name", body, options }),
@@ -2186,6 +2278,7 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			subredditsWiki: (body, options) => exec({ method: "POST", path: "/api/v1/reddit/subreddits/wiki", body, options }),
 			subredditsWikiPage: (body, options) => exec({ method: "POST", path: "/api/v1/reddit/subreddits/wiki/page", body, options }),
 			postsGet: (body, options) => exec({ method: "POST", path: "/api/v1/reddit/posts/get", body, options }),
+			posts: (query, options) => exec({ method: "GET", path: "/api/v1/reddit/posts", query, options }),
 			postsList: (body, options) => exec({ method: "POST", path: "/api/v1/reddit/posts/list", body, options }),
 			postsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/reddit/posts/delete", body, options }),
 			postsSticky: (body, options) => exec({ method: "POST", path: "/api/v1/reddit/posts/sticky", body, options }),
@@ -2199,6 +2292,7 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			info: (body, options) => exec({ method: "POST", path: "/api/v1/reddit/info", body: body ?? {}, options }),
 		},
 		snapchat: {
+			accountMeGet: (query, options) => exec({ method: "GET", path: "/api/v1/snapchat/account/me", query, options }),
 			accountMe: (body, options) => exec({ method: "POST", path: "/api/v1/snapchat/account/me", body, options }),
 			usersGet: (body, options) => exec({ method: "POST", path: "/api/v1/snapchat/users/get", body, options }),
 			organizationsProfiles: (body, options) => exec({ method: "POST", path: "/api/v1/snapchat/organizations/profiles", body, options }),
@@ -2215,6 +2309,7 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			analyticsStats: (body, options) => exec({ method: "POST", path: "/api/v1/snapchat/analytics/stats", body, options }),
 		},
 		mastodon: {
+			accountMeGet: (query, options) => exec({ method: "GET", path: "/api/v1/mastodon/account/me", query, options }),
 			accountMe: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/account/me", body, options }),
 			usersGet: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/users/get", body, options }),
 			usersStatuses: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/users/statuses", body, options }),
@@ -2228,6 +2323,7 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			usersUnmute: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/users/unmute", body, options }),
 			search: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/search", body, options }),
 			postsGet: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/posts/get", body, options }),
+			posts: (query, options) => exec({ method: "GET", path: "/api/v1/mastodon/posts", query, options }),
 			postsList: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/posts/list", body, options }),
 			postsDelete: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/posts/delete", body, options }),
 			postsUpdate: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/posts/update", body, options }),
@@ -2255,6 +2351,7 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			mediaUpdate: (body, options) => exec({ method: "POST", path: "/api/v1/mastodon/media/update", body, options }),
 		},
 		googleBusiness: {
+			accountMeGet: (query, options) => exec({ method: "GET", path: "/api/v1/google-business/account/me", query, options }),
 			accountMe: (body, options) => exec({ method: "POST", path: "/api/v1/google-business/account/me", body, options }),
 			locations: (body, options) => exec({ method: "POST", path: "/api/v1/google-business/locations", body, options }),
 			notificationsSubscribe: (body, options) => exec({ method: "POST", path: "/api/v1/google-business/notifications/subscribe", body, options }),
@@ -2268,9 +2365,11 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			postsCommentsList: (body, options) => exec({ method: "POST", path: "/api/v1/google-business/posts/comments/list", body, options }),
 		},
 		redgifs: {
+			accountMeGet: (query, options) => exec({ method: "GET", path: "/api/v1/redgifs/account/me", query, options }),
 			accountMe: (body, options) => exec({ method: "POST", path: "/api/v1/redgifs/account/me", body, options }),
 			tags: (body, options) => exec({ method: "POST", path: "/api/v1/redgifs/tags", body, options }),
 			postsGet: (body, options) => exec({ method: "POST", path: "/api/v1/redgifs/posts/get", body, options }),
+			posts: (query, options) => exec({ method: "GET", path: "/api/v1/redgifs/posts", query, options }),
 			postsList: (body, options) => exec({ method: "POST", path: "/api/v1/redgifs/posts/list", body, options }),
 			postsAliasesCreate: (body, options) => exec({ method: "POST", path: "/api/v1/redgifs/posts/aliases/create", body, options }),
 			postsAliasesList: (body, options) => exec({ method: "POST", path: "/api/v1/redgifs/posts/aliases/list", body, options }),
