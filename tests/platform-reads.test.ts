@@ -117,3 +117,18 @@ it("preserves the confirmed OnlyFans update and rejects a transport failure with
  await expect(update()).resolves.toEqual(post);
  await expect(update()).rejects.toMatchObject({status:409,code:"UNCONFIRMED",canRetry:false});
 });
+
+it("keeps Fanvue paging in the query and report criteria in JSON", async () => {
+	const fetchMock = vi.fn<typeof fetch>(async () => Response.json({ success: true, data: {} }));
+	const client = new Posttu({ apiKey: "test", fetch: fetchMock });
+	await client.fanvue.followersGet({ channelId: "ch", page: 2, size: 15 });
+	await client.fanvue.earnings({ channelId: "ch", source: ["tip"], transactionOrderIds: ["ord1"] });
+	expect(fetchMock).toHaveBeenCalledTimes(2);
+	const [getUrl, get] = fetchMock.mock.calls[0]!;
+	const [postUrl, post] = fetchMock.mock.calls[1]!;
+	expect(get?.method).toBe("GET");
+	expect(new URL(String(getUrl)).searchParams.get("page")).toBe("2");
+	expect(post?.method).toBe("POST");
+	expect(String(postUrl)).toBe("https://posttu.com/api/v1/fanvue/earnings");
+	expect(JSON.parse(String(post?.body))).toEqual({ channelId: "ch", source: ["tip"], transactionOrderIds: ["ord1"] });
+});
