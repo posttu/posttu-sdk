@@ -48,9 +48,10 @@ const CORE_OPERATION_MAP = {
 	"POST /api/v1/calendar": { ns: "calendar", method: "list" },
 
 	// media
+	"GET /api/media": { ns: "media", method: "list" },
 	"POST /api/media/upload": { ns: "media", method: "upload" },
-"GET /api/media/{id}/status": { ns: "media", method: "status" },
-"POST /api/v1/media/finalize": { ns: "media", method: "finalize" },
+	"GET /api/media/{id}/status": { ns: "media", method: "status" },
+	"POST /api/v1/media/finalize": { ns: "media", method: "finalize" },
 
 	// tags
 	"GET /api/v1/tags": { ns: "tags", method: "list" },
@@ -369,6 +370,7 @@ async function main() {
 
 	// Collect all operations
 	const operations = [];
+	const platformWriteFields = {};
 	for (const [routePath, pathItem] of Object.entries(paths)) {
 		if (!pathItem || typeof pathItem !== "object") continue;
 		for (const methodLower of HTTP_METHODS) {
@@ -390,7 +392,7 @@ async function main() {
 
 			const rawBodySchema = op.requestBody?.content?.["application/json"]?.schema;
 
-			// Handle GET endpoints that specify their query schema in requestBody (e.g. GET /api/v1/onlyfans/subscribers/count)
+			// Keep compatibility with older specs that put GET query fields in requestBody.
 			let queryType = null;
 			let queryRequired = false;
 			let bodyType = null;
@@ -416,6 +418,19 @@ async function main() {
 				op.responses?.["204"];
 			const responseSchema = okResponse?.content?.["application/json"]?.schema;
 			const responseType = responseSchema ? schemaToTs(responseSchema, 2) : "Record<string, unknown>";
+
+			// Derive only the public acknowledgement fields. Nested data belongs to
+			// the operation, and unrelated raw or bodyless routes keep their contracts.
+			const platformRoot = routePath.split("/").slice(0, 4).join("/");
+			if (method === "POST" && paths[platformRoot + "/account/me"] &&
+				allParams.some((p) => p.in === "header" && p.name.toLowerCase() === "idempotency-key")) {
+				const envelope = responseSchema?.$ref
+					? components[responseSchema.$ref.replace(/^#\/components\/schemas\//, "")]
+					: responseSchema;
+				if (envelope?.required?.includes("success")) {
+					platformWriteFields[routePath] = envelope.required.filter((field) => field !== "success");
+				}
+			}
 
 			operations.push({
 				opKey,
@@ -507,7 +522,11 @@ async function main() {
 		}
 
 		const nsName = toCamelCase(rawNs);
-		const methodName = toCamelCase(parts.slice(1).join("/"));
+		// Adding a read alias must not rename or change the verb of an existing SDK method.
+		const baseName = toCamelCase(parts.slice(1).join("/"));
+		// A sibling /get POST already owns the Get suffix (e.g. fanvue.subscribersGet).
+		const suffix = paths[op.path + "/get"]?.post ? "Query" : "Get";
+		const methodName = op.method === "GET" && paths[op.path].post ? baseName + suffix : baseName;
 		if (!namespaces[nsName]) {
 			namespaces[nsName] = [];
 		}
@@ -587,14 +606,22 @@ async function main() {
 		"",
 		"import type { PosttuHttpMethod, PosttuPaths } from \"./openapi\";",
 		"",
+		'import type { PosttuReceipt } from "../errors";',
+		"",
+		"export const platformWriteFields: Readonly<Record<string, readonly string[]>> = {",
+		...Object.entries(platformWriteFields).map(([path, keys]) => `\t${JSON.stringify(path)}: ${JSON.stringify(keys)},`),
+		"};",
+		"",
 		"export interface PosttuRequestOptions {",
+		"\t/** Receives idempotency metadata separately from a successful payload. */",
+		"\tonReceipt?: (receipt: PosttuReceipt) => void;",
 		"\t/** Additional headers merged with the request headers. */",
 		"\theaders?: Record<string, string>;",
 		"\t/** Optional AbortSignal to cancel the request. */",
 		"\tsignal?: AbortSignal;",
 		"\t/** Per-request timeout override in milliseconds. */",
 		"\ttimeoutMs?: number;",
-		"\t/** Per-request maximum retry count override. */",
+		"\t/** Per-request retry limit. A positive override opts writes into replay. Use only for idempotent operations. */",
 		"\tmaxRetries?: number;",
 		"}",
 		"",

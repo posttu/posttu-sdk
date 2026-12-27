@@ -1,5 +1,6 @@
 import type { PostDetail, UploadMedia } from "./generated/openapi";
-import { PosttuApiError } from "./errors";
+import { PosttuApiError, readPosttuSuccess, type PosttuReceipt } from "./errors";
+import { isPosttuRead } from "./retry";
 import {
 	createPosttuNamespaces,
 	type AutomationsNamespace,
@@ -55,6 +56,8 @@ export interface PublishingPostsNamespace extends PostsNamespace {
 }
 
 export interface PosttuClientOptions {
+	/** Receives replay or storage metadata on success. A per-call handler overrides this one. */
+	onReceipt?: (receipt: PosttuReceipt) => void;
 	/**
 	 * Posttu API key (`Authorization: Bearer <apiKey>`).
 	 * Falls back to `process.env.POSTTU_API_KEY` when omitted in Node/Bun runtimes.
@@ -64,7 +67,7 @@ export interface PosttuClientOptions {
 	baseUrl?: string;
 	/** Default request timeout in milliseconds. Defaults to `30000` (30s). */
 	timeoutMs?: number;
-	/** Maximum number of automatic retries on 429 and 502/503/504 responses. Defaults to `2`. */
+	/** Retry limit for reads on network errors and 429/502/503/504. Defaults to 2. Writes require a per-request opt-in. */
 	maxRetries?: number;
 	/** Custom Fetch API implementation (defaults to `globalThis.fetch`). */
 	fetch?: typeof globalThis.fetch;
@@ -108,29 +111,10 @@ const DEFAULT_TIMEOUT_MS = 30_000;
 const DEFAULT_MAX_RETRIES = 2;
 const BASE_RETRY_DELAY_MS = 250;
 const MAX_RETRY_JITTER_MS = 150;
-const RETRYABLE_STATUS_CODES = new Set([429, 502, 503, 504]);
 
 function readEnvApiKey(): string | undefined {
 	const maybeProcess = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process;
 	return maybeProcess?.env?.POSTTU_API_KEY;
-}
-
-function parseRetryAfterMs(headerValue: string | null): number | undefined {
-	if (!headerValue) return undefined;
-	const trimmed = headerValue.trim();
-	if (!trimmed) return undefined;
-
-	if (/^\d+(\.\d+)?$/.test(trimmed)) {
-		const seconds = Number.parseFloat(trimmed);
-		return Number.isFinite(seconds) && seconds >= 0 ? Math.round(seconds * 1000) : undefined;
-	}
-
-	const targetMs = Date.parse(trimmed);
-	if (!Number.isNaN(targetMs)) {
-		return Math.max(0, targetMs - Date.now());
-	}
-
-	return undefined;
 }
 
 function interpolatePath(template: string, params?: Record<string, string>): string {
@@ -165,10 +149,6 @@ function serializeQueryString(query: unknown): string {
 
 	const serialized = searchParams.toString();
 	return serialized ? `?${serialized}` : "";
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-	return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 function sleepWithAbort(delayMs: number, signal?: AbortSignal): Promise<void> {
@@ -243,6 +223,7 @@ export class Posttu implements PosttuNamespaces {
 	private readonly maxRetries: number;
 	private readonly fetchImpl: typeof globalThis.fetch;
 	private readonly defaultHeaders: Record<string, string>;
+	private readonly onReceipt?: (receipt: PosttuReceipt) => void;
 
 	public readonly posts: PublishingPostsNamespace;
 	public readonly calendar: CalendarNamespace;
@@ -293,6 +274,7 @@ export class Posttu implements PosttuNamespaces {
 		this.maxRetries = Math.max(0, options.maxRetries ?? DEFAULT_MAX_RETRIES);
 		this.fetchImpl = fetchFn;
 		this.defaultHeaders = { ...(options.defaultHeaders ?? {}) };
+		this.onReceipt = options.onReceipt;
 
 		const namespaces = createPosttuNamespaces(
 			<TResponse>(req: RawRequest): Promise<TResponse> => this.executeRaw<TResponse>(req),
@@ -366,7 +348,7 @@ export class Posttu implements PosttuNamespaces {
 					if (signal.aborted) break;
 					if (error instanceof PosttuApiError) {
 						if (error.status === 404) return result("unconfirmed");
-						if (!RETRYABLE_STATUS_CODES.has(error.status)) throw error;
+						if (!error.canRetry) throw error;
 						delay = Math.max(delay, error.retryAfterMs ?? (error.status === 429 ? 60_000 : 0));
 					} else {
 						return result("unconfirmed");
@@ -430,7 +412,7 @@ export class Posttu implements PosttuNamespaces {
 					if (state.status === "FAILED")
 						throw new Error((state.reason ?? "Verification failed") + " for " + mediaId);
 				} catch (error) {
-					if (!(error instanceof PosttuApiError) || error.status !== 429) throw error;
+					if (!(error instanceof PosttuApiError) || error.status !== 429 || !error.canRetry) throw error;
 					delay = Math.max(delay, error.retryAfterMs ?? 60000);
 				}
 			}
@@ -473,6 +455,7 @@ export class Posttu implements PosttuNamespaces {
 			options: input
 				? {
 						headers: input.headers,
+						onReceipt: input.onReceipt,
 						signal: input.signal,
 						timeoutMs: input.timeoutMs,
 						maxRetries: input.maxRetries,
@@ -486,15 +469,10 @@ export class Posttu implements PosttuNamespaces {
 		const queryString = serializeQueryString(req.query);
 		const url = `${this.baseUrl}${resolvedPath}${queryString}`;
 
-		// A write can succeed remotely even if the caller never receives its response.
-		const avoidReplay =
-			(req.method !== "GET" && req.path.startsWith("/api/v1/posts/")) ||
-			(req.method === "POST" &&
-				(req.path === "/api/v1/webhooks" ||
-					req.path === "/api/media/upload" ||
-					req.path.startsWith("/api/v1/broadcasts/") ||
-					/\/(send(?:-message|-mass-message)?|broadcasts)$/.test(req.path)));
-		const maxRetries = Math.max(0, req.options?.maxRetries ?? (avoidReplay ? 0 : this.maxRetries));
+		// A lost response can hide a completed write. Only a per-call option can authorize replay.
+		const defaultRetries = isPosttuRead(req.method, req.path) ? this.maxRetries : 0;
+		const retryLimit = req.options?.maxRetries ?? defaultRetries;
+		const maxRetries = Number.isFinite(retryLimit) ? Math.max(0, Math.floor(retryLimit)) : 0;
 		const timeoutMs = req.options?.timeoutMs ?? this.timeoutMs;
 		const userSignal = req.options?.signal;
 
@@ -534,35 +512,19 @@ export class Posttu implements PosttuNamespaces {
 				continue;
 			}
 
-			cleanup();
-
-			const retryAfterMs = parseRetryAfterMs(response.headers.get("retry-after"));
-
-			if (response.ok) {
-				if (response.status === 204) {
-					return undefined as TResponse;
+			let error: PosttuApiError;
+			try {
+				if (response.ok) {
+					return (await readPosttuSuccess(
+						response, req.method, resolvedPath, req.options?.onReceipt ?? this.onReceipt,
+					)) as TResponse;
 				}
-				const text = await response.text();
-				if (!text) {
-					return undefined as TResponse;
-				}
-				try {
-					return JSON.parse(text) as TResponse;
-				} catch {
-					return text as TResponse;
-				}
+				error = await PosttuApiError.fromResponse(response, req.method, resolvedPath);
+			} finally {
+				cleanup();
 			}
-
-			if (RETRYABLE_STATUS_CODES.has(response.status) && attempt < maxRetries) {
-				const delayMs =
-					response.status === 429 && retryAfterMs !== undefined
-						? retryAfterMs
-						: this.computeBackoffMs(attempt);
-				await sleepWithAbort(delayMs, userSignal);
-				continue;
-			}
-
-			throw await this.buildApiError(response, req.method, resolvedPath, retryAfterMs);
+			if (!error.canRetry || attempt >= maxRetries) throw error;
+			await sleepWithAbort(Math.max(error.retryAfterMs ?? 0, this.computeBackoffMs(attempt)), userSignal);
 		}
 	}
 
@@ -570,66 +532,6 @@ export class Posttu implements PosttuNamespaces {
 		const exponential = BASE_RETRY_DELAY_MS * 2 ** attempt;
 		const jitter = Math.floor(Math.random() * MAX_RETRY_JITTER_MS);
 		return exponential + jitter;
-	}
-
-	private async buildApiError(
-		response: Response,
-		method: string,
-		endpoint: string,
-		retryAfterMs: number | undefined,
-	): Promise<PosttuApiError> {
-		let rawText = "";
-		try {
-			rawText = await response.text();
-		} catch {
-			rawText = "";
-		}
-
-		let parsed: unknown;
-		if (rawText) {
-			try {
-				parsed = JSON.parse(rawText);
-			} catch {
-				parsed = undefined;
-			}
-		}
-
-		let message = `Posttu API error (${response.status} ${response.statusText || "Error"})`;
-		let code: string | undefined;
-		let details: unknown;
-
-		if (isRecord(parsed)) {
-			if (typeof parsed.error === "string" && parsed.error.trim()) {
-				message = parsed.error;
-			} else if (typeof parsed.message === "string" && parsed.message.trim()) {
-				message = parsed.message;
-			}
-
-			if (typeof parsed.code === "string") {
-				code = parsed.code;
-			}
-
-			if ("details" in parsed) {
-				details = parsed.details;
-			} else {
-				details = parsed;
-			}
-		} else if (rawText.trim()) {
-			message = rawText.trim();
-		}
-
-		const requestId = response.headers.get("x-request-id") ?? undefined;
-
-		return new PosttuApiError({
-			status: response.status,
-			endpoint,
-			method,
-			code,
-			message,
-			details,
-			retryAfterMs,
-			requestId,
-		});
 	}
 }
 

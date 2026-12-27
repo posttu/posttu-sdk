@@ -7,13 +7,42 @@
 
 Zero-dependency TypeScript SDK for the **[Posttu API](https://posttu.com)** — automate **OnlyFans**, **Fansly**, **Fanvue**, and **18+ social platforms** (X/Twitter, Instagram, LinkedIn, TikTok, YouTube, Threads, Bluesky, Facebook, Pinterest, Reddit, Snapchat, Mastodon, Google Business, RedGifs) plus unified inbox, social listening, workflow automation, **164 public scrapers**, and Svix webhook signature verification.
 
-- **713 strongly typed operations** across **697 paths** generated directly from the OpenAPI 3.1 specification (zero `any`)
+- **Strongly typed operations** generated directly from the OpenAPI 3.1 specification (zero `any`)
 - **Zero runtime dependencies** — powered by native `fetch` and Web Crypto (`crypto.subtle`)
 - **Universal runtime support** — Node.js 18+, Bun, Deno, Cloudflare Workers, Vercel Edge, and Next.js
-- **Built-in resilience** — automatic exponential backoff + jitter retries on `429` (honoring `Retry-After`) and `502/503/504`
+- **Read retries** with exponential backoff, jitter and support for `Retry-After`
 - **Built-in Svix webhook verification** — constant-time HMAC-SHA256 verification with zero Node-only dependencies
 
 ---
+
+## Upgrading to SDK 5
+
+Existing methods still use their original HTTP verbs. SDK 5 adds typed GET alternatives and corrects response types, required selectors and optional profile fields. Run TypeScript checks before upgrading. Legacy type exports remain available for existing integrations. Treat authorized OnlyFans, Fansly and RedGIFs data as provider-owned, and check the Posttu success flag before inspecting that data.
+
+On keyed platform writes, pass `{ headers: { "Idempotency-Key": intentId } }` as the request options. Save the key with the intent and use the same credential, operation and payload for recovery. A replay can return the original error. Check `PosttuApiError.code`, `requestId`, `details` and any confirmed IDs before deciding what remains to do. Never issue a new key just to bypass a conflict.
+
+### Acknowledgements and replay metadata
+
+A successful HTTP status alone cannot confirm a platform write. If required acknowledgement fields are missing, the SDK throws a non-retryable `PosttuApiError` with `outcome: "unconfirmed"`. Check the destination before considering another action. Explicitly bodyless endpoints and confirmed OnlyFans posts retain their existing response shapes.
+
+Set `onReceipt` on the client or on one request to observe replay and storage headers separately from the returned payload. The per-request observer takes precedence. The observer runs only when the server supplies receipt metadata on a successful response. Observer failures do not change the result or trigger a retry. On a failed response, inspect `PosttuApiError.receipt`.
+
+```ts
+const result = await posttu.twitter.postsDelete(
+  { channelId, tweetIds: ["101"] },
+  {
+    headers: { "Idempotency-Key": intentId },
+    onReceipt(receipt) {
+      if (receipt.status === "unconfirmed") {
+        console.warn("Receipt storage failed. Verify the returned IDs manually. Do not resubmit.", receipt.requestId);
+      }
+      if (receipt.replayed) console.info("Saved receipt", receipt.originalRequestId);
+    },
+  },
+);
+```
+
+A storage warning can accompany a confirmed provider action. Keep the returned IDs. A replay can include both the current `requestId` and `originalRequestId`. The SDK exposes neither credentials nor the submitted key in receipt metadata.
 
 ## Installation
 
@@ -52,7 +81,7 @@ const posttu = new Posttu({
   apiKey: process.env.POSTTU_API_KEY, // Required (or set POSTTU_API_KEY env var)
   baseUrl: "https://posttu.com",      // Default: "https://posttu.com"
   timeoutMs: 30_000,                  // Default: 30000ms
-  maxRetries: 2,                      // Default: 2 retries on 429 & 502/503/504
+  maxRetries: 2,                      // Up to 2 retries for eligible reads
   defaultHeaders: {
     "X-Client-App": "my-integration",
   },
@@ -210,11 +239,28 @@ for (const post of data.posts) {
 
 Use `new` (default) or `recent` for latest, `old` or `oldest` for oldest first, `best` for the Views ranking, and `trending` for trending clips. Pass `data.nextCursor` with the same order, type and limit for the next page. Deduplicate trending clips by ID across pages.
 
+### Platform reads with GET or POST
+
+Use the GET method when your server supports it. Existing calls keep sending JSON by POST. Choose one method per operation. The SDK never switches verbs on failure.
+
+| Read | GET with query parameters | Existing POST with a JSON body |
+| --- | --- | --- |
+| Bluesky account | `posttu.bluesky.accountMeGet({ channelId })` | `posttu.bluesky.accountMe({ channelId })` |
+| Bluesky posts | `posttu.bluesky.posts({ channelId, limit: 10 })` | `posttu.bluesky.postsList({ channelId, limit: 10 })` |
+| One Bluesky post | `posttu.bluesky.postsItem({ channelId, postId })` | `posttu.bluesky.postsGet({ channelId, postId: [postId] })` |
+| Fanvue subscribers | `posttu.fanvue.subscribersQuery({ channelId })` | `posttu.fanvue.subscribers({ channelId })` |
+
+The existing `posttu.onlyfans.subscribersCount({ channelId })` still uses GET.
+
 ### Typed Low-Level Requests (`posttu.request`)
 
 Call any documented OpenAPI operation directly with full compile-time checking of path parameters, query parameters, JSON body, and response types:
 
 ```ts
+const account = await posttu.request("GET", "/api/v1/bluesky/account/me", {
+  query: { channelId: "ch_bsky_123" },
+});
+
 const keywords = await posttu.request("GET", "/api/v1/inbox/listening/keywords");
 
 const post = await posttu.request("GET", "/api/v1/posts/{id}", {
@@ -263,7 +309,11 @@ export async function POST(req: Request): Promise<Response> {
 
 ## Error Handling & Retries
 
-All non-2xx responses throw a structured `PosttuApiError`. On retryable operations, rate limits (`429`, honoring `Retry-After`) and transient gateway errors (`502`, `503`, `504`) are retried automatically with exponential backoff and jitter.
+A failed HTTP response throws `PosttuApiError`. Inspect `code`, `requestId` and `details` for recovery instructions and item receipts. After a partial or unconfirmed write, check the affected destinations before sending anything again.
+
+GETs and explicitly reviewed POST reads retry network failures and HTTP `429`, `502`, `503` or `504` up to twice by default. The SDK honors `Retry-After`, `retryable: false`, partial results and unconfirmed outcomes. Other requests have zero retries even when the client sets `maxRetries`. A positive per-request `maxRetries` opts into replay. Use it only when the operation is safe to repeat.
+
+Platform requests can fail even with HTTP 200. A malformed response or an explicit failure in the response body is reported as an error. The HTTP status and available request ID are preserved. The request timeout includes reading the response body. If the error body is interrupted, check the destination before repeating a write.
 
 ```ts
 import { PosttuApiError } from "@posttu/sdk";
@@ -281,6 +331,10 @@ try {
       endpoint: err.endpoint,
       code: err.code,
       message: err.message,
+      requestId: err.requestId,
+      outcome: err.outcome,
+      partial: err.partial,
+      retryable: err.retryable,
       retryAfterMs: err.retryAfterMs,
       details: err.details,
     });
@@ -295,8 +349,8 @@ try {
 | Category | Namespaces |
 | --- | --- |
 | **Core** | `posts`, `calendar`, `media`, `tags`, `inbox`, `listening`, `broadcasts`, `automations`, `webhooks`, `workflows`, `profile` |
-| **Creator Platforms** | `onlyfans` (29 ops), `fansly` (83 ops), `fanvue` (103 ops) |
-| **Mainstream & Communities** | `twitter` (15), `instagram` (19), `linkedin` (19), `tiktok` (13), `youtube` (8), `threads` (17), `bluesky` (23), `facebook` (22), `pinterest` (22), `reddit` (19), `snapchat` (14), `mastodon` (38), `googleBusiness` (11), `redgifs` (12) |
+| **Creator Platforms** | `onlyfans`, `fansly`, `fanvue` |
+| **Mainstream & Communities** | `twitter`, `instagram`, `linkedin`, `tiktok`, `youtube`, `threads`, `bluesky`, `facebook`, `pinterest`, `reddit`, `snapchat`, `mastodon`, `googleBusiness`, `redgifs` |
 | **Public Scrapers** | `scrape` (164 ops across `tiktok`, `instagram`, `youtube`, `twitter`, `reddit`, `linkedin`, `facebook`, `github`, `google`, `rumble`, `truthsocial`, `threads`, `bluesky`, `pinterest`, `twitch`, `appleMusic`, `spotify`, `soundcloud`, `kwai`, `kick`, `snapchat`, `amazon`, plus `linktree`, `komi`, `pillar`, `linkbio`, `linkme`) |
 
 ---
@@ -347,7 +401,7 @@ Post creation, upload URL requests and direct sends default to zero retries. For
 
 ### Confirm delivery
 
-Use `posts:read` to check each ID after a `posts:write` request. Keep a stable idempotency key per logical submission and supply it as `{ headers: { "Idempotency-Key": key } }` in the second argument of `posts.create`. The SDK avoids automatic create replays by default. On HTTP 502, save the IDs and outcomes in `PosttuApiError.details` and reconcile each one before another write.
+Use `posts:read` to check each ID after a `posts:write` request. Keep a stable idempotency key per logical submission and supply it as `{ headers: { "Idempotency-Key": key } }` in the second argument of `posts.create`. The SDK avoids automatic create replays by default. On HTTP 409, save the IDs and outcomes in `PosttuApiError.details` and reconcile each one before another write.
 
 ```ts
 const result = await posttu.posts.waitForPublish("post_123", { timeoutMs: 120_000 });
@@ -357,3 +411,7 @@ for (const target of page.data) console.log(target.id, target.publishing.nextAct
 ```
 
 The helper reads the requested destination immediately. It backs off between reads and honors `checkAfter` and `Retry-After`. The default budget is 120 seconds. Pass an `AbortSignal` as `signal` to cancel. Outcomes are `published`, `stopped` for a terminal state or a required action, `unconfirmed` for an uncertain or unreadable result and `timeout` for an expired wait. The last known post is null if the first read never succeeded. Authentication errors still throw. [Track publishing and retries](https://docs.posttu.com/guides/publishing-status).
+
+## Publishing a release
+
+After merging the version and lockfile update, run **Publish verified package** from the GitHub Actions tab on `main`. It installs locked dependencies, checks types, builds and tests the package, then publishes it with npm provenance. Configure the package's npm trusted publisher for this repository and `publish.yml`, or use a scoped `NPM_TOKEN` Actions secret. Never commit registry credentials.
