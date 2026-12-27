@@ -156,11 +156,11 @@ it("keeps Fansly provider fields opaque only after verifying a receipt", async (
 		const path = "/api/v1/fansly/" + op;
 		const envelope = (data: unknown) => ({ success: true, data });
 		const decode = (data: unknown) => readPosttuSuccess(Response.json(envelope(data)), "POST", path);
-		for (const missing of [null, {}, { id: "0" }, { id: -1 }]) {
+		for (const missing of [null, {}, { id: "0" }, { id: "000" }, { id: -1 }]) {
 			await expect(decode(missing)).rejects.toMatchObject({ outcome: "unconfirmed", canRetry: false });
 		}
 		const alternate = op.startsWith("posts/") ? { postId: "42" } : { response: { id: "42" } };
-		for (const data of [alternate, { id: "42", status: 500, success: false }]) {
+		for (const data of [alternate, { id: "10000000000000000001" }, { id: "42", status: 500, success: false }]) {
 			await expect(decode(data)).resolves.toEqual(envelope(data));
 		}
 	}

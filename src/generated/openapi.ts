@@ -1887,7 +1887,10 @@ export type FanslyCreateCommentApiInput = {
 
 export type FanslyCreateCommentResponse = {
 	success: true;
-	data: (FanslyPost | {
+	data: ((FanslyPost & {
+		id: (string | number);
+		[key: string]: unknown;
+	}) | {
 		id: (string | number);
 		[key: string]: unknown;
 	} | {
@@ -1959,7 +1962,10 @@ export type FanslyCreateReplyApiInput = {
 
 export type FanslyCreateReplyResponse = {
 	success: true;
-	data: (FanslyPost | {
+	data: ((FanslyPost & {
+		id: (string | number);
+		[key: string]: unknown;
+	}) | {
 		id: (string | number);
 		[key: string]: unknown;
 	} | {
@@ -2193,7 +2199,10 @@ export type FanslyEditPostApiInput = {
 
 export type FanslyEditPostResponse = {
 	success: true;
-	data: (FanslyPost | {
+	data: ((FanslyPost & {
+		id: (string | number);
+		[key: string]: unknown;
+	}) | {
 		id: (string | number);
 		[key: string]: unknown;
 	} | {
@@ -3106,7 +3115,10 @@ export type FanslySendMessageApiInput = {
 
 export type FanslySendMessageResponse = {
 	success: true;
-	data: (FanslyMessage | {
+	data: ((FanslyMessage & {
+		id: (string | number);
+		[key: string]: unknown;
+	}) | {
 		id: (string | number);
 		[key: string]: unknown;
 	} | {

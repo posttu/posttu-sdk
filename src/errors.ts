@@ -224,7 +224,7 @@ function isOnlyFansReceiptId(value: unknown): boolean {
 
 function hasFanslyReceipt(path: string, data: unknown): boolean {
 	const valid = (id: unknown) => typeof id === "string"
-		? /^[\w.-]{1,256}$/.test(id) && id !== "0"
+		? /^[\w.-]{1,256}$/.test(id) && !/^0+$/.test(id)
 		: typeof id === "number" && Number.isSafeInteger(id) && id > 0;
 	switch (path) {
 		case "/api/v1/fansly/conversations/message/send":
