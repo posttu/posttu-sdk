@@ -9030,6 +9030,13 @@ export type PostBulkStatusResponse = {
 };
 
 export type PostBulkUploadResponse = {
+	causeCode?: string;
+	retryAfter?: number;
+	code?: string;
+	requestId?: string;
+	retryable?: boolean;
+	partial?: boolean;
+	outcome?: string;
 	outcomes?: Array<{
 		id: string;
 		accepted: boolean;
@@ -9144,6 +9151,8 @@ export type PostDetail = {
 };
 
 export type PostDispatchFailure = {
+	causeCode?: string;
+	retryAfter?: number;
 	code?: "PARTIAL_WRITE" | "UNCONFIRMED";
 	requestId?: string;
 	partial?: boolean;
@@ -10626,7 +10635,7 @@ export type SubmissionError = {
 	requestId?: string;
 	partial?: boolean;
 	retryable?: boolean;
-	outcome?: "partial_write" | "unconfirmed";
+	outcome?: "partial_write" | "unconfirmed" | "rejected";
 	retryAfter?: number;
 	stage?: string;
 	providerStatus?: number;
@@ -10641,6 +10650,16 @@ export type SubmissionError = {
 		messageIds?: Array<string>;
 		commentId?: string;
 		postId?: string | null;
+		campaignId?: string;
+		scope?: string;
+		results?: Array<{
+			platform: string;
+			channelId: string;
+			jobId?: string;
+			status: number;
+			error?: string;
+			[key: string]: unknown;
+		}>;
 		[key: string]: unknown;
 	} | null;
 	[key: string]: unknown;
