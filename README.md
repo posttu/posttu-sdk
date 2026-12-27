@@ -239,16 +239,21 @@ for (const post of data.posts) {
 
 Use `new` (default) or `recent` for latest, `old` or `oldest` for oldest first, `best` for the Views ranking, and `trending` for trending clips. Pass `data.nextCursor` with the same order, type and limit for the next page. Deduplicate trending clips by ID across pages.
 
-### Platform reads with GET or POST
+### Connected platform reads
 
-Use the GET method when your server supports it. Existing calls keep sending JSON by POST. Choose one method per operation. The SDK never switches verbs on failure.
+Use the method on the [endpoint page](https://docs.posttu.com/api-reference/overview#read-connected-accounts-and-posts). Simple lookups and lists use GET. Filtered reports, searches and batches use JSON POST. Existing calls keep their original verb, including GET aliases with fewer options. The SDK never switches verbs on failure.
 
-| Read | GET with query parameters | Existing POST with a JSON body |
-| --- | --- | --- |
-| Bluesky account | `posttu.bluesky.accountMeGet({ channelId })` | `posttu.bluesky.accountMe({ channelId })` |
-| Bluesky posts | `posttu.bluesky.posts({ channelId, limit: 10 })` | `posttu.bluesky.postsList({ channelId, limit: 10 })` |
-| One Bluesky post | `posttu.bluesky.postsItem({ channelId, postId })` | `posttu.bluesky.postsGet({ channelId, postId: [postId] })` |
-| Fanvue subscribers | `posttu.fanvue.subscribersQuery({ channelId })` | `posttu.fanvue.subscribers({ channelId })` |
+```ts
+await posttu.bluesky.accountMeGet({ channelId });
+await posttu.fanvue.followersGet({ channelId: fanvueChannelId, page: 2, size: 15 });
+await posttu.fanvue.earnings({
+  channelId: fanvueChannelId,
+  source: ["subscription", "tip"],
+  startDate: "2026-01-01T00:00:00Z",
+});
+```
+
+Use `posttu.bluesky.postsItem({ channelId, postId })` for one post. Use `posttu.bluesky.postsGet({ channelId, postId: [postId] })` for a batch.
 
 The existing `posttu.onlyfans.subscribersCount({ channelId })` still uses GET.
 

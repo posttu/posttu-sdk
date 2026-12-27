@@ -16371,21 +16371,37 @@ export interface PosttuPaths {
 	"GET /api/v1/fanvue/account/warnings": {
 		query: {
 			channelId: string;
+			page?: number;
+			size?: number;
 		};
 		response: FanvueUserAccountWarningsResponse;
 	};
 	"POST /api/v1/fanvue/account/warnings": {
-		body: FanvueApiBaseInput;
+		body: {
+			channelId: string;
+			page?: number;
+			size?: number;
+			[key: string]: unknown;
+		};
 		response: FanvueUserAccountWarningsResponse;
 	};
 	"GET /api/v1/fanvue/account/media/flagged": {
 		query: {
 			channelId: string;
+			page?: number;
+			size?: number;
+			status?: "in_review" | "removed";
 		};
 		response: FanvueUserAccountMediaFlaggedResponse;
 	};
 	"POST /api/v1/fanvue/account/media/flagged": {
-		body: FanvueApiBaseInput;
+		body: {
+			channelId: string;
+			page?: number;
+			size?: number;
+			status?: "in_review" | "removed";
+			[key: string]: unknown;
+		};
 		response: FanvueUserAccountMediaFlaggedResponse;
 	};
 	"POST /api/v1/fanvue/fans/block": {
@@ -16421,11 +16437,20 @@ export interface PosttuPaths {
 	"GET /api/v1/fanvue/account/notifications": {
 		query: {
 			channelId: string;
+			limit?: number;
+			cursor?: string;
+			eventType?: number;
 		};
 		response: FanvueUserNotificationsResponse;
 	};
 	"POST /api/v1/fanvue/account/notifications": {
-		body: FanvueApiBaseInput;
+		body: {
+			channelId: string;
+			limit?: number;
+			cursor?: string;
+			eventType?: number;
+			[key: string]: unknown;
+		};
 		response: FanvueUserNotificationsResponse;
 	};
 	"GET /api/v1/fanvue/subscribers": {
@@ -16454,11 +16479,18 @@ export interface PosttuPaths {
 	"GET /api/v1/fanvue/followers": {
 		query: {
 			channelId: string;
+			page?: number;
+			size?: number;
 		};
 		response: FanvueUserFollowersResponse;
 	};
 	"POST /api/v1/fanvue/followers": {
-		body: FanvueApiBaseInput;
+		body: {
+			channelId: string;
+			page?: number;
+			size?: number;
+			[key: string]: unknown;
+		};
 		response: FanvueUserFollowersResponse;
 	};
 	"GET /api/v1/fanvue/subscribers/online": {
@@ -16469,18 +16501,32 @@ export interface PosttuPaths {
 		response: FanvueUserSubscribersOnlineResponse;
 	};
 	"POST /api/v1/fanvue/subscribers/online": {
-		body: FanvueCreatorUuidApiInput;
+		body: {
+			channelId: string;
+			creatorUserUuid: string;
+			limit?: number;
+			subscriberUuids?: string;
+			[key: string]: unknown;
+		};
 		response: FanvueUserSubscribersOnlineResponse;
 	};
 	"GET /api/v1/fanvue/fans/blocked": {
 		query: {
 			channelId: string;
 			creatorUserUuid: string;
+			page?: number;
+			size?: number;
 		};
 		response: FanvueUserBlockedResponse;
 	};
 	"POST /api/v1/fanvue/fans/blocked": {
-		body: FanvueCreatorUuidApiInput;
+		body: {
+			channelId: string;
+			creatorUserUuid: string;
+			page?: number;
+			size?: number;
+			[key: string]: unknown;
+		};
 		response: FanvueUserBlockedResponse;
 	};
 	"POST /api/v1/fanvue/posts/create": {
@@ -16544,33 +16590,58 @@ export interface PosttuPaths {
 			channelId: string;
 			creatorUserUuid: string;
 			uuid: string;
+			page?: number;
+			size?: number;
 		};
 		response: FanvuePostsCommentsResponse;
 	};
 	"POST /api/v1/fanvue/posts/comments": {
-		body: FanvueCreatorListUuidApiInput;
+		body: {
+			channelId: string;
+			creatorUserUuid: string;
+			uuid: string;
+			page?: number;
+			size?: number;
+			[key: string]: unknown;
+		};
 		response: FanvuePostsCommentsResponse;
 	};
 	"GET /api/v1/fanvue/posts/likes": {
 		query: {
 			channelId: string;
 			uuid: string;
+			page?: number;
+			size?: number;
 		};
 		response: FanvuePostsLikesResponse;
 	};
 	"POST /api/v1/fanvue/posts/likes": {
-		body: FanvueUuidApiInput;
+		body: {
+			channelId: string;
+			uuid: string;
+			page?: number;
+			size?: number;
+			[key: string]: unknown;
+		};
 		response: FanvuePostsLikesResponse;
 	};
 	"GET /api/v1/fanvue/posts/tips": {
 		query: {
 			channelId: string;
 			uuid: string;
+			page?: number;
+			size?: number;
 		};
 		response: FanvuePostsTipsResponse;
 	};
 	"POST /api/v1/fanvue/posts/tips": {
-		body: FanvueUuidApiInput;
+		body: {
+			channelId: string;
+			uuid: string;
+			page?: number;
+			size?: number;
+			[key: string]: unknown;
+		};
 		response: FanvuePostsTipsResponse;
 	};
 	"GET /api/v1/fanvue/conversations": {
@@ -16642,7 +16713,13 @@ export interface PosttuPaths {
 		response: FanvueChatMessageDeleteResponse;
 	};
 	"POST /api/v1/fanvue/conversations/messages/batch": {
-		body: FanvueApiBaseInput;
+		body: {
+			channelId: string;
+			chatUuids: Array<string>;
+			sinceMessageUuid?: string;
+			limit?: number;
+			[key: string]: unknown;
+		};
 		response: FanvueChatMessagesBatchResponse;
 	};
 	"GET /api/v1/fanvue/conversations/message/media": {
@@ -16655,22 +16732,43 @@ export interface PosttuPaths {
 		response: FanvueChatMessageMediaResponse;
 	};
 	"POST /api/v1/fanvue/conversations/message/media": {
-		body: FanvueMessageApiInput;
+		body: {
+			channelId: string;
+			userUuid: string;
+			messageUuid: string;
+			mediaUuids: string;
+			variants?: string;
+			[key: string]: unknown;
+		};
 		response: FanvueChatMessageMediaResponse;
 	};
 	"GET /api/v1/fanvue/conversations/media": {
 		query: {
 			channelId: string;
 			userUuid: string;
+			cursor?: string;
+			mediaType?: "image" | "video" | "audio" | "document";
+			limit?: number;
 		};
 		response: FanvueChatMediaResponse;
 	};
 	"POST /api/v1/fanvue/conversations/media": {
-		body: FanvueUserUuidApiInput;
+		body: {
+			channelId: string;
+			userUuid: string;
+			cursor?: string;
+			mediaType?: "image" | "video" | "audio" | "document";
+			limit?: number;
+			[key: string]: unknown;
+		};
 		response: FanvueChatMediaResponse;
 	};
 	"POST /api/v1/fanvue/conversations/messages/statuses": {
-		body: FanvueApiBaseInput;
+		body: {
+			channelId: string;
+			userUuids: Array<string>;
+			[key: string]: unknown;
+		};
 		response: FanvueChatMessagesStatusesResponse;
 	};
 	"POST /api/v1/fanvue/conversations/typing": {
@@ -16680,11 +16778,20 @@ export interface PosttuPaths {
 	"GET /api/v1/fanvue/broadcasts": {
 		query: {
 			channelId: string;
+			page?: number;
+			size?: number;
+			includeDeleted?: boolean;
 		};
 		response: FanvueChatMassListResponse;
 	};
 	"POST /api/v1/fanvue/broadcasts/list": {
-		body: FanvueApiBaseInput;
+		body: {
+			channelId: string;
+			page?: number;
+			size?: number;
+			includeDeleted?: boolean;
+			[key: string]: unknown;
+		};
 		response: FanvueChatMassListResponse;
 	};
 	"POST /api/v1/fanvue/broadcasts/update": {
@@ -16702,7 +16809,16 @@ export interface PosttuPaths {
 		response: FanvueInsightsEarningsResponse;
 	};
 	"POST /api/v1/fanvue/earnings": {
-		body: FanvueApiBaseInput;
+		body: {
+			channelId: string;
+			startDate?: string;
+			endDate?: string;
+			source?: Array<"all" | "affiliate" | "appStore" | "checkoutLink" | "fanExperience" | "mediaLink" | "message" | "post" | "referral" | "renewal" | "subscription" | "tip" | "giveaway" | "refund" | "chargeback">;
+			transactionOrderIds?: Array<string>;
+			cursor?: string;
+			size?: number;
+			[key: string]: unknown;
+		};
 		response: FanvueInsightsEarningsResponse;
 	};
 	"GET /api/v1/fanvue/earnings/percentile": {
@@ -16716,25 +16832,42 @@ export interface PosttuPaths {
 		response: FanvueInsightsEarningsPercentileResponse;
 	};
 	"POST /api/v1/fanvue/fans/bulk": {
-		body: FanvueApiBaseInput;
+		body: {
+			channelId: string;
+			fanUuids: Array<string>;
+			[key: string]: unknown;
+		};
 		response: FanvueInsightsFansBulkResponse;
 	};
 	"POST /api/v1/fanvue/fans/batch": {
-		body: FanvueApiBaseInput;
+		body: {
+			channelId: string;
+			userUuids: Array<string>;
+			[key: string]: unknown;
+		};
 		response: FanvueInsightsFansBatchResponse;
 	};
 	"POST /api/v1/fanvue/fans/profiles/batch": {
-		body: FanvueApiBaseInput;
+		body: {
+			channelId: string;
+			userUuids: Array<string>;
+			[key: string]: unknown;
+		};
 		response: FanvueInsightsFansProfilesBatchResponse;
 	};
 	"GET /api/v1/fanvue/fans/retention": {
 		query: {
 			channelId: string;
+			periods?: number;
 		};
 		response: FanvueInsightsFansRetentionResponse;
 	};
 	"POST /api/v1/fanvue/fans/retention": {
-		body: FanvueApiBaseInput;
+		body: {
+			channelId: string;
+			periods?: number;
+			[key: string]: unknown;
+		};
 		response: FanvueInsightsFansRetentionResponse;
 	};
 	"GET /api/v1/fanvue/earnings/spending": {
@@ -16744,7 +16877,16 @@ export interface PosttuPaths {
 		response: FanvueInsightsSpendingResponse;
 	};
 	"POST /api/v1/fanvue/earnings/spending": {
-		body: FanvueApiBaseInput;
+		body: {
+			channelId: string;
+			startDate?: string;
+			endDate?: string;
+			source?: Array<"refund" | "chargeback">;
+			cursor?: string;
+			size?: number;
+			fanUuid?: string;
+			[key: string]: unknown;
+		};
 		response: FanvueInsightsSpendingResponse;
 	};
 	"GET /api/v1/fanvue/subscribers/insights": {
@@ -16754,7 +16896,14 @@ export interface PosttuPaths {
 		response: FanvueInsightsSubscribersResponse;
 	};
 	"POST /api/v1/fanvue/subscribers/insights": {
-		body: FanvueApiBaseInput;
+		body: {
+			channelId: string;
+			startDate?: string;
+			endDate?: string;
+			cursor?: string;
+			size?: number;
+			[key: string]: unknown;
+		};
 		response: FanvueInsightsSubscribersResponse;
 	};
 	"GET /api/v1/fanvue/subscribers/top-spenders": {
@@ -16764,17 +16913,29 @@ export interface PosttuPaths {
 		response: FanvueInsightsSubscribersTopSpendersResponse;
 	};
 	"POST /api/v1/fanvue/subscribers/top-spenders": {
-		body: FanvueApiBaseInput;
+		body: {
+			channelId: string;
+			startDate?: string;
+			endDate?: string;
+			page?: number;
+			size?: number;
+			[key: string]: unknown;
+		};
 		response: FanvueInsightsSubscribersTopSpendersResponse;
 	};
 	"GET /api/v1/fanvue/subscribers/unsubscribe-reasons": {
 		query: {
 			channelId: string;
+			periodStart?: string;
 		};
 		response: FanvueInsightsSubscribersUnsubscribeReasonsResponse;
 	};
 	"POST /api/v1/fanvue/subscribers/unsubscribe-reasons": {
-		body: FanvueApiBaseInput;
+		body: {
+			channelId: string;
+			periodStart?: string;
+			[key: string]: unknown;
+		};
 		response: FanvueInsightsSubscribersUnsubscribeReasonsResponse;
 	};
 	"GET /api/v1/fanvue/earnings/summary": {
@@ -16785,7 +16946,15 @@ export interface PosttuPaths {
 		response: FanvueInsightsEarningsSummaryResponse;
 	};
 	"POST /api/v1/fanvue/earnings/summary": {
-		body: FanvueCreatorUuidApiInput;
+		body: {
+			channelId: string;
+			creatorUserUuid: string;
+			startDate?: string;
+			endDate?: string;
+			granularity?: "day" | "week";
+			timezone?: string;
+			[key: string]: unknown;
+		};
 		response: FanvueInsightsEarningsSummaryResponse;
 	};
 	"GET /api/v1/fanvue/fans/insights": {
@@ -16822,7 +16991,13 @@ export interface PosttuPaths {
 		response: FanvueToolsTemplateListResponse;
 	};
 	"POST /api/v1/fanvue/templates/list": {
-		body: FanvueApiBaseInput;
+		body: {
+			channelId: string;
+			page?: number;
+			size?: number;
+			folderName?: string;
+			[key: string]: unknown;
+		};
 		response: FanvueToolsTemplateListResponse;
 	};
 	"POST /api/v1/fanvue/templates/delete": {
@@ -16832,11 +17007,18 @@ export interface PosttuPaths {
 	"GET /api/v1/fanvue/templates/folders": {
 		query: {
 			channelId: string;
+			page?: number;
+			size?: number;
 		};
 		response: FanvueToolsTemplateFoldersResponse;
 	};
 	"POST /api/v1/fanvue/templates/folders": {
-		body: FanvueApiBaseInput;
+		body: {
+			channelId: string;
+			page?: number;
+			size?: number;
+			[key: string]: unknown;
+		};
 		response: FanvueToolsTemplateFoldersResponse;
 	};
 	"GET /api/v1/fanvue/automations": {
@@ -16868,7 +17050,13 @@ export interface PosttuPaths {
 		response: FanvueToolsListsResponse;
 	};
 	"POST /api/v1/fanvue/lists": {
-		body: FanvueApiBaseInput;
+		body: {
+			channelId: string;
+			page?: number;
+			size?: number;
+			search?: string;
+			[key: string]: unknown;
+		};
 		response: FanvueToolsListsResponse;
 	};
 	"POST /api/v1/fanvue/lists/update": {
@@ -16883,11 +17071,19 @@ export interface PosttuPaths {
 		query: {
 			channelId: string;
 			uuid: string;
+			page?: number;
+			size?: number;
 		};
 		response: FanvueToolsListsMembersResponse;
 	};
 	"POST /api/v1/fanvue/lists/members": {
-		body: FanvueListUuidApiInput;
+		body: {
+			channelId: string;
+			uuid: string;
+			page?: number;
+			size?: number;
+			[key: string]: unknown;
+		};
 		response: FanvueToolsListsMembersResponse;
 	};
 	"POST /api/v1/fanvue/lists/members/add": {
@@ -16912,11 +17108,19 @@ export interface PosttuPaths {
 		query: {
 			channelId: string;
 			uuid: string;
+			page?: number;
+			size?: number;
 		};
 		response: FanvueToolsSmartListsMembersResponse;
 	};
 	"POST /api/v1/fanvue/lists/smart/members": {
-		body: FanvueListUuidApiInput;
+		body: {
+			channelId: string;
+			uuid: string;
+			page?: number;
+			size?: number;
+			[key: string]: unknown;
+		};
 		response: FanvueToolsSmartListsMembersResponse;
 	};
 	"GET /api/v1/fanvue/media/item": {
@@ -16927,7 +17131,13 @@ export interface PosttuPaths {
 		response: FanvueMediaGetUuidResponse;
 	};
 	"POST /api/v1/fanvue/media/get": {
-		body: FanvueUuidApiInput;
+		body: {
+			channelId: string;
+			uuid: string;
+			purchasedBy?: string;
+			variants?: Array<"blurred" | "main" | "thumbnail" | "thumbnail_gallery">;
+			[key: string]: unknown;
+		};
 		response: FanvueMediaGetUuidResponse;
 	};
 	"POST /api/v1/fanvue/media/delete": {
@@ -16947,7 +17157,13 @@ export interface PosttuPaths {
 		response: FanvueMediaEntitledResponse;
 	};
 	"POST /api/v1/fanvue/media/entitled": {
-		body: FanvueUuidApiInput;
+		body: {
+			channelId: string;
+			uuid: string;
+			consumerId: string;
+			variants?: Array<"blurred" | "main" | "thumbnail" | "thumbnail_gallery">;
+			[key: string]: unknown;
+		};
 		response: FanvueMediaEntitledResponse;
 	};
 	"POST /api/v1/fanvue/media/grant": {
@@ -18853,7 +19069,7 @@ export interface PosttuPaths {
 	};
 	"GET /api/v1/reddit/subreddits/flairs": {
 		query: {
-			channelId: string;
+			channelId?: string;
 			subreddit: string;
 		};
 		response: RedditUserSubredditFlairTemplatesResponse;
@@ -18864,7 +19080,7 @@ export interface PosttuPaths {
 	};
 	"GET /api/v1/reddit/subreddits/wiki": {
 		query: {
-			channelId: string;
+			channelId?: string;
 			subreddit: string;
 		};
 		response: RedditUserSubredditWikiPagesResponse;
@@ -18875,7 +19091,7 @@ export interface PosttuPaths {
 	};
 	"GET /api/v1/reddit/subreddits/wiki/page": {
 		query: {
-			channelId: string;
+			channelId?: string;
 			subreddit: string;
 			pageName: string;
 		};
