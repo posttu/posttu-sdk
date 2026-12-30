@@ -1,7 +1,7 @@
 {
   "name": "@posttu/sdk",
-  "version": "5.2.0",
-  "description": "Zero-dependency TypeScript SDK for the Posttu API — OnlyFans API, Fansly API, Fanvue API, 18+ social platforms, social listening, workflows, scrapers, and Svix webhook verification.",
+  "version": "5.3.0",
+  "description": "Zero-dependency TypeScript SDK for the Posttu API — OnlyFans API, Fansly API, Fanvue API, 18+ social platforms, Clipper video and podcast editing, social listening, workflows, scrapers, and Svix webhook verification.",
   "license": "MIT",
   "author": "Posttu <support@posttu.com>",
   "homepage": "https://docs.posttu.com/sdk",
@@ -28,6 +28,8 @@
     "mcp",
     "typescript-sdk",
     "ai-agents",
+    "video-clipping",
+    "podcast-clips",
     "creator-economy"
   ],
   "type": "module",

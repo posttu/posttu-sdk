@@ -135,6 +135,7 @@ const NAMESPACE_ORDER = [
 	"broadcasts",
 	"listening",
 	"automations",
+	"clipper",
 	"webhooks",
 	"workflows",
 	"profile",
@@ -274,6 +275,9 @@ function schemaToTs(schema, indent = 0) {
 	if (type === "boolean") return `boolean${nullableSuffix}`;
 	if (type === "null") return "null";
 
+	if (Array.isArray(schema.prefixItems) && schema.items === false) {
+		return `[${schema.prefixItems.map((item) => schemaToTs(item, indent)).join(", ")}]${nullableSuffix}`;
+	}
 	if (type === "array" || schema.items) {
 		const itemType = schema.items ? schemaToTs(schema.items, indent) : "unknown";
 		return `Array<${itemType}>${nullableSuffix}`;
@@ -432,8 +436,23 @@ async function main() {
 				}
 			}
 
+			const clipper = routePath.startsWith("/api/v1/clipper/");
+			const needsKey = clipper && allParams.some((p) =>
+				p.in === "header" && p.name.toLowerCase() === "idempotency-key" && p.required);
+			if (clipper && (!/^clipper[A-Z][A-Za-z]+$/.test(op.operationId) ||
+				!["read", "write", "paid"].includes(op["x-posttu-effect"]) ||
+				needsKey !== (op["x-posttu-effect"] !== "read"))) {
+				throw new Error(`Check Clipper method name and request policy for ${opKey}`);
+			}
+			const result = responseSchema?.properties?.data?.$ref?.replace(/^#\/components\/schemas\//, "");
 			operations.push({
 				opKey,
+				clipper,
+				needsKey,
+				effect: op["x-posttu-effect"],
+				action: op["x-posttu-action"],
+				result,
+				operationId: op.operationId,
 				method,
 				path: routePath,
 				summary: sanitizeComment(op.summary || op.description || `${method} ${routePath}`),
@@ -456,6 +475,7 @@ async function main() {
 
 	for (const op of operations) {
 		openapiLines.push(`\t${JSON.stringify(op.opKey)}: {`);
+		if (op.needsKey) openapiLines.push("\t\tidempotencyKey: string;");
 		if (op.paramsType) {
 			openapiLines.push(`\t\tparams: ${op.paramsType};`);
 		}
@@ -495,6 +515,15 @@ async function main() {
 	const scrapeSubNamespaces = {};
 
 	for (const op of operations) {
+		if (op.clipper) {
+			const name = op.operationId.slice("clipper".length);
+			const methodName = name[0].toLowerCase() + name.slice(1);
+			if (namespaces.clipper.some((entry) => entry.methodName === methodName)) {
+				throw new Error(`Duplicate Clipper method ${methodName}`);
+			}
+			namespaces.clipper.push({ ...op, methodName });
+			continue;
+		}
 		const coreMapping = CORE_OPERATION_MAP[op.opKey];
 		if (coreMapping) {
 			namespaces[coreMapping.ns].push({ ...op, methodName: coreMapping.method });
@@ -566,7 +595,7 @@ async function main() {
 		if (op.bodyType) {
 			args.push(`body${op.bodyRequired ? "" : "?"}: PosttuPaths[${keyLit}]["body"]`);
 		}
-		args.push("options?: PosttuRequestOptions");
+		args.push(op.needsKey ? "options: ClipperWriteOptions" : "options?: PosttuRequestOptions");
 		return `(${args.join(", ")}) => Promise<PosttuPaths[${keyLit}]["response"]>`;
 	}
 
@@ -598,6 +627,27 @@ async function main() {
 		return `(${args.join(", ")}) => exec({ ${reqParts.join(", ")} })`;
 	}
 
+	const clipperResults = new Set(namespaces.clipper.map((op) => op.result));
+	const clipperFields = Array.from(clipperResults, (name) => {
+		if (!components[name]?.required?.length) throw new Error(`Missing Clipper response contract ${name}`);
+		return `\t${name}: ${JSON.stringify(components[name].required)},`;
+	});
+	// Include only the public response contracts needed to check command receipts.
+	const receipts = new Set(namespaces.clipper.filter((op) => op.needsKey).map((op) => op.result));
+	const receiptSchemas = [...receipts].map((name) => {
+		const schema = JSON.stringify(components[name], (key, value) =>
+			key === "description" || key === "additionalProperties" ? undefined : value);
+		return `\t${name}: ${schema},`;
+	});
+	const actions = components.ClipperGetOperationResult.properties.action.enum;
+	const clipperPolicies = namespaces.clipper.map((op) => {
+		if (!op.action || (op.needsKey && op.result === "ClipperGetOperationResult" && !actions.includes(op.action))) {
+			throw new Error(`Clipper acknowledgement has no matching action for ${op.opKey}`);
+		}
+		const receipt = receipts.has(op.result) ? `, receipt: "${op.result}"` : "";
+		return `\t${JSON.stringify(op.opKey)}: { action: "${op.action}", effect: "${op.effect}", required: clipperFields.${op.result}${receipt} },`;
+	});
+
 	// 3. Emit src/generated/namespaces.ts
 	const nsLines = [
 		"/* eslint-disable */",
@@ -611,6 +661,23 @@ async function main() {
 		"export const platformWriteFields: Readonly<Record<string, readonly string[]>> = {",
 		...Object.entries(platformWriteFields).map(([path, keys]) => `\t${JSON.stringify(path)}: ${JSON.stringify(keys)},`),
 		"};",
+		"",
+		"const clipperFields = {",
+		...clipperFields,
+		"};",
+		"",
+		"export const clipperSchemas = {",
+		...receiptSchemas,
+		"};",
+		'export type ClipperPolicy = { action: string; effect: "read" | "write" | "paid"; required: readonly string[]; receipt?: keyof typeof clipperSchemas };',
+		"export const clipperPolicies: Readonly<Record<string, ClipperPolicy>> = {",
+		...clipperPolicies,
+		"};",
+		"",
+		"export interface ClipperWriteOptions extends PosttuRequestOptions {",
+		"\t/** Unique key for a Clipper command. Persist it and reuse it only for an identical retry. */",
+		"\tidempotencyKey: string;",
+		"}",
 		"",
 		"export interface PosttuRequestOptions {",
 		"\t/** Receives idempotency metadata separately from a successful payload. */",
@@ -631,7 +698,7 @@ async function main() {
 		"\tparams?: Record<string, string>;",
 		"\tquery?: unknown;",
 		"\tbody?: unknown;",
-		"\toptions?: PosttuRequestOptions;",
+		"\toptions?: PosttuRequestOptions & { idempotencyKey?: string };",
 		"}",
 		"",
 		"export type RawRequestExecutor = <TResponse>(request: RawRequest) => Promise<TResponse>;",

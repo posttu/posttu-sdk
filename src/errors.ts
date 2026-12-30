@@ -1,5 +1,6 @@
+import { validClipperResponse } from "./clipper-receipts";
 import { platformWriteFields } from "./generated/namespaces";
-import { isPlatformPath, isPosttuRead } from "./retry";
+import { clipperPolicy, isPlatformPath, isPosttuRead } from "./retry";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
 	return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -139,8 +140,10 @@ function incompleteResponse(response: Response, method: string, endpoint: string
 	return new PosttuApiError({
 		receipt: readPosttuReceipt(response, method, endpoint),
 		status: response.status, method, endpoint, retryable: false,
-		code: isPlatformPath(endpoint) ? "PLATFORM_INVALID_RESPONSE" : undefined,
-		message: isPosttuRead(method, endpoint)
+		code: clipperPolicy(method, endpoint) ? "CLIPPER_INVALID_RESPONSE" : isPlatformPath(endpoint) ? "PLATFORM_INVALID_RESPONSE" : undefined,
+		message: clipperPolicy(method, endpoint) && !isPosttuRead(method, endpoint)
+			? "Posttu did not confirm this Clipper command. Check the operation or retry with the identical key and input."
+			: isPosttuRead(method, endpoint)
 			? "Could not read the Posttu response."
 			: "Posttu did not confirm this write. Check the destination before sending again.",
 		requestId: response.headers.get("x-request-id") ?? undefined,
@@ -201,8 +204,9 @@ export async function readPosttuSuccess(
 	method: string,
 	endpoint: string,
 	onReceipt?: (receipt: PosttuReceipt) => void,
+	sentBody?: string,
 ): Promise<unknown> {
-	const payload = await decodeSuccess(response, method, endpoint);
+	const payload = await decodeSuccess(response, method, endpoint, sentBody);
 	const receipt = readPosttuReceipt(response, method, endpoint);
 	if (receipt && onReceipt) {
 		// Telemetry must not turn a confirmed action into a failed write. Handle
@@ -238,11 +242,12 @@ function hasFanslyReceipt(path: string, data: unknown): boolean {
 	}
 }
 
-async function decodeSuccess(response: Response, method: string, endpoint: string): Promise<unknown> {
+async function decodeSuccess(response: Response, method: string, endpoint: string, sentBody?: string): Promise<unknown> {
 	const path = endpoint.split(/[?#]/, 1)[0]!.replace(/\/$/, "");
+	const clipper = clipperPolicy(method, path);
 	const required = method === "POST" ? platformWriteFields[path] : undefined;
 	if (response.status === 204 || response.status === 205) {
-		if (required) throw incompleteResponse(response, method, endpoint);
+		if (required || clipper) throw incompleteResponse(response, method, endpoint);
 		return undefined;
 	}
 	const platform = isPlatformPath(path);
@@ -250,14 +255,24 @@ async function decodeSuccess(response: Response, method: string, endpoint: strin
 	try {
 		raw = await response.text();
 	} catch (error) {
-		if (!platform) throw error;
+		if (!platform && !clipper) throw error;
 		throw incompleteResponse(response, method, endpoint);
 	}
 	let parsed: unknown;
 	try {
 		parsed = JSON.parse(raw);
 	} catch {
-		if (!platform) return raw || undefined;
+		if (!platform && !clipper) return raw || undefined;
+	}
+	if (clipper) {
+		if (isRecord(parsed) && parsed.success === false) {
+			throw decodeError(response, method, endpoint, raw, parsed);
+		}
+		const data = isRecord(parsed) && parsed.success === true ? parsed.data : null;
+		if (!validClipperResponse(clipper, path, data, sentBody)) {
+			throw incompleteResponse(response, method, endpoint);
+		}
+		return parsed;
 	}
 	if (!platform) return parsed;
 	if (!isRecord(parsed) && !Array.isArray(parsed)) {

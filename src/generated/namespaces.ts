@@ -210,6 +210,98 @@ export const platformWriteFields: Readonly<Record<string, readonly string[]>> = 
 	"/api/v1/google-business/posts/comments/delete": ["data"],
 };
 
+const clipperFields = {
+	ClipperCapabilitiesResult: ["profile","actions","styles","modes","aspects","layouts","limits"],
+	ClipperListSourcesResult: ["items","nextCursor"],
+	ClipperListProjectsResult: ["items","nextCursor"],
+	ClipperGetOperationResult: ["operationId","action","status","projectId","inputRevision","revision","jobVersion","cutId","mediaId","targetOperationId","changes","correctionCount","needsRecovery","createdAt","updatedAt","pollAfterSeconds","reviewPath"],
+	ClipperGetProjectResult: ["projectId","mediaId","title","duration","status","stage","revision","jobVersion","operationId","needsRecovery","reviewPath","cuts","renders","rendersTruncated"],
+	ClipperReadExcerptResult: ["projectId","revision","cutId","timeline","words","warnings","question","nextCursor"],
+	ClipperListPresetsResult: ["items","nextCursor"],
+	ClipperPreviewDeletionResult: ["projectId","revision","jobVersion","preview","expiresAt","removes","retains"],
+	ClipperExportTranscriptResult: ["projectId","revision","format","exportId","cutId","translation","timeline","representation","filename","expiresAt","bytes"],
+	ClipperReadExportResult: ["exportId","offsetBytes","text","nextCursor"],
+	ClipperEstimateResult: ["estimateId","action","mediaId","projectId","revision","jobVersion","cutId","operationId","duration","speechCredits","reuseStatus","analysisEstimate","frameSamples","maxCredits","canEnforceCap","status","approvalId","expiresAt","reviewPath"],
+	ClipperPrepareVariantsResult: ["projectId","revision","jobVersion","newCount","fingerprint","items"],
+	ClipperListDraftChannelsResult: ["projectId","revision","items","nextCursor"],
+	ClipperPrepareDraftsResult: ["projectId","revision","jobVersion","items","quotas","ready","fingerprint"],
+	ClipperGetPerformanceResult: ["projectId","revision","ageDays","metricId","metricLabels","channels","channelId","channelCoverage","summary","limitedPosts","comparisonPostLimit","page","pageCount","items","caveats"],
+	ClipperSearchMomentsResult: ["moments","searchLimit","reviewRequired"],
+	ClipperGetTranslationResult: ["projectId","revision","cutId","jobVersion","language","status","enabled","totalLines","firstLine","nextLine","fingerprint","lines"],
+	ClipperGetVisualMatchesResult: ["projectId","revision","jobVersion","items"],
+	ClipperListEpisodesResult: ["show","truncated","episodes"],
+	ClipperResolvePostResult: ["mediaId","duration"],
+	ClipperPrepareStoryResult: ["sourceProjectId","revision","title","aspect","jobVersion","duration","passages","fingerprint"],
+	ClipperReadSourceMapResult: ["projectId","revision","jobVersion","kind","sourceProjectId","sourceRevision","markers","spans","offset","nextOffset"],
+	ClipperListRulesResult: ["items","nextCursor","channels","nextChannelCursor"],
+	ClipperSaveRuleResult: ["ruleId","name","channelIds","thresholdSeconds","comparison","perRunCredits","monthlyCredits","mode","status","version","reviewPath"],
+	ClipperPreviewRuleResult: ["fingerprint","channelIds","thresholdSeconds","comparison","perRunCredits","monthlyCredits","mode","decisions","transcriptionCredits","analysisExtra","exceedsPublicationLimit"],
+	ClipperListWebhooksResult: ["items"],
+	ClipperSubscribeWebhookResult: ["subscriptionId","origin","events","status","createdAt","updatedAt"],
+};
+
+export const clipperSchemas = {
+	ClipperGetOperationResult: {"type":"object","properties":{"operationId":{"type":"string","minLength":1,"maxLength":128,"pattern":"^[\\w-]+$"},"action":{"type":"string","enum":["create_clipper_story","import_clipper_source","cancel_clipper_import","edit_clipper_project","apply_clipper_variants","create_clipper_drafts","render_clipper_cut","cancel_clipper_job","delete_clipper_project","start_clipper","suggest_clipper_cuts","reframe_clipper_cut","translate_clipper_captions","search_clipper_video","update_clipper_translation","retry_clipper_job"]},"status":{"type":"string","enum":["queued","processing","ready","failed","skipped","canceled","rendering","deleted"]},"projectId":{"anyOf":[{"type":"string","minLength":1,"maxLength":128,"pattern":"^[\\w-]+$"},{"type":"null"}]},"sourceProjectId":{"type":"string","minLength":1,"maxLength":128,"pattern":"^[\\w-]+$"},"inputRevision":{"anyOf":[{"type":"integer","minimum":0,"maximum":2147483647},{"type":"null"}]},"revision":{"anyOf":[{"type":"integer","minimum":0,"maximum":2147483647},{"type":"null"}]},"jobVersion":{"anyOf":[{"type":"integer","minimum":0,"maximum":9007199254740991},{"type":"null"}]},"cutId":{"anyOf":[{"type":"string","minLength":1,"maxLength":100,"pattern":"\\S"},{"type":"null"}]},"mediaId":{"anyOf":[{"type":"string","minLength":1,"maxLength":128,"pattern":"^[\\w-]+$"},{"type":"null"}]},"targetOperationId":{"anyOf":[{"type":"string","minLength":1,"maxLength":128,"pattern":"^[\\w-]+$"},{"type":"null"}]},"changes":{"maxItems":12,"type":"array","items":{"type":"object","properties":{"cutId":{"type":"string","minLength":1,"maxLength":100,"pattern":"\\S"},"before":{"type":"object","properties":{"start":{"type":"number","minimum":0},"end":{"type":"number","exclusiveMinimum":0},"status":{"type":"string","enum":["suggested","kept","rejected"]}},"required":["start","end","status"]},"after":{"type":"object","properties":{"start":{"type":"number","minimum":0},"end":{"type":"number","exclusiveMinimum":0},"status":{"type":"string","enum":["suggested","kept","rejected"]}},"required":["start","end","status"]},"omittedWords":{"type":"integer","minimum":0,"maximum":9007199254740991},"render":{"type":"object","properties":{"aspect":{"type":"string","enum":["9:16","16:9","1:1","4:5"]},"reused":{"type":"boolean"}},"required":["aspect","reused"]}},"required":["cutId"]}},"drafts":{"minItems":1,"maxItems":12,"type":"array","items":{"type":"object","properties":{"cutId":{"type":"string","minLength":1,"maxLength":100,"pattern":"\\S"},"channelId":{"type":"string","minLength":1,"maxLength":128,"pattern":"^[\\w-]+$"},"postId":{"type":"string","minLength":1,"maxLength":128,"pattern":"^[\\w-]+$"},"mediaId":{"type":"string","minLength":1,"maxLength":128,"pattern":"^[\\w-]+$"},"status":{"type":"string","const":"draft"}},"required":["cutId","channelId","postId","mediaId","status"]}},"correctionCount":{"type":"integer","minimum":0,"maximum":9007199254740991},"billing":{"type":"object","properties":{"estimateId":{"type":"string","format":"uuid","pattern":"^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"},"maxCredits":{"type":"number","minimum":0,"maximum":10000},"chargedCredits":{"type":"number","minimum":0,"maximum":10000},"status":{"type":"string","enum":["reserved","settling","settled","released","review"]}},"required":["estimateId","maxCredits","chargedCredits","status"]},"needsRecovery":{"type":"boolean"},"createdAt":{"type":"string","format":"date-time","pattern":"^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"},"updatedAt":{"type":"string","format":"date-time","pattern":"^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"},"pollAfterSeconds":{"anyOf":[{"type":"integer","exclusiveMinimum":0,"maximum":9007199254740991},{"type":"null"}]},"resumeWithSameKey":{"type":"boolean","const":true},"reviewPath":{"anyOf":[{"anyOf":[{"type":"string","maxLength":180,"pattern":"^\\/dashboard\\/clipper\\?project=[\\w-]+$"},{"type":"string","const":"/dashboard/clipper?agents=activity"}]},{"type":"null"}]}},"required":["operationId","action","status","projectId","inputRevision","revision","jobVersion","cutId","mediaId","targetOperationId","changes","correctionCount","needsRecovery","createdAt","updatedAt","pollAfterSeconds","reviewPath"]},
+	ClipperEstimateResult: {"type":"object","properties":{"estimateId":{"type":"string","format":"uuid","pattern":"^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"},"action":{"type":"string","enum":["start","suggest","reframe","retry","translate","visual"]},"mediaId":{"type":"string","minLength":1,"maxLength":128,"pattern":"^[\\w-]+$"},"projectId":{"anyOf":[{"type":"string","minLength":1,"maxLength":128,"pattern":"^[\\w-]+$"},{"type":"null"}]},"revision":{"anyOf":[{"type":"integer","minimum":0,"maximum":2147483647},{"type":"null"}]},"jobVersion":{"anyOf":[{"type":"integer","minimum":0,"maximum":9007199254740991},{"type":"null"}]},"cutId":{"anyOf":[{"type":"string","minLength":1,"maxLength":100,"pattern":"\\S"},{"type":"null"}]},"operationId":{"anyOf":[{"type":"string","minLength":1,"maxLength":128,"pattern":"^[\\w-]+$"},{"type":"null"}]},"duration":{"type":"number","exclusiveMinimum":0,"maximum":7201},"speechCredits":{"type":"number","minimum":0,"maximum":10000},"reuseStatus":{"type":"string","enum":["cached","required","not_needed"]},"analysisEstimate":{"type":"number","minimum":0,"maximum":10000},"frameSamples":{"type":"integer","minimum":0,"maximum":9007199254740991},"maxCredits":{"type":"number","minimum":0,"maximum":10000},"canEnforceCap":{"type":"boolean","const":true},"status":{"type":"string","enum":["quoted","pending","approved","declined","consumed","expired"]},"approvalId":{"anyOf":[{"type":"string","format":"uuid","pattern":"^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"},{"type":"null"}]},"expiresAt":{"type":"string","format":"date-time","pattern":"^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"},"reviewPath":{"anyOf":[{"type":"string","pattern":"^\\/dashboard\\/clipper\\?agents=requests&estimate=[\\da-fA-F-]{36}$"},{"type":"null"}]}},"required":["estimateId","action","mediaId","projectId","revision","jobVersion","cutId","operationId","duration","speechCredits","reuseStatus","analysisEstimate","frameSamples","maxCredits","canEnforceCap","status","approvalId","expiresAt","reviewPath"]},
+	ClipperSaveRuleResult: {"type":"object","properties":{"ruleId":{"type":"string","format":"uuid","pattern":"^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"},"name":{"anyOf":[{"type":"string","minLength":1,"maxLength":100},{"type":"null"}]},"channelIds":{"minItems":1,"maxItems":12,"type":"array","items":{"type":"string","minLength":1,"maxLength":128,"pattern":"^[\\w-]+$"}},"thresholdSeconds":{"type":"integer","minimum":0,"maximum":7200},"comparison":{"type":"string","enum":["over","at_least"]},"perRunCredits":{"type":"number","minimum":0.01,"maximum":10000},"monthlyCredits":{"type":"number","minimum":0.01,"maximum":1000000},"mode":{"type":"string","enum":["clips","transcript","both"]},"status":{"type":"string","enum":["paused","active"]},"version":{"type":"integer","minimum":0,"maximum":9007199254740991},"reviewPath":{"type":"string","pattern":"^\\/dashboard\\/workflows\\/[a-f0-9-]{36}$"}},"required":["ruleId","name","channelIds","thresholdSeconds","comparison","perRunCredits","monthlyCredits","mode","status","version","reviewPath"]},
+	ClipperSubscribeWebhookResult: {"type":"object","properties":{"subscriptionId":{"type":"string","format":"uuid","pattern":"^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"},"origin":{"type":"string","maxLength":2048,"format":"uri"},"events":{"minItems":1,"maxItems":5,"type":"array","items":{"type":"string","enum":["clipper.project.ready","clipper.render.ready","clipper.job.failed","clipper.job.skipped","clipper.job.canceled"]}},"status":{"type":"string","enum":["pending","enabled","paused","removed"]},"createdAt":{"type":"string","format":"date-time","pattern":"^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"},"updatedAt":{"type":"string","format":"date-time","pattern":"^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"}},"required":["subscriptionId","origin","events","status","createdAt","updatedAt"]},
+};
+export type ClipperPolicy = { action: string; effect: "read" | "write" | "paid"; required: readonly string[]; receipt?: keyof typeof clipperSchemas };
+export const clipperPolicies: Readonly<Record<string, ClipperPolicy>> = {
+	"GET /api/v1/clipper/capabilities": { action: "clipper_capabilities", effect: "read", required: clipperFields.ClipperCapabilitiesResult },
+	"GET /api/v1/clipper/sources": { action: "list_clipper_sources", effect: "read", required: clipperFields.ClipperListSourcesResult },
+	"GET /api/v1/clipper/projects": { action: "list_clipper_projects", effect: "read", required: clipperFields.ClipperListProjectsResult },
+	"POST /api/v1/clipper/projects": { action: "start_clipper", effect: "paid", required: clipperFields.ClipperGetOperationResult, receipt: "ClipperGetOperationResult" },
+	"GET /api/v1/clipper/projects/{projectId}": { action: "get_clipper_project", effect: "read", required: clipperFields.ClipperGetProjectResult },
+	"DELETE /api/v1/clipper/projects/{projectId}": { action: "delete_clipper_project", effect: "write", required: clipperFields.ClipperGetOperationResult, receipt: "ClipperGetOperationResult" },
+	"POST /api/v1/clipper/projects/{projectId}/excerpts": { action: "read_clipper_excerpt", effect: "read", required: clipperFields.ClipperReadExcerptResult },
+	"GET /api/v1/clipper/presets": { action: "list_clipper_presets", effect: "read", required: clipperFields.ClipperListPresetsResult },
+	"GET /api/v1/clipper/operations/{operationId}": { action: "get_clipper_operation", effect: "read", required: clipperFields.ClipperGetOperationResult, receipt: "ClipperGetOperationResult" },
+	"POST /api/v1/clipper/operations/lookup": { action: "find_clipper_operation", effect: "read", required: clipperFields.ClipperGetOperationResult, receipt: "ClipperGetOperationResult" },
+	"POST /api/v1/clipper/projects/{projectId}/edits": { action: "edit_clipper_project", effect: "write", required: clipperFields.ClipperGetOperationResult, receipt: "ClipperGetOperationResult" },
+	"POST /api/v1/clipper/projects/{projectId}/renders": { action: "render_clipper_cut", effect: "write", required: clipperFields.ClipperGetOperationResult, receipt: "ClipperGetOperationResult" },
+	"POST /api/v1/clipper/projects/{projectId}/cancel": { action: "cancel_clipper_job", effect: "write", required: clipperFields.ClipperGetOperationResult, receipt: "ClipperGetOperationResult" },
+	"POST /api/v1/clipper/projects/{projectId}/deletion-preview": { action: "preview_clipper_deletion", effect: "read", required: clipperFields.ClipperPreviewDeletionResult },
+	"POST /api/v1/clipper/projects/{projectId}/exports": { action: "export_clipper_transcript", effect: "read", required: clipperFields.ClipperExportTranscriptResult },
+	"GET /api/v1/clipper/exports/{exportId}": { action: "read_clipper_export", effect: "read", required: clipperFields.ClipperReadExportResult },
+	"POST /api/v1/clipper/estimates": { action: "estimate_clipper", effect: "write", required: clipperFields.ClipperEstimateResult, receipt: "ClipperEstimateResult" },
+	"GET /api/v1/clipper/estimates/{estimateId}": { action: "get_clipper_estimate", effect: "read", required: clipperFields.ClipperEstimateResult, receipt: "ClipperEstimateResult" },
+	"POST /api/v1/clipper/projects/{projectId}/suggestions": { action: "suggest_clipper_cuts", effect: "paid", required: clipperFields.ClipperGetOperationResult, receipt: "ClipperGetOperationResult" },
+	"POST /api/v1/clipper/projects/{projectId}/reframes": { action: "reframe_clipper_cut", effect: "paid", required: clipperFields.ClipperGetOperationResult, receipt: "ClipperGetOperationResult" },
+	"POST /api/v1/clipper/projects/{projectId}/translations": { action: "translate_clipper_captions", effect: "paid", required: clipperFields.ClipperGetOperationResult, receipt: "ClipperGetOperationResult" },
+	"POST /api/v1/clipper/projects/{projectId}/visual-search": { action: "search_clipper_video", effect: "paid", required: clipperFields.ClipperGetOperationResult, receipt: "ClipperGetOperationResult" },
+	"POST /api/v1/clipper/projects/{projectId}/retry": { action: "retry_clipper_job", effect: "paid", required: clipperFields.ClipperGetOperationResult, receipt: "ClipperGetOperationResult" },
+	"POST /api/v1/clipper/projects/{projectId}/variants": { action: "prepare_clipper_variants", effect: "read", required: clipperFields.ClipperPrepareVariantsResult },
+	"POST /api/v1/clipper/projects/{projectId}/variants/apply": { action: "apply_clipper_variants", effect: "write", required: clipperFields.ClipperGetOperationResult, receipt: "ClipperGetOperationResult" },
+	"GET /api/v1/clipper/projects/{projectId}/draft-channels": { action: "list_clipper_draft_channels", effect: "read", required: clipperFields.ClipperListDraftChannelsResult },
+	"POST /api/v1/clipper/projects/{projectId}/drafts/preview": { action: "prepare_clipper_drafts", effect: "read", required: clipperFields.ClipperPrepareDraftsResult },
+	"POST /api/v1/clipper/projects/{projectId}/drafts": { action: "create_clipper_drafts", effect: "write", required: clipperFields.ClipperGetOperationResult, receipt: "ClipperGetOperationResult" },
+	"GET /api/v1/clipper/projects/{projectId}/performance": { action: "get_clipper_performance", effect: "read", required: clipperFields.ClipperGetPerformanceResult },
+	"POST /api/v1/clipper/search": { action: "search_clipper_moments", effect: "read", required: clipperFields.ClipperSearchMomentsResult },
+	"POST /api/v1/clipper/projects/{projectId}/translations/read": { action: "get_clipper_translation", effect: "read", required: clipperFields.ClipperGetTranslationResult },
+	"POST /api/v1/clipper/projects/{projectId}/translations/review": { action: "update_clipper_translation", effect: "write", required: clipperFields.ClipperGetOperationResult, receipt: "ClipperGetOperationResult" },
+	"GET /api/v1/clipper/projects/{projectId}/visual-matches": { action: "get_clipper_visual_matches", effect: "read", required: clipperFields.ClipperGetVisualMatchesResult },
+	"POST /api/v1/clipper/podcasts": { action: "list_clipper_episodes", effect: "read", required: clipperFields.ClipperListEpisodesResult },
+	"POST /api/v1/clipper/sources/post": { action: "resolve_clipper_post", effect: "read", required: clipperFields.ClipperResolvePostResult },
+	"POST /api/v1/clipper/imports": { action: "import_clipper_source", effect: "write", required: clipperFields.ClipperGetOperationResult, receipt: "ClipperGetOperationResult" },
+	"POST /api/v1/clipper/imports/{operationId}/cancel": { action: "cancel_clipper_import", effect: "write", required: clipperFields.ClipperGetOperationResult, receipt: "ClipperGetOperationResult" },
+	"POST /api/v1/clipper/stories/preview": { action: "prepare_clipper_story", effect: "read", required: clipperFields.ClipperPrepareStoryResult },
+	"POST /api/v1/clipper/stories": { action: "create_clipper_story", effect: "write", required: clipperFields.ClipperGetOperationResult, receipt: "ClipperGetOperationResult" },
+	"GET /api/v1/clipper/projects/{projectId}/source-map": { action: "read_clipper_source_map", effect: "read", required: clipperFields.ClipperReadSourceMapResult },
+	"GET /api/v1/clipper/rules": { action: "list_clipper_rules", effect: "read", required: clipperFields.ClipperListRulesResult },
+	"POST /api/v1/clipper/rules": { action: "save_clipper_rule", effect: "write", required: clipperFields.ClipperSaveRuleResult, receipt: "ClipperSaveRuleResult" },
+	"POST /api/v1/clipper/rules/preview": { action: "preview_clipper_rule", effect: "read", required: clipperFields.ClipperPreviewRuleResult },
+	"POST /api/v1/clipper/rules/{ruleId}/pause": { action: "pause_clipper_rule", effect: "write", required: clipperFields.ClipperSaveRuleResult, receipt: "ClipperSaveRuleResult" },
+	"GET /api/v1/clipper/webhooks": { action: "list_clipper_webhooks", effect: "read", required: clipperFields.ClipperListWebhooksResult },
+	"POST /api/v1/clipper/webhooks": { action: "subscribe_clipper_webhook", effect: "write", required: clipperFields.ClipperSubscribeWebhookResult, receipt: "ClipperSubscribeWebhookResult" },
+	"DELETE /api/v1/clipper/webhooks/{subscriptionId}": { action: "delete_clipper_webhook", effect: "write", required: clipperFields.ClipperSubscribeWebhookResult, receipt: "ClipperSubscribeWebhookResult" },
+};
+
+export interface ClipperWriteOptions extends PosttuRequestOptions {
+	/** Unique key for a Clipper command. Persist it and reuse it only for an identical retry. */
+	idempotencyKey: string;
+}
+
 export interface PosttuRequestOptions {
 	/** Receives idempotency metadata separately from a successful payload. */
 	onReceipt?: (receipt: PosttuReceipt) => void;
@@ -229,7 +321,7 @@ export interface RawRequest {
 	params?: Record<string, string>;
 	query?: unknown;
 	body?: unknown;
-	options?: PosttuRequestOptions;
+	options?: PosttuRequestOptions & { idempotencyKey?: string };
 }
 
 export type RawRequestExecutor = <TResponse>(request: RawRequest) => Promise<TResponse>;
@@ -370,6 +462,103 @@ export interface AutomationsNamespace {
 	dryRun: (id: string, body?: PosttuPaths["POST /api/v1/automations/{id}/dry-run"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/automations/{id}/dry-run"]["response"]>;
 	/** Attach, mute, or customize a Simple Automation on posts (`POST /api/v1/automations/{id}/posts`) */
 	attachPosts: (id: string, body: PosttuPaths["POST /api/v1/automations/{id}/posts"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/automations/{id}/posts"]["response"]>;
+}
+
+export interface ClipperNamespace {
+	/** Check Clipper access (`GET /api/v1/clipper/capabilities`) */
+	capabilities: (options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/clipper/capabilities"]["response"]>;
+	/** Find recordings (`GET /api/v1/clipper/sources`) */
+	listSources: (query?: PosttuPaths["GET /api/v1/clipper/sources"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/clipper/sources"]["response"]>;
+	/** List Clipper projects (`GET /api/v1/clipper/projects`) */
+	listProjects: (query?: PosttuPaths["GET /api/v1/clipper/projects"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/clipper/projects"]["response"]>;
+	/** Start a private Clipper project (`POST /api/v1/clipper/projects`) */
+	start: (body: PosttuPaths["POST /api/v1/clipper/projects"]["body"], options: ClipperWriteOptions) => Promise<PosttuPaths["POST /api/v1/clipper/projects"]["response"]>;
+	/** Inspect a Clipper project (`GET /api/v1/clipper/projects/{projectId}`) */
+	getProject: (projectId: string, options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/clipper/projects/{projectId}"]["response"]>;
+	/** Remove a Clipper project (`DELETE /api/v1/clipper/projects/{projectId}`) */
+	deleteProject: (projectId: string, body: PosttuPaths["DELETE /api/v1/clipper/projects/{projectId}"]["body"], options: ClipperWriteOptions) => Promise<PosttuPaths["DELETE /api/v1/clipper/projects/{projectId}"]["response"]>;
+	/** Read a transcript excerpt (`POST /api/v1/clipper/projects/{projectId}/excerpts`) */
+	readExcerpt: (projectId: string, body?: PosttuPaths["POST /api/v1/clipper/projects/{projectId}/excerpts"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/clipper/projects/{projectId}/excerpts"]["response"]>;
+	/** List show presets (`GET /api/v1/clipper/presets`) */
+	listPresets: (query?: PosttuPaths["GET /api/v1/clipper/presets"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/clipper/presets"]["response"]>;
+	/** Check Clipper progress (`GET /api/v1/clipper/operations/{operationId}`) */
+	getOperation: (operationId: string, options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/clipper/operations/{operationId}"]["response"]>;
+	/** Recover a Clipper receipt (`POST /api/v1/clipper/operations/lookup`) */
+	findOperation: (body: PosttuPaths["POST /api/v1/clipper/operations/lookup"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/clipper/operations/lookup"]["response"]>;
+	/** Edit private clips (`POST /api/v1/clipper/projects/{projectId}/edits`) */
+	editProject: (projectId: string, body: PosttuPaths["POST /api/v1/clipper/projects/{projectId}/edits"]["body"], options: ClipperWriteOptions) => Promise<PosttuPaths["POST /api/v1/clipper/projects/{projectId}/edits"]["response"]>;
+	/** Render a kept cut (`POST /api/v1/clipper/projects/{projectId}/renders`) */
+	renderCut: (projectId: string, body: PosttuPaths["POST /api/v1/clipper/projects/{projectId}/renders"]["body"], options: ClipperWriteOptions) => Promise<PosttuPaths["POST /api/v1/clipper/projects/{projectId}/renders"]["response"]>;
+	/** Cancel an active Clipper job (`POST /api/v1/clipper/projects/{projectId}/cancel`) */
+	cancelJob: (projectId: string, body: PosttuPaths["POST /api/v1/clipper/projects/{projectId}/cancel"]["body"], options: ClipperWriteOptions) => Promise<PosttuPaths["POST /api/v1/clipper/projects/{projectId}/cancel"]["response"]>;
+	/** Review project removal (`POST /api/v1/clipper/projects/{projectId}/deletion-preview`) */
+	previewDeletion: (projectId: string, body: PosttuPaths["POST /api/v1/clipper/projects/{projectId}/deletion-preview"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/clipper/projects/{projectId}/deletion-preview"]["response"]>;
+	/** Prepare transcript export (`POST /api/v1/clipper/projects/{projectId}/exports`) */
+	exportTranscript: (projectId: string, body: PosttuPaths["POST /api/v1/clipper/projects/{projectId}/exports"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/clipper/projects/{projectId}/exports"]["response"]>;
+	/** Read transcript export (`GET /api/v1/clipper/exports/{exportId}`) */
+	readExport: (exportId: string, query?: PosttuPaths["GET /api/v1/clipper/exports/{exportId}"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/clipper/exports/{exportId}"]["response"]>;
+	/** Estimate Clipper credits (`POST /api/v1/clipper/estimates`) */
+	estimate: (body: PosttuPaths["POST /api/v1/clipper/estimates"]["body"], options: ClipperWriteOptions) => Promise<PosttuPaths["POST /api/v1/clipper/estimates"]["response"]>;
+	/** Check a Clipper estimate (`GET /api/v1/clipper/estimates/{estimateId}`) */
+	getEstimate: (estimateId: string, options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/clipper/estimates/{estimateId}"]["response"]>;
+	/** Suggest more private cuts (`POST /api/v1/clipper/projects/{projectId}/suggestions`) */
+	suggestCuts: (projectId: string, body: PosttuPaths["POST /api/v1/clipper/projects/{projectId}/suggestions"]["body"], options: ClipperWriteOptions) => Promise<PosttuPaths["POST /api/v1/clipper/projects/{projectId}/suggestions"]["response"]>;
+	/** Reframe one private cut (`POST /api/v1/clipper/projects/{projectId}/reframes`) */
+	reframeCut: (projectId: string, body: PosttuPaths["POST /api/v1/clipper/projects/{projectId}/reframes"]["body"], options: ClipperWriteOptions) => Promise<PosttuPaths["POST /api/v1/clipper/projects/{projectId}/reframes"]["response"]>;
+	/** Translate private captions (`POST /api/v1/clipper/projects/{projectId}/translations`) */
+	translateCaptions: (projectId: string, body: PosttuPaths["POST /api/v1/clipper/projects/{projectId}/translations"]["body"], options: ClipperWriteOptions) => Promise<PosttuPaths["POST /api/v1/clipper/projects/{projectId}/translations"]["response"]>;
+	/** Search video frames (`POST /api/v1/clipper/projects/{projectId}/visual-search`) */
+	searchVideo: (projectId: string, body: PosttuPaths["POST /api/v1/clipper/projects/{projectId}/visual-search"]["body"], options: ClipperWriteOptions) => Promise<PosttuPaths["POST /api/v1/clipper/projects/{projectId}/visual-search"]["response"]>;
+	/** Retry approved Clipper work (`POST /api/v1/clipper/projects/{projectId}/retry`) */
+	retryJob: (projectId: string, body: PosttuPaths["POST /api/v1/clipper/projects/{projectId}/retry"]["body"], options: ClipperWriteOptions) => Promise<PosttuPaths["POST /api/v1/clipper/projects/{projectId}/retry"]["response"]>;
+	/** Preview clip versions (`POST /api/v1/clipper/projects/{projectId}/variants`) */
+	prepareVariants: (projectId: string, body: PosttuPaths["POST /api/v1/clipper/projects/{projectId}/variants"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/clipper/projects/{projectId}/variants"]["response"]>;
+	/** Save clip versions (`POST /api/v1/clipper/projects/{projectId}/variants/apply`) */
+	applyVariants: (projectId: string, body: PosttuPaths["POST /api/v1/clipper/projects/{projectId}/variants/apply"]["body"], options: ClipperWriteOptions) => Promise<PosttuPaths["POST /api/v1/clipper/projects/{projectId}/variants/apply"]["response"]>;
+	/** Find draft destinations (`GET /api/v1/clipper/projects/{projectId}/draft-channels`) */
+	listDraftChannels: (projectId: string, query: PosttuPaths["GET /api/v1/clipper/projects/{projectId}/draft-channels"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/clipper/projects/{projectId}/draft-channels"]["response"]>;
+	/** Preview private drafts (`POST /api/v1/clipper/projects/{projectId}/drafts/preview`) */
+	prepareDrafts: (projectId: string, body: PosttuPaths["POST /api/v1/clipper/projects/{projectId}/drafts/preview"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/clipper/projects/{projectId}/drafts/preview"]["response"]>;
+	/** Save private drafts (`POST /api/v1/clipper/projects/{projectId}/drafts`) */
+	createDrafts: (projectId: string, body: PosttuPaths["POST /api/v1/clipper/projects/{projectId}/drafts"]["body"], options: ClipperWriteOptions) => Promise<PosttuPaths["POST /api/v1/clipper/projects/{projectId}/drafts"]["response"]>;
+	/** Compare clip performance (`GET /api/v1/clipper/projects/{projectId}/performance`) */
+	getPerformance: (projectId: string, query?: PosttuPaths["GET /api/v1/clipper/projects/{projectId}/performance"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/clipper/projects/{projectId}/performance"]["response"]>;
+	/** Find approved passages (`POST /api/v1/clipper/search`) */
+	searchMoments: (body: PosttuPaths["POST /api/v1/clipper/search"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/clipper/search"]["response"]>;
+	/** Read translated captions (`POST /api/v1/clipper/projects/{projectId}/translations/read`) */
+	getTranslation: (projectId: string, body: PosttuPaths["POST /api/v1/clipper/projects/{projectId}/translations/read"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/clipper/projects/{projectId}/translations/read"]["response"]>;
+	/** Revise or switch captions (`POST /api/v1/clipper/projects/{projectId}/translations/review`) */
+	updateTranslation: (projectId: string, body: PosttuPaths["POST /api/v1/clipper/projects/{projectId}/translations/review"]["body"], options: ClipperWriteOptions) => Promise<PosttuPaths["POST /api/v1/clipper/projects/{projectId}/translations/review"]["response"]>;
+	/** Review visual matches (`GET /api/v1/clipper/projects/{projectId}/visual-matches`) */
+	getVisualMatches: (projectId: string, query: PosttuPaths["GET /api/v1/clipper/projects/{projectId}/visual-matches"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/clipper/projects/{projectId}/visual-matches"]["response"]>;
+	/** Browse podcast episodes (`POST /api/v1/clipper/podcasts`) */
+	listEpisodes: (body: PosttuPaths["POST /api/v1/clipper/podcasts"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/clipper/podcasts"]["response"]>;
+	/** Find a published recording (`POST /api/v1/clipper/sources/post`) */
+	resolvePost: (body: PosttuPaths["POST /api/v1/clipper/sources/post"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/clipper/sources/post"]["response"]>;
+	/** Import a private recording (`POST /api/v1/clipper/imports`) */
+	importSource: (body: PosttuPaths["POST /api/v1/clipper/imports"]["body"], options: ClipperWriteOptions) => Promise<PosttuPaths["POST /api/v1/clipper/imports"]["response"]>;
+	/** Cancel a recording import (`POST /api/v1/clipper/imports/{operationId}/cancel`) */
+	cancelImport: (operationId: string, body: PosttuPaths["POST /api/v1/clipper/imports/{operationId}/cancel"]["body"], options: ClipperWriteOptions) => Promise<PosttuPaths["POST /api/v1/clipper/imports/{operationId}/cancel"]["response"]>;
+	/** Preview a private story (`POST /api/v1/clipper/stories/preview`) */
+	prepareStory: (body: PosttuPaths["POST /api/v1/clipper/stories/preview"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/clipper/stories/preview"]["response"]>;
+	/** Assemble a private story (`POST /api/v1/clipper/stories`) */
+	createStory: (body: PosttuPaths["POST /api/v1/clipper/stories"]["body"], options: ClipperWriteOptions) => Promise<PosttuPaths["POST /api/v1/clipper/stories"]["response"]>;
+	/** Trace a recording (`GET /api/v1/clipper/projects/{projectId}/source-map`) */
+	readSourceMap: (projectId: string, query: PosttuPaths["GET /api/v1/clipper/projects/{projectId}/source-map"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/clipper/projects/{projectId}/source-map"]["response"]>;
+	/** List Clipper rules and channels (`GET /api/v1/clipper/rules`) */
+	listRules: (query?: PosttuPaths["GET /api/v1/clipper/rules"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/clipper/rules"]["response"]>;
+	/** Save a paused Clipper rule (`POST /api/v1/clipper/rules`) */
+	saveRule: (body: PosttuPaths["POST /api/v1/clipper/rules"]["body"], options: ClipperWriteOptions) => Promise<PosttuPaths["POST /api/v1/clipper/rules"]["response"]>;
+	/** Preview a Clipper rule (`POST /api/v1/clipper/rules/preview`) */
+	previewRule: (body: PosttuPaths["POST /api/v1/clipper/rules/preview"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/clipper/rules/preview"]["response"]>;
+	/** Pause a Clipper rule (`POST /api/v1/clipper/rules/{ruleId}/pause`) */
+	pauseRule: (ruleId: string, body: PosttuPaths["POST /api/v1/clipper/rules/{ruleId}/pause"]["body"], options: ClipperWriteOptions) => Promise<PosttuPaths["POST /api/v1/clipper/rules/{ruleId}/pause"]["response"]>;
+	/** List Clipper webhooks (`GET /api/v1/clipper/webhooks`) */
+	listWebhooks: (options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/clipper/webhooks"]["response"]>;
+	/** Propose a Clipper webhook (`POST /api/v1/clipper/webhooks`) */
+	subscribeWebhook: (body: PosttuPaths["POST /api/v1/clipper/webhooks"]["body"], options: ClipperWriteOptions) => Promise<PosttuPaths["POST /api/v1/clipper/webhooks"]["response"]>;
+	/** Remove a Clipper webhook (`DELETE /api/v1/clipper/webhooks/{subscriptionId}`) */
+	deleteWebhook: (subscriptionId: string, body: PosttuPaths["DELETE /api/v1/clipper/webhooks/{subscriptionId}"]["body"], options: ClipperWriteOptions) => Promise<PosttuPaths["DELETE /api/v1/clipper/webhooks/{subscriptionId}"]["response"]>;
 }
 
 export interface WebhooksNamespace {
@@ -2300,6 +2489,7 @@ export interface PosttuNamespaces {
 	broadcasts: BroadcastsNamespace;
 	listening: ListeningNamespace;
 	automations: AutomationsNamespace;
+	clipper: ClipperNamespace;
 	webhooks: WebhooksNamespace;
 	workflows: WorkflowsNamespace;
 	profile: ProfileNamespace;
@@ -2397,6 +2587,55 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			convertToDag: (id, body, options) => exec({ method: "POST", path: "/api/v1/automations/{id}/convert-to-dag", params: { id }, body: body ?? {}, options }),
 			dryRun: (id, body, options) => exec({ method: "POST", path: "/api/v1/automations/{id}/dry-run", params: { id }, body: body ?? {}, options }),
 			attachPosts: (id, body, options) => exec({ method: "POST", path: "/api/v1/automations/{id}/posts", params: { id }, body, options }),
+		},
+		clipper: {
+			capabilities: (options) => exec({ method: "GET", path: "/api/v1/clipper/capabilities", options }),
+			listSources: (query, options) => exec({ method: "GET", path: "/api/v1/clipper/sources", query, options }),
+			listProjects: (query, options) => exec({ method: "GET", path: "/api/v1/clipper/projects", query, options }),
+			start: (body, options) => exec({ method: "POST", path: "/api/v1/clipper/projects", body, options }),
+			getProject: (projectId, options) => exec({ method: "GET", path: "/api/v1/clipper/projects/{projectId}", params: { projectId }, options }),
+			deleteProject: (projectId, body, options) => exec({ method: "DELETE", path: "/api/v1/clipper/projects/{projectId}", params: { projectId }, body, options }),
+			readExcerpt: (projectId, body, options) => exec({ method: "POST", path: "/api/v1/clipper/projects/{projectId}/excerpts", params: { projectId }, body: body ?? {}, options }),
+			listPresets: (query, options) => exec({ method: "GET", path: "/api/v1/clipper/presets", query, options }),
+			getOperation: (operationId, options) => exec({ method: "GET", path: "/api/v1/clipper/operations/{operationId}", params: { operationId }, options }),
+			findOperation: (body, options) => exec({ method: "POST", path: "/api/v1/clipper/operations/lookup", body, options }),
+			editProject: (projectId, body, options) => exec({ method: "POST", path: "/api/v1/clipper/projects/{projectId}/edits", params: { projectId }, body, options }),
+			renderCut: (projectId, body, options) => exec({ method: "POST", path: "/api/v1/clipper/projects/{projectId}/renders", params: { projectId }, body, options }),
+			cancelJob: (projectId, body, options) => exec({ method: "POST", path: "/api/v1/clipper/projects/{projectId}/cancel", params: { projectId }, body, options }),
+			previewDeletion: (projectId, body, options) => exec({ method: "POST", path: "/api/v1/clipper/projects/{projectId}/deletion-preview", params: { projectId }, body, options }),
+			exportTranscript: (projectId, body, options) => exec({ method: "POST", path: "/api/v1/clipper/projects/{projectId}/exports", params: { projectId }, body, options }),
+			readExport: (exportId, query, options) => exec({ method: "GET", path: "/api/v1/clipper/exports/{exportId}", params: { exportId }, query, options }),
+			estimate: (body, options) => exec({ method: "POST", path: "/api/v1/clipper/estimates", body, options }),
+			getEstimate: (estimateId, options) => exec({ method: "GET", path: "/api/v1/clipper/estimates/{estimateId}", params: { estimateId }, options }),
+			suggestCuts: (projectId, body, options) => exec({ method: "POST", path: "/api/v1/clipper/projects/{projectId}/suggestions", params: { projectId }, body, options }),
+			reframeCut: (projectId, body, options) => exec({ method: "POST", path: "/api/v1/clipper/projects/{projectId}/reframes", params: { projectId }, body, options }),
+			translateCaptions: (projectId, body, options) => exec({ method: "POST", path: "/api/v1/clipper/projects/{projectId}/translations", params: { projectId }, body, options }),
+			searchVideo: (projectId, body, options) => exec({ method: "POST", path: "/api/v1/clipper/projects/{projectId}/visual-search", params: { projectId }, body, options }),
+			retryJob: (projectId, body, options) => exec({ method: "POST", path: "/api/v1/clipper/projects/{projectId}/retry", params: { projectId }, body, options }),
+			prepareVariants: (projectId, body, options) => exec({ method: "POST", path: "/api/v1/clipper/projects/{projectId}/variants", params: { projectId }, body, options }),
+			applyVariants: (projectId, body, options) => exec({ method: "POST", path: "/api/v1/clipper/projects/{projectId}/variants/apply", params: { projectId }, body, options }),
+			listDraftChannels: (projectId, query, options) => exec({ method: "GET", path: "/api/v1/clipper/projects/{projectId}/draft-channels", params: { projectId }, query, options }),
+			prepareDrafts: (projectId, body, options) => exec({ method: "POST", path: "/api/v1/clipper/projects/{projectId}/drafts/preview", params: { projectId }, body, options }),
+			createDrafts: (projectId, body, options) => exec({ method: "POST", path: "/api/v1/clipper/projects/{projectId}/drafts", params: { projectId }, body, options }),
+			getPerformance: (projectId, query, options) => exec({ method: "GET", path: "/api/v1/clipper/projects/{projectId}/performance", params: { projectId }, query, options }),
+			searchMoments: (body, options) => exec({ method: "POST", path: "/api/v1/clipper/search", body, options }),
+			getTranslation: (projectId, body, options) => exec({ method: "POST", path: "/api/v1/clipper/projects/{projectId}/translations/read", params: { projectId }, body, options }),
+			updateTranslation: (projectId, body, options) => exec({ method: "POST", path: "/api/v1/clipper/projects/{projectId}/translations/review", params: { projectId }, body, options }),
+			getVisualMatches: (projectId, query, options) => exec({ method: "GET", path: "/api/v1/clipper/projects/{projectId}/visual-matches", params: { projectId }, query, options }),
+			listEpisodes: (body, options) => exec({ method: "POST", path: "/api/v1/clipper/podcasts", body, options }),
+			resolvePost: (body, options) => exec({ method: "POST", path: "/api/v1/clipper/sources/post", body, options }),
+			importSource: (body, options) => exec({ method: "POST", path: "/api/v1/clipper/imports", body, options }),
+			cancelImport: (operationId, body, options) => exec({ method: "POST", path: "/api/v1/clipper/imports/{operationId}/cancel", params: { operationId }, body, options }),
+			prepareStory: (body, options) => exec({ method: "POST", path: "/api/v1/clipper/stories/preview", body, options }),
+			createStory: (body, options) => exec({ method: "POST", path: "/api/v1/clipper/stories", body, options }),
+			readSourceMap: (projectId, query, options) => exec({ method: "GET", path: "/api/v1/clipper/projects/{projectId}/source-map", params: { projectId }, query, options }),
+			listRules: (query, options) => exec({ method: "GET", path: "/api/v1/clipper/rules", query, options }),
+			saveRule: (body, options) => exec({ method: "POST", path: "/api/v1/clipper/rules", body, options }),
+			previewRule: (body, options) => exec({ method: "POST", path: "/api/v1/clipper/rules/preview", body, options }),
+			pauseRule: (ruleId, body, options) => exec({ method: "POST", path: "/api/v1/clipper/rules/{ruleId}/pause", params: { ruleId }, body, options }),
+			listWebhooks: (options) => exec({ method: "GET", path: "/api/v1/clipper/webhooks", options }),
+			subscribeWebhook: (body, options) => exec({ method: "POST", path: "/api/v1/clipper/webhooks", body, options }),
+			deleteWebhook: (subscriptionId, body, options) => exec({ method: "DELETE", path: "/api/v1/clipper/webhooks/{subscriptionId}", params: { subscriptionId }, body, options }),
 		},
 		webhooks: {
 			messages: (query, options) => exec({ method: "GET", path: "/api/v1/webhooks/messages", query, options }),

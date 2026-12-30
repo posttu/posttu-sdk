@@ -5,7 +5,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6.svg)](https://www.typescriptlang.org/)
 [![zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](./package.json)
 
-Zero-dependency TypeScript SDK for the **[Posttu API](https://posttu.com)** — automate **OnlyFans**, **Fansly**, **Fanvue**, and **18+ social platforms** (X/Twitter, Instagram, LinkedIn, TikTok, YouTube, Threads, Bluesky, Facebook, Pinterest, Reddit, Snapchat, Mastodon, Google Business, RedGifs) plus unified inbox, social listening, workflow automation, **164 public scrapers**, and Svix webhook signature verification.
+Zero-dependency TypeScript SDK for the **[Posttu API](https://posttu.com)** — automate **OnlyFans**, **Fansly**, **Fanvue**, and **18+ social platforms** (X/Twitter, Instagram, LinkedIn, TikTok, YouTube, Threads, Bluesky, Facebook, Pinterest, Reddit, Snapchat, Mastodon, Google Business, RedGifs) plus **Clipper** for video and podcasts, unified inbox, social listening, workflow automation, **164 public scrapers**, and Svix webhook signature verification.
 
 - **Strongly typed operations** generated directly from the OpenAPI 3.1 specification (zero `any`)
 - **Zero runtime dependencies** — powered by native `fetch` and Web Crypto (`crypto.subtle`)
@@ -89,6 +89,50 @@ const posttu = new Posttu({
 ```
 
 ---
+
+## Clip a video or podcast
+
+Version 5.3 adds `posttu.clipper`. Use an explicit `clipper:read` grant and Media access to list recordings and get an estimate. Add `clipper:generate` to request approval and start work. Use `clipper:transcript` only when the agent needs speech. [Check the action scopes](https://docs.posttu.com/api-reference/clipper/overview) before connecting a client.
+
+```ts
+import { Posttu, type ClipperEstimateResult, type ClipperGetOperationResult } from "@posttu/sdk";
+
+const posttu = new Posttu(); // Reads POSTTU_API_KEY
+
+async function quoteInterview(mediaId: string, intentId: string): Promise<ClipperEstimateResult> {
+  const { data } = await posttu.clipper.estimate(
+    {
+      action: "start",
+      mediaId,
+      options: { mode: "both", count: 3, aspect: "9:16" },
+      requestApproval: true,
+    },
+    { idempotencyKey: `${intentId}-estimate` },
+  );
+  return data;
+}
+
+async function startInterview(estimateId: string, intentId: string, budget: number): Promise<ClipperEstimateResult | ClipperGetOperationResult> {
+  const { data } = await posttu.clipper.getEstimate(estimateId);
+  if (data.action !== "start" || data.status !== "approved" || !data.approvalId) {
+    return data;
+  }
+  if (!Number.isFinite(budget) || data.maxCredits > budget) throw new Error("Estimate exceeds budget");
+  const { data: job } = await posttu.clipper.start(
+    { estimateId, approvalId: data.approvalId, maxCredits: data.maxCredits },
+    { idempotencyKey: `${intentId}-start` },
+  );
+  return (await posttu.clipper.getOperation(job.operationId)).data;
+}
+```
+
+Get `mediaId` from `posttu.clipper.listSources({ limit: 5 })`. Save a unique `intentId` with the job before calling `quoteInterview`. The estimate itself spends no credits. Pending approvals have a `reviewPath`. A consumed estimate points to its operation. Use `getProject(projectId)` for the latest revision and job version before an edit.
+
+Every write requires `idempotencyKey`, including estimates and DELETE requests. A lost reply can hide an accepted operation. Reuse the original key and unchanged inputs, or call `posttu.clipper.findOperation({ action: "start_clipper", requestKey })` with the original start key. `onReceipt` reports replays. The low-level `posttu.request` accepts `idempotencyKey` alongside `body` and `params`.
+
+The `ClipperEvent` type covers the five opt-in [job events](https://docs.posttu.com/webhooks/core-events#clipper-job-events). Verify the raw body with `verifyWebhookSignature` before parsing. Use `eventId` to deduplicate repeated deliveries.
+
+[Follow the complete workflow](https://docs.posttu.com/guides/clipper) to prepare private drafts, check performance and set recurring limits.
 
 ## Examples
 
@@ -353,7 +397,7 @@ try {
 
 | Category | Namespaces |
 | --- | --- |
-| **Core** | `posts`, `calendar`, `media`, `tags`, `inbox`, `listening`, `broadcasts`, `automations`, `webhooks`, `workflows`, `profile` |
+| **Core** | `posts`, `calendar`, `media`, `tags`, `inbox`, `listening`, `broadcasts`, `automations`, `clipper`, `webhooks`, `workflows`, `profile` |
 | **Creator Platforms** | `onlyfans`, `fansly`, `fanvue` |
 | **Mainstream & Communities** | `twitter`, `instagram`, `linkedin`, `tiktok`, `youtube`, `threads`, `bluesky`, `facebook`, `pinterest`, `reddit`, `snapchat`, `mastodon`, `googleBusiness`, `redgifs` |
 | **Public Scrapers** | `scrape` (164 ops across `tiktok`, `instagram`, `youtube`, `twitter`, `reddit`, `linkedin`, `facebook`, `github`, `google`, `rumble`, `truthsocial`, `threads`, `bluesky`, `pinterest`, `twitch`, `appleMusic`, `spotify`, `soundcloud`, `kwai`, `kick`, `snapchat`, `amazon`, plus `linktree`, `komi`, `pillar`, `linkbio`, `linkme`) |

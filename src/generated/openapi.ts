@@ -640,6 +640,642 @@ export type CalendarPostItem = (PostItem & {
 	channel?: PostChannel;
 });
 
+export type ClipperCapabilitiesResult = {
+	profile: "api" | "simple" | "full";
+	actions: Array<{
+		name: string;
+		method: "GET" | "POST" | "DELETE";
+		path: string;
+		scopes: Array<string>;
+		effect: "read" | "write" | "paid";
+	}>;
+	styles: Array<"bold-pop" | "minimal" | "clean-pill" | "outline-accent" | "broadcast" | "documentary" | "byline" | "folio" | "sonnet" | "letterpress" | "column" | "nocturne" | "highlighter" | "inverted" | "dispatch" | "blueprint" | "sea-glass" | "carbon" | "lime-light" | "bubblegum" | "ice-break" | "race-day" | "cutout" | "sunburst" | "karaoke-box" | "afterglow" | "tide" | "ink-flow" | "spotlight" | "hot-mic" | "terminal" | "timecode" | "field-notes" | "analog" | "carbon-copy" | "playback" | "none">;
+	modes: Array<"clips" | "transcript" | "both">;
+	aspects: Array<"9:16" | "16:9" | "1:1" | "4:5">;
+	layouts: Array<"fit" | "fill" | "split" | "auto">;
+	limits: {
+		projectPage: number;
+		sourcePage: number;
+		presetPage: number;
+		excerptWords: number;
+	};
+};
+
+export type ClipperError = {
+	success: false;
+	code: "INVALID_INPUT" | "UNAUTHORIZED" | "PAYMENT_REQUIRED" | "FORBIDDEN" | "NOT_FOUND" | "CONFLICT" | "RATE_LIMITED" | "UNAVAILABLE" | "INTERNAL_ERROR";
+	error: string;
+	retryable: boolean;
+	recovery: string;
+	fields?: Array<{
+		path: string;
+		message: string;
+	}>;
+};
+
+export type ClipperEstimateResult = {
+	estimateId: string;
+	action: "start" | "suggest" | "reframe" | "retry" | "translate" | "visual";
+	mediaId: string;
+	projectId: (string | null);
+	revision: (number | null);
+	jobVersion: (number | null);
+	cutId: (string | null);
+	operationId: (string | null);
+	duration: number;
+	speechCredits: number;
+	reuseStatus: "cached" | "required" | "not_needed";
+	analysisEstimate: number;
+	frameSamples: number;
+	maxCredits: number;
+	canEnforceCap: true;
+	status: "quoted" | "pending" | "approved" | "declined" | "consumed" | "expired";
+	approvalId: (string | null);
+	expiresAt: string;
+	reviewPath: (string | null);
+};
+
+export type ClipperEvent = (ClipperProjectReadyEvent | ClipperRenderReadyEvent | ClipperJobFailedEvent | ClipperJobSkippedEvent | ClipperJobCanceledEvent);
+
+export type ClipperExportTranscriptResult = {
+	projectId: string;
+	revision: number;
+	format: "txt" | "srt" | "vtt" | "json";
+	exportId: string;
+	cutId: (string | null);
+	translation: ("en" | "es" | "fr" | "de" | "pt" | "it" | "nl" | "pl" | "ru" | "uk" | "sv" | "tr" | "ar" | "he" | "hi" | "ja" | "ko" | "zh" | "vi" | "id" | null);
+	timeline: "recording" | "edited";
+	representation: "text" | "subtitles" | "timed-words" | "translated-subtitles";
+	filename: string;
+	expiresAt: string;
+	bytes: number;
+};
+
+export type ClipperGetOperationResult = {
+	operationId: string;
+	action: "create_clipper_story" | "import_clipper_source" | "cancel_clipper_import" | "edit_clipper_project" | "apply_clipper_variants" | "create_clipper_drafts" | "render_clipper_cut" | "cancel_clipper_job" | "delete_clipper_project" | "start_clipper" | "suggest_clipper_cuts" | "reframe_clipper_cut" | "translate_clipper_captions" | "search_clipper_video" | "update_clipper_translation" | "retry_clipper_job";
+	status: "queued" | "processing" | "ready" | "failed" | "skipped" | "canceled" | "rendering" | "deleted";
+	projectId: (string | null);
+	sourceProjectId?: string;
+	inputRevision: (number | null);
+	revision: (number | null);
+	jobVersion: (number | null);
+	cutId: (string | null);
+	mediaId: (string | null);
+	targetOperationId: (string | null);
+	changes: Array<{
+		cutId: string;
+		before?: {
+			start: number;
+			end: number;
+			status: "suggested" | "kept" | "rejected";
+		};
+		after?: {
+			start: number;
+			end: number;
+			status: "suggested" | "kept" | "rejected";
+		};
+		omittedWords?: number;
+		render?: {
+			aspect: "9:16" | "16:9" | "1:1" | "4:5";
+			reused: boolean;
+		};
+	}>;
+	drafts?: Array<{
+		cutId: string;
+		channelId: string;
+		postId: string;
+		mediaId: string;
+		status: "draft";
+	}>;
+	correctionCount: number;
+	billing?: {
+		estimateId: string;
+		maxCredits: number;
+		chargedCredits: number;
+		status: "reserved" | "settling" | "settled" | "released" | "review";
+	};
+	needsRecovery: boolean;
+	createdAt: string;
+	updatedAt: string;
+	pollAfterSeconds: (number | null);
+	resumeWithSameKey?: true;
+	reviewPath: ((string | "/dashboard/clipper?agents=activity") | null);
+};
+
+export type ClipperGetPerformanceResult = {
+	projectId: string;
+	revision: number;
+	ageDays: 1 | 7 | 28;
+	metricId: "views" | "likes" | "comments" | "shares" | "watchTime";
+	metricLabels: {
+		views?: "Views" | "Impressions";
+		likes?: "Likes" | "Reactions" | "Favorites" | "Score";
+		comments?: "Comments" | "Replies";
+		shares?: "Shares" | "Crossposts" | "Reposts";
+		watchTime?: "Minutes watched" | "Seconds watched" | "View time";
+	};
+	channels: Array<{
+		channelId: string;
+		platform: string;
+	}>;
+	channelId: (string | null);
+	channelCoverage: {
+		observedPosts: number;
+		eligiblePosts: number;
+	};
+	summary: {
+		keptIdeas: number;
+		keptExports: number;
+		unverifiedExports: number;
+		drafts: number;
+		publishedPosts: number;
+		publishedIdeas: number;
+	};
+	limitedPosts: boolean;
+	comparisonPostLimit: (250 | null);
+	page: number;
+	pageCount: number;
+	items: Array<{
+		cutId: string;
+		mediaId: string;
+		revision: number;
+		duration: number;
+		band: "under30" | "from30" | "over60" | "over90" | "over180";
+		postId: (string | null);
+		postStatus: ("PENDING" | "PROCESSING" | "SCHEDULED" | "FAILED" | "PUBLISHED" | "CANCELED" | "DRAFT" | "REJECTED" | null);
+		publishedAt: (string | null);
+		promotion: ("Paid partnership" | "Paid reach" | "Own brand" | null);
+		snapshotDay: (string | null);
+		measurement: "unpublished" | "unknownDate" | "pending" | "unavailable" | "observed";
+		value: (number | null);
+		comparison: ({
+			sampleSize: number;
+			eligibleIdeas: number;
+			median: (number | null);
+		} | null);
+	}>;
+	caveats: Array<"Publication is day zero in UTC. Missing readings are unknown." | "Comparisons use the first eligible post per idea in the same channel and duration band. Known promotions are excluded. Results cannot establish cause." | "A median requires three or more observations covering at least two thirds of eligible ideas.">;
+};
+
+export type ClipperGetProjectResult = {
+	projectId: string;
+	mediaId: string;
+	title: (string | null);
+	duration: (number | null);
+	status: "queued" | "processing" | "ready" | "failed" | "skipped" | "canceled" | "rendering";
+	stage: string;
+	revision: number;
+	jobVersion: number;
+	operationId: (string | null);
+	needsRecovery: boolean;
+	reviewPath: string;
+	cuts: Array<{
+		cutId: string;
+		status: "suggested" | "kept" | "rejected";
+		start: number;
+		end: number;
+		previousSearch: boolean;
+		variantOf?: string;
+		compactExport?: true;
+		translation?: {
+			language: "en" | "es" | "fr" | "de" | "pt" | "it" | "nl" | "pl" | "ru" | "uk" | "sv" | "tr" | "ar" | "he" | "hi" | "ja" | "ko" | "zh" | "vi" | "id";
+			status: "review" | "approved";
+			enabled: boolean;
+		};
+		visualMatch?: true;
+		aspect: "9:16" | "16:9" | "1:1" | "4:5";
+		layout: "fit" | "fill" | "split" | "auto";
+		captions: "bold-pop" | "minimal" | "clean-pill" | "outline-accent" | "broadcast" | "documentary" | "byline" | "folio" | "sonnet" | "letterpress" | "column" | "nocturne" | "highlighter" | "inverted" | "dispatch" | "blueprint" | "sea-glass" | "carbon" | "lime-light" | "bubblegum" | "ice-break" | "race-day" | "cutout" | "sunburst" | "karaoke-box" | "afterglow" | "tide" | "ink-flow" | "spotlight" | "hot-mic" | "terminal" | "timecode" | "field-notes" | "analog" | "carbon-copy" | "playback" | "none";
+	}>;
+	renders: Array<{
+		cutId: string;
+		mediaId: string;
+		revision: number;
+		duration: number;
+	}>;
+	rendersTruncated: boolean;
+};
+
+export type ClipperGetTranslationResult = {
+	projectId: string;
+	revision: number;
+	cutId: string;
+	jobVersion: number;
+	language: "en" | "es" | "fr" | "de" | "pt" | "it" | "nl" | "pl" | "ru" | "uk" | "sv" | "tr" | "ar" | "he" | "hi" | "ja" | "ko" | "zh" | "vi" | "id";
+	status: "review" | "approved";
+	enabled: boolean;
+	totalLines: number;
+	firstLine: number;
+	nextLine: (number | null);
+	fingerprint: string;
+	lines: Array<{
+		line: number;
+		start: number;
+		end: number;
+		source: (string | null);
+		translation: (string | null);
+	}>;
+};
+
+export type ClipperGetVisualMatchesResult = {
+	projectId: string;
+	revision: number;
+	jobVersion: number;
+	items: Array<{
+		cutId: string;
+		start: number;
+		end: number;
+		at: number;
+		sampledFrames: number;
+		description: (string | null);
+	}>;
+};
+
+export type ClipperJobCanceledEvent = {
+	eventId: string;
+	type: "clipper.job.canceled";
+	timestamp: string;
+	projectId: string;
+	operationId: (string | null);
+	revision: number;
+	status: "canceled";
+	cutId: (string | null);
+	mediaId: null;
+};
+
+export type ClipperJobFailedEvent = {
+	eventId: string;
+	type: "clipper.job.failed";
+	timestamp: string;
+	projectId: string;
+	operationId: (string | null);
+	revision: number;
+	status: "failed";
+	cutId: (string | null);
+	mediaId: null;
+};
+
+export type ClipperJobSkippedEvent = {
+	eventId: string;
+	type: "clipper.job.skipped";
+	timestamp: string;
+	projectId: string;
+	operationId: (string | null);
+	revision: number;
+	status: "skipped";
+	cutId: (string | null);
+	mediaId: null;
+};
+
+export type ClipperListDraftChannelsResult = {
+	projectId: string;
+	revision: number;
+	items: Array<{
+		channelId: string;
+		platform: string;
+		username: (string | null);
+		displayName: (string | null);
+		formats: Array<{
+			aspect: "9:16" | "16:9" | "1:1" | "4:5";
+			compactExport: boolean;
+			width: number;
+			height: number;
+			min: (number | null);
+			max: (number | null);
+		}>;
+	}>;
+	nextCursor: (string | null);
+};
+
+export type ClipperListEpisodesResult = {
+	show: (string | null);
+	truncated: boolean;
+	episodes: Array<{
+		episodeKey: string;
+		kind: "audio" | "video";
+		title: (string | null);
+		duration: (number | null);
+		publishedAt: (string | null);
+		artwork: ("show" | "episode" | null);
+	}>;
+};
+
+export type ClipperListPresetsResult = {
+	items: Array<{
+		presetId: string;
+		version: number;
+		name: string;
+		aspect: "9:16" | "16:9" | "1:1" | "4:5";
+		layout: "fit" | "fill" | "split" | "auto";
+		captions: "bold-pop" | "minimal" | "clean-pill" | "outline-accent" | "broadcast" | "documentary" | "byline" | "folio" | "sonnet" | "letterpress" | "column" | "nocturne" | "highlighter" | "inverted" | "dispatch" | "blueprint" | "sea-glass" | "carbon" | "lime-light" | "bubblegum" | "ice-break" | "race-day" | "cutout" | "sunburst" | "karaoke-box" | "afterglow" | "tide" | "ink-flow" | "spotlight" | "hot-mic" | "terminal" | "timecode" | "field-notes" | "analog" | "carbon-copy" | "playback" | "none";
+		captionMotion: "none" | "pop" | "rise" | "reveal";
+		color: string;
+	}>;
+	nextCursor: (string | null);
+};
+
+export type ClipperListProjectsResult = {
+	items: Array<{
+		projectId: string;
+		mediaId: string;
+		title: (string | null);
+		duration: (number | null);
+		status: "queued" | "processing" | "ready" | "failed" | "skipped" | "canceled" | "rendering";
+		stage: string;
+		revision: number;
+		jobVersion: number;
+		operationId: (string | null);
+		needsRecovery: boolean;
+		reviewPath: string;
+	}>;
+	nextCursor: (string | null);
+};
+
+export type ClipperListRulesResult = {
+	items: Array<{
+		ruleId: string;
+		name: (string | null);
+		channelIds: Array<string>;
+		thresholdSeconds: number;
+		comparison: "over" | "at_least";
+		perRunCredits: number;
+		monthlyCredits: number;
+		mode: "clips" | "transcript" | "both";
+		status: "paused" | "active";
+		version: number;
+		reviewPath: string;
+	}>;
+	nextCursor: (string | null);
+	channels: Array<{
+		channelId: string;
+		platform: string;
+		username: (string | null);
+		displayName: (string | null);
+	}>;
+	nextChannelCursor: (string | null);
+};
+
+export type ClipperListSourcesResult = {
+	items: Array<{
+		mediaId: string;
+		kind: "video" | "audio";
+		title: (string | null);
+		duration: (number | null);
+		reuseProjectId: (string | null);
+	}>;
+	nextCursor: (string | null);
+};
+
+export type ClipperListWebhooksResult = {
+	items: Array<{
+		subscriptionId: string;
+		origin: string;
+		events: Array<"clipper.project.ready" | "clipper.render.ready" | "clipper.job.failed" | "clipper.job.skipped" | "clipper.job.canceled">;
+		status: "pending" | "enabled" | "paused" | "removed";
+		createdAt: string;
+		updatedAt: string;
+	}>;
+};
+
+export type ClipperPrepareDraftsResult = {
+	projectId: string;
+	revision: number;
+	jobVersion: number;
+	items: Array<{
+		channelId: string;
+		platform: string;
+		username: (string | null);
+		displayName: (string | null);
+		cutId: string;
+		aspect: "9:16" | "16:9" | "1:1" | "4:5";
+		format: "reel" | "shorts" | "spotlight" | "post";
+		mediaId: (string | null);
+		duration: number;
+		copy: (string | null);
+		copyLimit: number;
+		title: (string | null);
+		isNsfw: boolean;
+		issues: Array<"missing_render" | "review_copy" | "review_format">;
+	}>;
+	quotas: Array<{
+		date: string;
+		timeZone: string;
+		channelIds: Array<string>;
+		limit: (number | null);
+		used: number;
+		proposed: number;
+		overLimit: boolean;
+	}>;
+	ready: boolean;
+	fingerprint: (string | null);
+};
+
+export type ClipperPrepareStoryResult = {
+	sourceProjectId: string;
+	revision: number;
+	title: string;
+	aspect: "9:16" | "16:9" | "4:5" | "1:1";
+	jobVersion: number;
+	duration: number;
+	passages: Array<{
+		cutId: string;
+		start: number;
+		end: number;
+		outputStart: number;
+		outputEnd: number;
+		retainedSpans: number;
+	}>;
+	fingerprint: string;
+};
+
+export type ClipperPrepareVariantsResult = {
+	projectId: string;
+	revision: number;
+	jobVersion: number;
+	newCount: number;
+	fingerprint: (string | null);
+	items: Array<{
+		parentId: string;
+		cutId: string;
+		aspect: "9:16" | "16:9" | "1:1" | "4:5";
+		layout: "fit" | "fill" | "split" | "auto";
+		captions: "bold-pop" | "minimal" | "clean-pill" | "outline-accent" | "broadcast" | "documentary" | "byline" | "folio" | "sonnet" | "letterpress" | "column" | "nocturne" | "highlighter" | "inverted" | "dispatch" | "blueprint" | "sea-glass" | "carbon" | "lime-light" | "bubblegum" | "ice-break" | "race-day" | "cutout" | "sunburst" | "karaoke-box" | "afterglow" | "tide" | "ink-flow" | "spotlight" | "hot-mic" | "terminal" | "timecode" | "field-notes" | "analog" | "carbon-copy" | "playback" | "none";
+		compactExport: boolean;
+		width: number;
+		height: number;
+		start: number;
+		end: number;
+		duration: number;
+		existing: boolean;
+	}>;
+};
+
+export type ClipperPreviewDeletionResult = {
+	projectId: string;
+	revision: number;
+	jobVersion: number;
+	preview: string;
+	expiresAt: string;
+	removes: {
+		cuts: number;
+		clearances: number;
+		transcript: boolean;
+	};
+	retains: {
+		recording: true;
+		exports: number;
+		draftBatches: number;
+		posts: true;
+	};
+};
+
+export type ClipperPreviewRuleResult = {
+	fingerprint: string;
+	channelIds: Array<string>;
+	thresholdSeconds: number;
+	comparison: "over" | "at_least";
+	perRunCredits: number;
+	monthlyCredits: number;
+	mode: "clips" | "transcript" | "both";
+	decisions: Array<"eligible" | "below_threshold" | "too_long" | "verify_duration" | "derivative">;
+	transcriptionCredits: number;
+	analysisExtra: boolean;
+	exceedsPublicationLimit: boolean;
+};
+
+export type ClipperProjectReadyEvent = {
+	eventId: string;
+	type: "clipper.project.ready";
+	timestamp: string;
+	projectId: string;
+	operationId: (string | null);
+	revision: number;
+	status: "ready";
+	cutId: (string | null);
+	mediaId: null;
+};
+
+export type ClipperReadExcerptResult = {
+	projectId: string;
+	revision: number;
+	cutId: (string | null);
+	timeline: "recording" | "edited";
+	words: Array<{
+		index: number;
+		start: number;
+		end: number;
+		speaker: (number | null);
+		text: (string | null);
+		mask: ("skip" | "mute" | "beep" | "partial" | "redacted" | null);
+	}>;
+	warnings: Array<string>;
+	question: ({
+		start: number;
+		end: number;
+		speaker: (number | null);
+		addedSeconds: number;
+		exceedsLimit: boolean;
+		manual: boolean;
+		warnings: Array<string>;
+		words: Array<{
+			index: number;
+			start: number;
+			end: number;
+			speaker: (number | null);
+			text: (string | null);
+			mask: ("skip" | "mute" | "beep" | "partial" | "redacted" | null);
+		}>;
+		truncated: boolean;
+	} | null);
+	nextCursor: (string | null);
+};
+
+export type ClipperReadExportResult = {
+	exportId: string;
+	offsetBytes: number;
+	text: string;
+	nextCursor: (string | null);
+};
+
+export type ClipperReadSourceMapResult = {
+	projectId: string;
+	revision: number;
+	jobVersion: number;
+	kind: "story" | "live" | "audio" | "podcast" | "video";
+	sourceProjectId: (string | null);
+	sourceRevision: (number | null);
+	markers: Array<{
+		at: number;
+	}>;
+	spans: Array<{
+		cutId: string;
+		start: number;
+		end: number;
+		outputStart: number;
+		outputEnd: number;
+	}>;
+	offset: number;
+	nextOffset: (number | null);
+};
+
+export type ClipperRenderReadyEvent = {
+	eventId: string;
+	type: "clipper.render.ready";
+	timestamp: string;
+	projectId: string;
+	operationId: (string | null);
+	revision: number;
+	status: "ready";
+	cutId: (string | null);
+	mediaId: string;
+};
+
+export type ClipperResolvePostResult = {
+	mediaId: string;
+	duration: (number | null);
+};
+
+export type ClipperSaveRuleResult = {
+	ruleId: string;
+	name: (string | null);
+	channelIds: Array<string>;
+	thresholdSeconds: number;
+	comparison: "over" | "at_least";
+	perRunCredits: number;
+	monthlyCredits: number;
+	mode: "clips" | "transcript" | "both";
+	status: "paused" | "active";
+	version: number;
+	reviewPath: string;
+};
+
+export type ClipperSearchMomentsResult = {
+	moments: Array<{
+		projectId: string;
+		cutId: string;
+		revision: number;
+		sourceDate: string;
+		approvedAt: string;
+		expiresAt: string;
+		speaker: number;
+		start: number;
+		end: number;
+		text: string;
+	}>;
+	searchLimit: 96;
+	reviewRequired: true;
+};
+
+export type ClipperSubscribeWebhookResult = {
+	subscriptionId: string;
+	origin: string;
+	events: Array<"clipper.project.ready" | "clipper.render.ready" | "clipper.job.failed" | "clipper.job.skipped" | "clipper.job.canceled">;
+	status: "pending" | "enabled" | "paused" | "removed";
+	createdAt: string;
+	updatedAt: string;
+};
+
 export type CreateBroadcast = {
 	message?: string;
 	scheduledFor?: string;
@@ -10264,7 +10900,7 @@ export type SimpleAutomationConfig = {
 	};
 	actions: Array<{
 		id: string;
-		type: "rss_publish" | "auto_plug_comment" | "dm_reply" | "auto_repost" | "comment_to_dm" | "moderate_comment" | "cleanup_post" | "ai_rewrite" | "webhook" | "inbox_assign" | "inbox_status";
+		type: "rss_publish" | "repurpose_video" | "auto_plug_comment" | "dm_reply" | "auto_repost" | "comment_to_dm" | "moderate_comment" | "cleanup_post" | "ai_rewrite" | "webhook" | "inbox_assign" | "inbox_status";
 		displayName: string;
 		settings: Record<string, unknown>;
 	}>;
@@ -19721,6 +20357,923 @@ export interface PosttuPaths {
 	"POST /api/v1/google-business/posts/comments/list": {
 		body: GoogleBusinessListCommentsInput;
 		response: GoogleBusinessCommentsResponse;
+	};
+	"GET /api/v1/clipper/capabilities": {
+		response: {
+			success: true;
+			data: ClipperCapabilitiesResult;
+		};
+	};
+	"GET /api/v1/clipper/sources": {
+		query?: {
+			cursor?: string;
+			limit?: number;
+			search?: string;
+			kind?: "video" | "audio";
+			operationId?: string;
+		};
+		response: {
+			success: true;
+			data: ClipperListSourcesResult;
+		};
+	};
+	"GET /api/v1/clipper/projects": {
+		query?: {
+			cursor?: string;
+			limit?: number;
+			search?: string;
+			mediaId?: string;
+			status?: "active" | "queued" | "processing" | "ready" | "failed" | "skipped" | "canceled" | "rendering";
+		};
+		response: {
+			success: true;
+			data: ClipperListProjectsResult;
+		};
+	};
+	"POST /api/v1/clipper/projects": {
+		idempotencyKey: string;
+		body: {
+			estimateId: string;
+			approvalId: string;
+			maxCredits: number;
+		};
+		response: {
+			success: true;
+			data: ClipperGetOperationResult;
+		};
+	};
+	"GET /api/v1/clipper/projects/{projectId}": {
+		params: {
+			projectId: string;
+		};
+		response: {
+			success: true;
+			data: ClipperGetProjectResult;
+		};
+	};
+	"DELETE /api/v1/clipper/projects/{projectId}": {
+		idempotencyKey: string;
+		params: {
+			projectId: string;
+		};
+		body: {
+			revision: number;
+			jobVersion: number;
+			preview: string;
+			confirm: "DELETE";
+		};
+		response: {
+			success: true;
+			data: ClipperGetOperationResult;
+		};
+	};
+	"POST /api/v1/clipper/projects/{projectId}/excerpts": {
+		params: {
+			projectId: string;
+		};
+		body?: {
+			cutId?: string;
+			search?: string;
+			fromSecond?: number;
+			toSecond?: number;
+			cursor?: string;
+			limit?: number;
+		};
+		response: {
+			success: true;
+			data: ClipperReadExcerptResult;
+		};
+	};
+	"GET /api/v1/clipper/presets": {
+		query?: {
+			cursor?: string;
+			limit?: number;
+		};
+		response: {
+			success: true;
+			data: ClipperListPresetsResult;
+		};
+	};
+	"GET /api/v1/clipper/operations/{operationId}": {
+		params: {
+			operationId: string;
+		};
+		response: {
+			success: true;
+			data: ClipperGetOperationResult;
+		};
+	};
+	"POST /api/v1/clipper/operations/lookup": {
+		body: {
+			action: "create_clipper_story" | "import_clipper_source" | "cancel_clipper_import" | "edit_clipper_project" | "apply_clipper_variants" | "create_clipper_drafts" | "render_clipper_cut" | "cancel_clipper_job" | "delete_clipper_project" | "start_clipper" | "suggest_clipper_cuts" | "reframe_clipper_cut" | "translate_clipper_captions" | "search_clipper_video" | "update_clipper_translation" | "retry_clipper_job";
+			requestKey: string;
+		};
+		response: {
+			success: true;
+			data: ClipperGetOperationResult;
+		};
+	};
+	"POST /api/v1/clipper/projects/{projectId}/edits": {
+		idempotencyKey: string;
+		params: {
+			projectId: string;
+		};
+		body: {
+			revision: number;
+			changes?: Array<{
+				cutId: string;
+				patch: {
+					status?: "suggested" | "kept" | "rejected";
+					rejectionReason?: "duplicate" | "wrong-topic" | "missing-setup" | "bad-crop" | "unusable-audio";
+					start?: number;
+					end?: number;
+					aspect?: "9:16" | "16:9" | "1:1" | "4:5";
+					layout?: "fit" | "fill" | "split" | "auto";
+					captions?: "bold-pop" | "minimal" | "clean-pill" | "outline-accent" | "broadcast" | "documentary" | "byline" | "folio" | "sonnet" | "letterpress" | "column" | "nocturne" | "highlighter" | "inverted" | "dispatch" | "blueprint" | "sea-glass" | "carbon" | "lime-light" | "bubblegum" | "ice-break" | "race-day" | "cutout" | "sunburst" | "karaoke-box" | "afterglow" | "tide" | "ink-flow" | "spotlight" | "hot-mic" | "terminal" | "timecode" | "field-notes" | "analog" | "carbon-copy" | "playback" | "none";
+					backdrop?: "blur" | "black";
+					compactExport?: boolean;
+					preset?: ({
+						id: string;
+						version: number;
+					} | null);
+					title?: string;
+					hook?: string;
+					captionX?: number;
+					captionY?: number;
+					captionScale?: number;
+					captionPosition?: "top" | "center" | "bottom";
+					captionMotion?: "none" | "pop" | "rise" | "reveal";
+					color?: string;
+					x?: number;
+					y?: number;
+					panels?: Array<{
+						x: number;
+						y: number;
+						zoom: number;
+					}>;
+					focus?: Array<{
+						x: number;
+						y: number;
+						speaker: number;
+					}>;
+					focusZoom?: number;
+					framingLocks?: Array<({
+						start: number;
+						end: number;
+						layout: "fit";
+					} | {
+						start: number;
+						end: number;
+						layout: "auto";
+					} | {
+						start: number;
+						end: number;
+						layout: "fill";
+						crop: {
+							x: number;
+							y: number;
+							zoom: number;
+						};
+					} | {
+						start: number;
+						end: number;
+						layout: "split";
+						panels: [{
+							x: number;
+							y: number;
+							zoom: number;
+						}, {
+							x: number;
+							y: number;
+							zoom: number;
+						}];
+					})>;
+					overlays?: Array<{
+						id: string;
+						mediaId: string;
+						x: number;
+						y: number;
+						width: number;
+						opacity: number;
+						rotation: number;
+						start?: number;
+						end?: number;
+					}>;
+					edits?: Array<{
+						kind: "skip" | "mute";
+						start: number;
+						end: number;
+					}>;
+					profanity?: "off" | "mute" | "beep";
+					cleanup?: {
+						fillers: Array<string>;
+						retakes: boolean;
+						silence: boolean;
+						censor: Array<string>;
+					};
+					protectedTerms?: Array<string>;
+				};
+				includeQuestion?: boolean;
+			}>;
+			manualRanges?: Array<{
+				start: number;
+				end: number;
+				title?: string;
+			}>;
+			splits?: Array<{
+				cutId: string;
+				at: number;
+			}>;
+			corrections?: Array<{
+				index: number;
+				text: string;
+			}>;
+			renameSpeaker?: {
+				from: number;
+				to: string;
+			};
+		};
+		response: {
+			success: true;
+			data: ClipperGetOperationResult;
+		};
+	};
+	"POST /api/v1/clipper/projects/{projectId}/renders": {
+		idempotencyKey: string;
+		params: {
+			projectId: string;
+		};
+		body: {
+			revision: number;
+			cutId: string;
+		};
+		response: {
+			success: true;
+			data: ClipperGetOperationResult;
+		};
+	};
+	"POST /api/v1/clipper/projects/{projectId}/cancel": {
+		idempotencyKey: string;
+		params: {
+			projectId: string;
+		};
+		body: {
+			revision: number;
+			jobVersion: number;
+			operationId: string;
+			confirm: "CANCEL";
+		};
+		response: {
+			success: true;
+			data: ClipperGetOperationResult;
+		};
+	};
+	"POST /api/v1/clipper/projects/{projectId}/deletion-preview": {
+		params: {
+			projectId: string;
+		};
+		body: {
+			revision: number;
+			jobVersion: number;
+		};
+		response: {
+			success: true;
+			data: ClipperPreviewDeletionResult;
+		};
+	};
+	"POST /api/v1/clipper/projects/{projectId}/exports": {
+		params: {
+			projectId: string;
+		};
+		body: {
+			revision: number;
+			format: "txt" | "srt" | "vtt" | "json";
+			cutId?: string;
+			translation?: "en" | "es" | "fr" | "de" | "pt" | "it" | "nl" | "pl" | "ru" | "uk" | "sv" | "tr" | "ar" | "he" | "hi" | "ja" | "ko" | "zh" | "vi" | "id";
+		};
+		response: {
+			success: true;
+			data: ClipperExportTranscriptResult;
+		};
+	};
+	"GET /api/v1/clipper/exports/{exportId}": {
+		params: {
+			exportId: string;
+		};
+		query?: {
+			cursor?: string;
+		};
+		response: {
+			success: true;
+			data: ClipperReadExportResult;
+		};
+	};
+	"POST /api/v1/clipper/estimates": {
+		idempotencyKey: string;
+		body: ({
+			action: "start";
+			mediaId: string;
+			requestApproval?: boolean;
+			options?: {
+				preset?: {
+					id: string;
+					version: number;
+				};
+				backdrop?: "blur" | "black";
+				captionMotion?: "none" | "pop" | "rise" | "reveal";
+				profanity?: "off" | "mute" | "beep";
+				mode?: "clips" | "transcript" | "both";
+				minSeconds?: number;
+				maxSeconds?: number;
+				count?: number;
+				prompt?: string;
+				speaker?: string;
+				fromSecond?: number;
+				toSecond?: number;
+				include?: Array<string>;
+				exclude?: Array<string>;
+				language?: string;
+				aspect?: "9:16" | "16:9" | "1:1" | "4:5";
+				layout?: "fit" | "fill" | "split" | "auto";
+				captions?: "bold-pop" | "minimal" | "clean-pill" | "outline-accent" | "broadcast" | "documentary" | "byline" | "folio" | "sonnet" | "letterpress" | "column" | "nocturne" | "highlighter" | "inverted" | "dispatch" | "blueprint" | "sea-glass" | "carbon" | "lime-light" | "bubblegum" | "ice-break" | "race-day" | "cutout" | "sunburst" | "karaoke-box" | "afterglow" | "tide" | "ink-flow" | "spotlight" | "hot-mic" | "terminal" | "timecode" | "field-notes" | "analog" | "carbon-copy" | "playback" | "none";
+			};
+			audio?: {
+				title?: string;
+				show?: string;
+				coverMediaId?: string;
+				embeddedCover?: true;
+			};
+			live?: {
+				kind: "screen" | "camera" | "microphone";
+				before: number;
+				after: number;
+				markers: Array<{
+					at: number;
+					label?: string;
+				}>;
+			};
+		} | {
+			action: "suggest";
+			projectId: string;
+			revision: number;
+			jobVersion: number;
+			requestApproval?: boolean;
+			options?: {
+				preset?: {
+					id: string;
+					version: number;
+				};
+				backdrop?: "blur" | "black";
+				captionMotion?: "none" | "pop" | "rise" | "reveal";
+				profanity?: "off" | "mute" | "beep";
+				mode?: "clips" | "transcript" | "both";
+				minSeconds?: number;
+				maxSeconds?: number;
+				count?: number;
+				prompt?: string;
+				speaker?: string;
+				fromSecond?: number;
+				toSecond?: number;
+				include?: Array<string>;
+				exclude?: Array<string>;
+				language?: string;
+				aspect?: "9:16" | "16:9" | "1:1" | "4:5";
+				layout?: "fit" | "fill" | "split" | "auto";
+				captions?: "bold-pop" | "minimal" | "clean-pill" | "outline-accent" | "broadcast" | "documentary" | "byline" | "folio" | "sonnet" | "letterpress" | "column" | "nocturne" | "highlighter" | "inverted" | "dispatch" | "blueprint" | "sea-glass" | "carbon" | "lime-light" | "bubblegum" | "ice-break" | "race-day" | "cutout" | "sunburst" | "karaoke-box" | "afterglow" | "tide" | "ink-flow" | "spotlight" | "hot-mic" | "terminal" | "timecode" | "field-notes" | "analog" | "carbon-copy" | "playback" | "none";
+			};
+		} | {
+			action: "reframe";
+			projectId: string;
+			revision: number;
+			jobVersion: number;
+			cutId: string;
+			requestApproval?: boolean;
+		} | {
+			action: "retry";
+			projectId: string;
+			revision: number;
+			jobVersion: number;
+			operationId: string;
+			requestApproval?: boolean;
+		} | {
+			action: "translate";
+			projectId: string;
+			revision: number;
+			jobVersion: number;
+			task: {
+				kind: "translate";
+				cutId: string;
+				language: "en" | "es" | "fr" | "de" | "pt" | "it" | "nl" | "pl" | "ru" | "uk" | "sv" | "tr" | "ar" | "he" | "hi" | "ja" | "ko" | "zh" | "vi" | "id";
+				glossary: Array<{
+					source: string;
+					target: string;
+				}>;
+			};
+			requestApproval?: boolean;
+		} | {
+			action: "visual";
+			projectId: string;
+			revision: number;
+			jobVersion: number;
+			task: {
+				kind: "visual";
+				query: string;
+				fromSecond: number;
+				toSecond: number;
+				clipSeconds: number;
+			};
+			requestApproval?: boolean;
+		});
+		response: {
+			success: true;
+			data: ClipperEstimateResult;
+		};
+	};
+	"GET /api/v1/clipper/estimates/{estimateId}": {
+		params: {
+			estimateId: string;
+		};
+		response: {
+			success: true;
+			data: ClipperEstimateResult;
+		};
+	};
+	"POST /api/v1/clipper/projects/{projectId}/suggestions": {
+		idempotencyKey: string;
+		params: {
+			projectId: string;
+		};
+		body: {
+			estimateId: string;
+			approvalId: string;
+			maxCredits: number;
+			revision: number;
+			jobVersion: number;
+		};
+		response: {
+			success: true;
+			data: ClipperGetOperationResult;
+		};
+	};
+	"POST /api/v1/clipper/projects/{projectId}/reframes": {
+		idempotencyKey: string;
+		params: {
+			projectId: string;
+		};
+		body: {
+			estimateId: string;
+			approvalId: string;
+			maxCredits: number;
+			revision: number;
+			jobVersion: number;
+			cutId: string;
+		};
+		response: {
+			success: true;
+			data: ClipperGetOperationResult;
+		};
+	};
+	"POST /api/v1/clipper/projects/{projectId}/translations": {
+		idempotencyKey: string;
+		params: {
+			projectId: string;
+		};
+		body: {
+			estimateId: string;
+			approvalId: string;
+			maxCredits: number;
+			revision: number;
+			jobVersion: number;
+			cutId: string;
+		};
+		response: {
+			success: true;
+			data: ClipperGetOperationResult;
+		};
+	};
+	"POST /api/v1/clipper/projects/{projectId}/visual-search": {
+		idempotencyKey: string;
+		params: {
+			projectId: string;
+		};
+		body: {
+			estimateId: string;
+			approvalId: string;
+			maxCredits: number;
+			revision: number;
+			jobVersion: number;
+		};
+		response: {
+			success: true;
+			data: ClipperGetOperationResult;
+		};
+	};
+	"POST /api/v1/clipper/projects/{projectId}/retry": {
+		idempotencyKey: string;
+		params: {
+			projectId: string;
+		};
+		body: {
+			estimateId: string;
+			approvalId: string;
+			maxCredits: number;
+			revision: number;
+			jobVersion: number;
+			operationId: string;
+		};
+		response: {
+			success: true;
+			data: ClipperGetOperationResult;
+		};
+	};
+	"POST /api/v1/clipper/projects/{projectId}/variants": {
+		params: {
+			projectId: string;
+		};
+		body: {
+			revision: number;
+			cutIds: Array<string>;
+			aspects: Array<"9:16" | "16:9" | "1:1" | "4:5">;
+			compactAspects?: Array<"9:16" | "16:9" | "1:1" | "4:5">;
+		};
+		response: {
+			success: true;
+			data: ClipperPrepareVariantsResult;
+		};
+	};
+	"POST /api/v1/clipper/projects/{projectId}/variants/apply": {
+		idempotencyKey: string;
+		params: {
+			projectId: string;
+		};
+		body: {
+			revision: number;
+			cutIds: Array<string>;
+			aspects: Array<"9:16" | "16:9" | "1:1" | "4:5">;
+			jobVersion: number;
+			fingerprint: string;
+			confirm: "SAVE_VERSIONS";
+			compactAspects?: Array<"9:16" | "16:9" | "1:1" | "4:5">;
+		};
+		response: {
+			success: true;
+			data: ClipperGetOperationResult;
+		};
+	};
+	"GET /api/v1/clipper/projects/{projectId}/draft-channels": {
+		params: {
+			projectId: string;
+		};
+		query: {
+			revision: number;
+			cursor?: string;
+		};
+		response: {
+			success: true;
+			data: ClipperListDraftChannelsResult;
+		};
+	};
+	"POST /api/v1/clipper/projects/{projectId}/drafts/preview": {
+		params: {
+			projectId: string;
+		};
+		body: {
+			revision: number;
+			items: Array<{
+				cutId: string;
+				channelId: string;
+				copy?: string;
+			}>;
+		};
+		response: {
+			success: true;
+			data: ClipperPrepareDraftsResult;
+		};
+	};
+	"POST /api/v1/clipper/projects/{projectId}/drafts": {
+		idempotencyKey: string;
+		params: {
+			projectId: string;
+		};
+		body: {
+			revision: number;
+			jobVersion: number;
+			items: Array<{
+				cutId: string;
+				channelId: string;
+				copy: string;
+			}>;
+			fingerprint: string;
+			confirm: "CREATE_DRAFTS";
+		};
+		response: {
+			success: true;
+			data: ClipperGetOperationResult;
+		};
+	};
+	"GET /api/v1/clipper/projects/{projectId}/performance": {
+		params: {
+			projectId: string;
+		};
+		query?: {
+			channelId?: string;
+			ageDays?: 1 | 7 | 28;
+			metricId?: "views" | "likes" | "comments" | "shares" | "watchTime";
+			page?: number;
+		};
+		response: {
+			success: true;
+			data: ClipperGetPerformanceResult;
+		};
+	};
+	"POST /api/v1/clipper/search": {
+		body: {
+			phrase: string;
+			inboxItemId?: string;
+			conversationId?: string;
+		};
+		response: {
+			success: true;
+			data: ClipperSearchMomentsResult;
+		};
+	};
+	"POST /api/v1/clipper/projects/{projectId}/translations/read": {
+		params: {
+			projectId: string;
+		};
+		body: {
+			revision: number;
+			cutId: string;
+			firstLine?: number;
+		};
+		response: {
+			success: true;
+			data: ClipperGetTranslationResult;
+		};
+	};
+	"POST /api/v1/clipper/projects/{projectId}/translations/review": {
+		idempotencyKey: string;
+		params: {
+			projectId: string;
+		};
+		body: ({
+			revision: number;
+			cutId: string;
+			jobVersion: number;
+			fingerprint: string;
+			mode: "revise";
+			confirm: "SAVE_DRAFT";
+			changes: Array<{
+				line: number;
+				text: string;
+			}>;
+		} | {
+			revision: number;
+			cutId: string;
+			jobVersion: number;
+			fingerprint: string;
+			mode: "enable";
+			confirm: "USE_APPROVED_TRACK";
+		} | {
+			revision: number;
+			cutId: string;
+			jobVersion: number;
+			fingerprint: string;
+			mode: "disable";
+			confirm: "USE_ORIGINAL";
+		});
+		response: {
+			success: true;
+			data: ClipperGetOperationResult;
+		};
+	};
+	"GET /api/v1/clipper/projects/{projectId}/visual-matches": {
+		params: {
+			projectId: string;
+		};
+		query: {
+			revision: number;
+		};
+		response: {
+			success: true;
+			data: ClipperGetVisualMatchesResult;
+		};
+	};
+	"POST /api/v1/clipper/podcasts": {
+		body: {
+			feedUrl: string;
+		};
+		response: {
+			success: true;
+			data: ClipperListEpisodesResult;
+		};
+	};
+	"POST /api/v1/clipper/sources/post": {
+		body: {
+			url: string;
+		};
+		response: {
+			success: true;
+			data: ClipperResolvePostResult;
+		};
+	};
+	"POST /api/v1/clipper/imports": {
+		idempotencyKey: string;
+		body: {
+			source: ({
+				kind: "file";
+				url: string;
+			} | {
+				kind: "episode";
+				feedUrl: string;
+				episodeKey: string;
+			});
+			title?: string;
+			aspect?: "9:16" | "16:9" | "1:1" | "4:5";
+			isNsfw?: boolean;
+		};
+		response: {
+			success: true;
+			data: ClipperGetOperationResult;
+		};
+	};
+	"POST /api/v1/clipper/imports/{operationId}/cancel": {
+		idempotencyKey: string;
+		params: {
+			operationId: string;
+		};
+		body: {
+			confirm: "CANCEL_IMPORT";
+		};
+		response: {
+			success: true;
+			data: ClipperGetOperationResult;
+		};
+	};
+	"POST /api/v1/clipper/stories/preview": {
+		body: {
+			sourceProjectId: string;
+			revision: number;
+			title: string;
+			aspect: "9:16" | "16:9" | "4:5" | "1:1";
+			cutIds: Array<string>;
+		};
+		response: {
+			success: true;
+			data: ClipperPrepareStoryResult;
+		};
+	};
+	"POST /api/v1/clipper/stories": {
+		idempotencyKey: string;
+		body: {
+			sourceProjectId: string;
+			revision: number;
+			title: string;
+			aspect: "9:16" | "16:9" | "4:5" | "1:1";
+			cutIds: Array<string>;
+			jobVersion: number;
+			fingerprint: string;
+			confirm: "ASSEMBLE_STORY";
+		};
+		response: {
+			success: true;
+			data: ClipperGetOperationResult;
+		};
+	};
+	"GET /api/v1/clipper/projects/{projectId}/source-map": {
+		params: {
+			projectId: string;
+		};
+		query: {
+			revision: number;
+			offset?: number;
+		};
+		response: {
+			success: true;
+			data: ClipperReadSourceMapResult;
+		};
+	};
+	"GET /api/v1/clipper/rules": {
+		query?: {
+			cursor?: string;
+			channelCursor?: string;
+		};
+		response: {
+			success: true;
+			data: ClipperListRulesResult;
+		};
+	};
+	"POST /api/v1/clipper/rules": {
+		idempotencyKey: string;
+		body: {
+			rule: {
+				name: string;
+				channelIds: Array<string>;
+				thresholdSeconds: number;
+				comparison: "over" | "at_least";
+				perRunCredits: number;
+				monthlyCredits: number;
+				options?: {
+					mode?: "clips" | "transcript" | "both";
+					aspect?: "9:16" | "16:9" | "1:1" | "4:5";
+					count?: number;
+					layout?: "fit" | "fill" | "split" | "auto";
+					minSeconds?: number;
+					maxSeconds?: number;
+					language?: string;
+					captions?: "bold-pop" | "minimal" | "clean-pill" | "outline-accent" | "broadcast" | "documentary" | "byline" | "folio" | "sonnet" | "letterpress" | "column" | "nocturne" | "highlighter" | "inverted" | "dispatch" | "blueprint" | "sea-glass" | "carbon" | "lime-light" | "bubblegum" | "ice-break" | "race-day" | "cutout" | "sunburst" | "karaoke-box" | "afterglow" | "tide" | "ink-flow" | "spotlight" | "hot-mic" | "terminal" | "timecode" | "field-notes" | "analog" | "carbon-copy" | "playback" | "none";
+					captionMotion?: "none" | "pop" | "rise" | "reveal";
+					backdrop?: "blur" | "black";
+					profanity?: "off" | "mute" | "beep";
+					prompt?: string;
+				};
+			};
+			fingerprint: string;
+			confirm: "SAVE_PAUSED";
+		};
+		response: {
+			success: true;
+			data: ClipperSaveRuleResult;
+		};
+	};
+	"POST /api/v1/clipper/rules/preview": {
+		body: {
+			rule: {
+				name: string;
+				channelIds: Array<string>;
+				thresholdSeconds: number;
+				comparison: "over" | "at_least";
+				perRunCredits: number;
+				monthlyCredits: number;
+				options?: {
+					mode?: "clips" | "transcript" | "both";
+					aspect?: "9:16" | "16:9" | "1:1" | "4:5";
+					count?: number;
+					layout?: "fit" | "fill" | "split" | "auto";
+					minSeconds?: number;
+					maxSeconds?: number;
+					language?: string;
+					captions?: "bold-pop" | "minimal" | "clean-pill" | "outline-accent" | "broadcast" | "documentary" | "byline" | "folio" | "sonnet" | "letterpress" | "column" | "nocturne" | "highlighter" | "inverted" | "dispatch" | "blueprint" | "sea-glass" | "carbon" | "lime-light" | "bubblegum" | "ice-break" | "race-day" | "cutout" | "sunburst" | "karaoke-box" | "afterglow" | "tide" | "ink-flow" | "spotlight" | "hot-mic" | "terminal" | "timecode" | "field-notes" | "analog" | "carbon-copy" | "playback" | "none";
+					captionMotion?: "none" | "pop" | "rise" | "reveal";
+					backdrop?: "blur" | "black";
+					profanity?: "off" | "mute" | "beep";
+					prompt?: string;
+				};
+			};
+			samples?: Array<{
+				durationSeconds: (number | null);
+				isDerivative?: boolean;
+			}>;
+		};
+		response: {
+			success: true;
+			data: ClipperPreviewRuleResult;
+		};
+	};
+	"POST /api/v1/clipper/rules/{ruleId}/pause": {
+		idempotencyKey: string;
+		params: {
+			ruleId: string;
+		};
+		body: {
+			version: number;
+			confirm: "PAUSE";
+		};
+		response: {
+			success: true;
+			data: ClipperSaveRuleResult;
+		};
+	};
+	"GET /api/v1/clipper/webhooks": {
+		response: {
+			success: true;
+			data: ClipperListWebhooksResult;
+		};
+	};
+	"POST /api/v1/clipper/webhooks": {
+		idempotencyKey: string;
+		body: {
+			url: string;
+			events: Array<"clipper.project.ready" | "clipper.render.ready" | "clipper.job.failed" | "clipper.job.skipped" | "clipper.job.canceled">;
+			confirm: "SAVE_WEBHOOK";
+		};
+		response: {
+			success: true;
+			data: ClipperSubscribeWebhookResult;
+		};
+	};
+	"DELETE /api/v1/clipper/webhooks/{subscriptionId}": {
+		idempotencyKey: string;
+		params: {
+			subscriptionId: string;
+		};
+		body: {
+			confirm: "DELETE";
+		};
+		response: {
+			success: true;
+			data: ClipperSubscribeWebhookResult;
+		};
 	};
 }
 

@@ -1,11 +1,13 @@
 import type { PostDetail, UploadMedia } from "./generated/openapi";
 import { PosttuApiError, readPosttuSuccess, type PosttuReceipt } from "./errors";
-import { isPosttuRead } from "./retry";
+import { clipperPolicy, isPosttuRead } from "./retry";
 import {
 	createPosttuNamespaces,
 	type AutomationsNamespace,
 	type BlueskyNamespace,
 	type CalendarNamespace,
+	type ClipperNamespace,
+	type ClipperWriteOptions,
 	type FacebookNamespace,
 	type FanslyNamespace,
 	type FanvueNamespace,
@@ -80,7 +82,7 @@ type HasRequiredQuery<Op> = "query" extends keyof Op ? (undefined extends Op["qu
 type HasRequiredBody<Op> = "body" extends keyof Op ? (undefined extends Op["body"] ? false : true) : false;
 
 type RequiresRequestInput<Op> =
-	HasRequiredParams<Op> extends true
+	Op extends { idempotencyKey: string } ? true : HasRequiredParams<Op> extends true
 		? true
 		: HasRequiredQuery<Op> extends true
 			? true
@@ -101,7 +103,7 @@ export type PosttuRequestInput<Op> = ("params" extends keyof Op
 			? { body?: Op["body"] }
 			: { body: Op["body"] }
 		: { body?: never }) &
-	PosttuRequestOptions;
+	(Op extends { idempotencyKey: string } ? ClipperWriteOptions : PosttuRequestOptions);
 
 type RequestArgsTuple<Op> =
 	RequiresRequestInput<Op> extends true ? [input: PosttuRequestInput<Op>] : [input?: PosttuRequestInput<Op>];
@@ -122,6 +124,9 @@ function interpolatePath(template: string, params?: Record<string, string>): str
 		const value = params?.[key];
 		if (value === undefined || value === "") {
 			throw new Error(`Missing required path parameter "${key}" for endpoint "${template}".`);
+		}
+		if (template.startsWith("/api/v1/clipper/") && !/^[\w-]+$/.test(value)) {
+			throw new TypeError(`Invalid Clipper path parameter "${key}".`);
 		}
 		return encodeURIComponent(String(value));
 	});
@@ -210,11 +215,7 @@ function createAttemptSignal(
 /**
  * TypeScript client for the Posttu REST API.
  *
- * Supports the public REST operations across 29 domain namespaces
- * (OnlyFans, Fansly, Fanvue, X/Twitter, Instagram, LinkedIn, TikTok, YouTube,
- * Threads, Bluesky, Facebook, Pinterest, Reddit, Snapchat, Mastodon, Google Business,
- * RedGifs, Posts, Calendar, Media, Tags, Inbox, Social Listening, Workflows, Profile,
- * and 164 public Scrapers) with zero runtime dependencies.
+ * Includes Clipper, publishing, analytics, automations and public scrapers with zero runtime dependencies.
  */
 export class Posttu implements PosttuNamespaces {
 	private readonly apiKey: string;
@@ -233,6 +234,7 @@ export class Posttu implements PosttuNamespaces {
 	public readonly broadcasts: BroadcastsNamespace;
 	public readonly listening: ListeningNamespace;
 	public readonly automations: AutomationsNamespace;
+	public readonly clipper: ClipperNamespace;
 	public readonly webhooks: WebhooksNamespace;
 	public readonly workflows: WorkflowsNamespace;
 	public readonly profile: ProfileNamespace;
@@ -288,6 +290,7 @@ export class Posttu implements PosttuNamespaces {
 		this.broadcasts = namespaces.broadcasts;
 		this.listening = namespaces.listening;
 		this.automations = namespaces.automations;
+		this.clipper = namespaces.clipper;
 		this.webhooks = namespaces.webhooks;
 		this.workflows = namespaces.workflows;
 		this.profile = namespaces.profile;
@@ -440,6 +443,7 @@ export class Posttu implements PosttuNamespaces {
 	): Promise<PosttuOperation<M, P>["response"]> {
 		const input = args[0] as
 			| (PosttuRequestOptions & {
+					idempotencyKey?: string;
 					params?: Record<string, string>;
 					query?: unknown;
 					body?: unknown;
@@ -455,6 +459,7 @@ export class Posttu implements PosttuNamespaces {
 			options: input
 				? {
 						headers: input.headers,
+						idempotencyKey: input.idempotencyKey,
 						onReceipt: input.onReceipt,
 						signal: input.signal,
 						timeoutMs: input.timeoutMs,
@@ -483,12 +488,26 @@ export class Posttu implements PosttuNamespaces {
 			Authorization: `Bearer ${this.apiKey}`,
 		};
 
-		const hasBody = req.method !== "GET" && req.body !== undefined;
+		const policy = clipperPolicy(req.method, req.path);
+		if (policy && policy.effect !== "read") {
+			const key = req.options?.idempotencyKey;
+			if (typeof key !== "string" || !/^[a-zA-Z0-9._:-]{8,160}$/.test(key)) {
+				throw new TypeError("Set idempotencyKey to 8–160 letters, digits or . _ : - characters for a Clipper command.");
+			}
+			for (const name of Object.keys(headers)) {
+				if (name.toLowerCase() === "idempotency-key") delete headers[name];
+			}
+			headers["Idempotency-Key"] = key;
+		}
+
+		// The excerpt filters are optional, but even an unfiltered POST requires JSON.
+		const body = policy && req.method === "POST" && req.body === undefined ? {} : req.body;
+		const hasBody = req.method !== "GET" && body !== undefined;
 		if (hasBody && !Object.keys(headers).some((k) => k.toLowerCase() === "content-type")) {
 			headers["Content-Type"] = "application/json";
 		}
 
-		const serializedBody = hasBody ? JSON.stringify(req.body) : undefined;
+		const serializedBody = hasBody ? JSON.stringify(body) : undefined;
 
 		for (let attempt = 0; ; attempt++) {
 			const { signal, cleanup } = createAttemptSignal(timeoutMs, userSignal);
@@ -516,7 +535,7 @@ export class Posttu implements PosttuNamespaces {
 			try {
 				if (response.ok) {
 					return (await readPosttuSuccess(
-						response, req.method, resolvedPath, req.options?.onReceipt ?? this.onReceipt,
+						response, req.method, resolvedPath, req.options?.onReceipt ?? this.onReceipt, serializedBody,
 					)) as TResponse;
 				}
 				error = await PosttuApiError.fromResponse(response, req.method, resolvedPath);

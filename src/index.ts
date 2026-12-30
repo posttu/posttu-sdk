@@ -35,6 +35,8 @@ export type {
 	BroadcastsNamespace,
 	ListeningNamespace,
 	AutomationsNamespace,
+	ClipperNamespace,
+	ClipperWriteOptions,
 	WebhooksNamespace,
 	WorkflowsNamespace,
 	ProfileNamespace,

@@ -1,3 +1,4 @@
+import { clipperPolicies, type ClipperPolicy } from "./generated/namespaces";
 import type { PosttuPathForMethod } from "./generated/openapi";
 
 // Review the operation itself. A GET on the same path does not make a POST safe to replay.
@@ -40,9 +41,23 @@ const POST_READS = new Set<string>([
 	"/api/v1/youtube/posts/list",
 ] satisfies PosttuPathForMethod<"POST">[]);
 
+const clipperPaths = Object.entries(clipperPolicies)
+	.filter(([key]) => key.includes("{"))
+	.map(([key, policy]) => {
+		const route = key.split("/").map((part) => part.startsWith("{") ? "[\\w-]+" : part).join("/");
+		return { match: new RegExp(`^${route}$`), policy };
+	});
+
+/** Accept a typed request template or the concrete path from the CLI or a receipt. */
+export function clipperPolicy(method: string, path: string): ClipperPolicy | undefined {
+	if (!path.startsWith("/api/v1/clipper/")) return undefined;
+	const key = `${method} ${path}`;
+	return clipperPolicies[key] ?? clipperPaths.find(({ match }) => match.test(key))?.policy;
+}
+
 /** Whether a v1 operation qualifies for automatic read retries in the SDK and CLI. */
 export function isPosttuRead(method: string, path: string): boolean {
-	return method === "GET" || (method === "POST" && POST_READS.has(path));
+	return method === "GET" || (method === "POST" && (POST_READS.has(path) || clipperPolicy(method, path)?.effect === "read"));
 }
 
 /** Every v1 platform namespace has a reviewed account read. */
