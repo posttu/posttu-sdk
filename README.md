@@ -150,6 +150,20 @@ console.log(data.platforms, data.categories, data.triggers);
 console.table(data.templates.map(({ id, name }) => ({ id, name })));
 ```
 
+### OnlyFans list members
+
+Use `onlyfans:read` and supply one selector. Both calls return a profile map in `data`. Only list requests include a top-level `nextOffset`. Continue until it is null, even if the page contains fewer users than requested.
+
+```ts
+const channelId = "ch_of123";
+const page = await posttu.onlyfans.listsMembers({
+  channelId, listId: "12345", limit: 20, offset: 0,
+});
+const profiles = await posttu.onlyfans.listsMembers({
+  channelId, ids: ["1001", "1002"],
+});
+```
+
 ### OnlyFans Paywalled Mass DM Broadcast
 
 Use `broadcasts.create` with `inbox:write` and explicit audiences. Inspect `data.results` per channel. Read `broadcasts.list` and `broadcasts.progress` with `inbox:read`. Use `cancel` for pending delivery. X, Mastodon and Bluesky also support `edit`, `resume` and `retryFailed`. See the [migration guide](https://docs.posttu.com/guides/creating-a-mass-broadcast).

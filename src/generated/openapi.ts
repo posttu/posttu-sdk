@@ -8557,31 +8557,32 @@ export type OnlyfansListUsersResponse = {
 	error?: string;
 	data: Record<string, {
 		view: string;
-		avatar: string;
+		avatar: string | null;
 		avatarThumbs: {
 			c50: string;
 			c144: string;
-		};
+		} | null;
 		id: number;
 		name: string;
 		username: string;
-		canLookStory: boolean;
-		hasNotViewedStory: boolean;
-		hasStories: boolean;
-		hasStream: boolean;
+		canLookStory?: boolean;
+		hasNotViewedStory?: boolean;
+		hasStories?: boolean;
+		hasStream?: boolean;
 		isVerified: boolean;
-		canCommentStory: boolean;
-		canEarn: boolean;
-		canPayInternal: boolean;
-		isPerformer: boolean;
-		isRealPerformer: boolean;
-		canTrialSend: boolean;
-		isBlocked: boolean;
-		isRestricted: boolean;
-		displayName: string;
-		subscribedOn: boolean;
-		subscribedOnExpiredNow: boolean;
+		canCommentStory?: boolean;
+		canEarn?: boolean;
+		canPayInternal?: boolean;
+		isPerformer?: boolean;
+		isRealPerformer?: boolean;
+		canTrialSend?: boolean;
+		isBlocked?: boolean;
+		isRestricted?: boolean;
+		displayName?: string;
+		subscribedOn?: boolean | null;
+		subscribedOnExpiredNow?: boolean;
 	}> | null;
+	nextOffset?: number | null;
 };
 
 export type OnlyfansListsResponse = {
@@ -19249,8 +19250,14 @@ export interface PosttuPaths {
 	};
 	"POST /api/v1/onlyfans/lists/members": {
 		body: ({
+			channelId: string;
+			listId: string;
+			limit?: number;
+			offset?: number;
+		} | {
+			channelId: string;
 			ids: Array<string>;
-		} & OnlyfansBaseInput);
+		});
 		response: OnlyfansListUsersResponse;
 	};
 	"POST /api/v1/onlyfans/lists/members/add": {

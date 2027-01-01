@@ -132,3 +132,19 @@ it("keeps Fanvue paging in the query and report criteria in JSON", async () => {
 	expect(String(postUrl)).toBe("https://posttu.com/api/v1/fanvue/earnings");
 	expect(JSON.parse(String(post?.body))).toEqual({ channelId: "ch", source: ["tip"], transactionOrderIds: ["ord1"] });
 });
+
+it("supports paging a custom OnlyFans list and looking up known IDs on the same read", async (): Promise<void> => {
+	const fetchMock = vi.fn<typeof fetch>(async (): Promise<Response> => Response.json({ success: true, data: {}, nextOffset: null }));
+	const client = new Posttu({ apiKey: "test", fetch: fetchMock });
+	const page = { channelId: "ch", listId: "12345", offset: 5, limit: 10 };
+	const known = { channelId: "ch", ids: ["1001", "1002"] };
+	const result = await client.onlyfans.listsMembers(page);
+	expectTypeOf(result.nextOffset).toEqualTypeOf<number | null | undefined>();
+	expect(result.nextOffset).toBeNull();
+	await client.onlyfans.listsMembers(known);
+	const path = "/api/v1/onlyfans/lists/members";
+	expect(isPosttuRead("POST", path)).toBe(true);
+	expect(fetchMock.mock.calls.map(([url, init]) => [url, init?.method, init?.body])).toEqual(
+		[page, known].map((body) => ["https://posttu.com" + path, "POST", JSON.stringify(body)]),
+	);
+});

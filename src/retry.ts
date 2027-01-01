@@ -25,6 +25,7 @@ const POST_READS = new Set<string>([
 	"/api/v1/mastodon/posts/list",
 	"/api/v1/onlyfans/account/me",
 	"/api/v1/onlyfans/posts/list",
+	"/api/v1/onlyfans/lists/members",
 	"/api/v1/pinterest/account/me",
 	"/api/v1/pinterest/posts/list",
 	"/api/v1/reddit/account/me",

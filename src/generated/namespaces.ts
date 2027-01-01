@@ -693,7 +693,7 @@ export interface OnlyfansNamespace {
 	listsGet: (query: PosttuPaths["GET /api/v1/onlyfans/lists"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/onlyfans/lists"]["response"]>;
 	/** List OnlyFans lists (`POST /api/v1/onlyfans/lists`) */
 	lists: (body: PosttuPaths["POST /api/v1/onlyfans/lists"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/lists"]["response"]>;
-	/** List users in OnlyFans lists (`POST /api/v1/onlyfans/lists/members`) */
+	/** List OnlyFans members or look up users (`POST /api/v1/onlyfans/lists/members`) */
 	listsMembers: (body: PosttuPaths["POST /api/v1/onlyfans/lists/members"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/lists/members"]["response"]>;
 	/** Add a fan to an OnlyFans list (`POST /api/v1/onlyfans/lists/members/add`) */
 	listsMembersAdd: (body: PosttuPaths["POST /api/v1/onlyfans/lists/members/add"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/onlyfans/lists/members/add"]["response"]>;
