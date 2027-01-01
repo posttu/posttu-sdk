@@ -720,8 +720,6 @@ export interface OnlyfansNamespace {
 }
 
 export interface FanslyNamespace {
-	/** Generate Fansly permissions payload (`POST /api/v1/fansly/account/permissions`) */
-	accountPermissions: (body?: PosttuPaths["POST /api/v1/fansly/account/permissions"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/fansly/account/permissions"]["response"]>;
 	/** Get the authenticated Fansly creator profile (`GET /api/v1/fansly/account/me`) */
 	accountMeGet: (query: PosttuPaths["GET /api/v1/fansly/account/me"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/fansly/account/me"]["response"]>;
 	/** Get the authenticated Fansly creator profile (`POST /api/v1/fansly/account/me`) */
@@ -2721,7 +2719,6 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			subscriptions: (body, options) => exec({ method: "POST", path: "/api/v1/onlyfans/subscriptions", body, options }),
 		},
 		fansly: {
-			accountPermissions: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/account/permissions", body: body ?? {}, options }),
 			accountMeGet: (query, options) => exec({ method: "GET", path: "/api/v1/fansly/account/me", query, options }),
 			accountMe: (body, options) => exec({ method: "POST", path: "/api/v1/fansly/account/me", body, options }),
 			tipGoalsGet: (query, options) => exec({ method: "GET", path: "/api/v1/fansly/tip-goals", query, options }),

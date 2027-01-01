@@ -1337,7 +1337,23 @@ export type CreateBroadcast = {
 					sourceChannelId: string;
 				})>;
 				order: number;
-				permissions?: Array<{
+				permissions?: (Array<{
+					price?: number;
+					following?: boolean;
+					subscribed?: boolean;
+					subscription?: {
+						id: string;
+						name?: string;
+						before?: number;
+						after?: number;
+					};
+					list?: {
+						id: string;
+						label?: string;
+					};
+					validAfter?: number | null;
+					validBefore?: number | null;
+				}> | Array<{
 					id?: string;
 					flags: number;
 					verificationFlags?: number | null;
@@ -1346,7 +1362,10 @@ export type CreateBroadcast = {
 					validBefore?: number | null;
 					price?: number;
 					type?: number;
-				}>;
+					accountId?: string;
+					accountMediaId?: string;
+					verificationMetadata?: string | null;
+				}>);
 			}>;
 		};
 	} | {
@@ -1368,7 +1387,12 @@ export type CreateBroadcast = {
 	fansly?: {
 		lockedText: Array<{
 			text: string;
-			permissions: Array<{
+			permissions: (Array<{
+				price?: number;
+				following?: boolean;
+				subscribed?: boolean;
+				tipped?: number;
+			}> | Array<{
 				id?: string;
 				flags: number;
 				verificationFlags?: number | null;
@@ -1377,7 +1401,10 @@ export type CreateBroadcast = {
 				validBefore?: number | null;
 				price?: number;
 				type?: number;
-			}>;
+				accountId?: string;
+				accountMediaId?: string;
+				verificationMetadata?: string | null;
+			}>);
 		}>;
 	};
 	batchSize?: number;
@@ -1401,8 +1428,14 @@ export type CreateComment = {
 	message?: string;
 	fansly?: {
 		lockedText?: Array<{
+			id?: string;
 			text: string;
-			permissions?: (Array<{
+			permissions: (Array<{
+				price?: number;
+				following?: boolean;
+				subscribed?: boolean;
+				tipped?: number;
+			}> | Array<{
 				id?: string;
 				flags: number;
 				verificationFlags?: number | null;
@@ -1411,19 +1444,13 @@ export type CreateComment = {
 				validBefore?: number | null;
 				price?: number;
 				type?: number;
-			}> | Array<({
-				price?: number;
-				tipped?: number;
-				following?: boolean;
-				subscribed?: boolean;
-			} | Record<string, {
-				price?: number;
-				tipped?: number;
-				following?: boolean;
-				subscribed?: boolean;
-			}>)>);
+				accountId?: string;
+				accountMediaId?: string;
+				verificationMetadata?: string | null;
+			}>);
 		}>;
 		media?: Array<{
+			bundleId?: string;
 			items: Array<{
 				id: string;
 				source: "POSTTU" | "FANSLY" | "ONLYFANS" | "FANVUE";
@@ -1435,6 +1462,22 @@ export type CreateComment = {
 			}>;
 			order?: number;
 			permissions?: (Array<{
+				price?: number;
+				following?: boolean;
+				subscribed?: boolean;
+				subscription?: {
+					id: string;
+					name?: string;
+					before?: number;
+					after?: number;
+				};
+				list?: {
+					id: string;
+					label?: string;
+				};
+				validAfter?: number | null;
+				validBefore?: number | null;
+			}> | Array<{
 				id?: string;
 				flags: number;
 				verificationFlags?: number | null;
@@ -1443,39 +1486,10 @@ export type CreateComment = {
 				validBefore?: number | null;
 				price?: number;
 				type?: number;
-			}> | Array<({
-				price?: number;
-				validAfter?: number | null;
-				validBefore?: number | null;
-				list?: {
-					id: string;
-					label: string;
-				};
-				subscription?: {
-					id?: string;
-					name?: string;
-					before?: number;
-					after?: number;
-				};
-				following?: boolean;
-				subscribed?: boolean;
-			} | Record<string, {
-				price?: number;
-				validAfter?: number | null;
-				validBefore?: number | null;
-				list?: {
-					id: string;
-					label: string;
-				};
-				subscription?: {
-					id?: string;
-					name?: string;
-					before?: number;
-					after?: number;
-				};
-				following?: boolean;
-				subscribed?: boolean;
-			}>)>);
+				accountId?: string;
+				accountMediaId?: string;
+				verificationMetadata?: string | null;
+			}>);
 		}>;
 	};
 	onlyfans?: {
@@ -1501,8 +1515,14 @@ export type CreateKeywordInput = {
 export type CreateMessage = {
 	fansly?: {
 		lockedText?: Array<{
+			id?: string;
 			text: string;
-			permissions?: (Array<{
+			permissions: (Array<{
+				price?: number;
+				following?: boolean;
+				subscribed?: boolean;
+				tipped?: number;
+			}> | Array<{
 				id?: string;
 				flags: number;
 				verificationFlags?: number | null;
@@ -1511,19 +1531,13 @@ export type CreateMessage = {
 				validBefore?: number | null;
 				price?: number;
 				type?: number;
-			}> | Array<({
-				price?: number;
-				tipped?: number;
-				following?: boolean;
-				subscribed?: boolean;
-			} | Record<string, {
-				price?: number;
-				tipped?: number;
-				following?: boolean;
-				subscribed?: boolean;
-			}>)>);
+				accountId?: string;
+				accountMediaId?: string;
+				verificationMetadata?: string | null;
+			}>);
 		}>;
 		media?: Array<{
+			bundleId?: string;
 			items: Array<{
 				id: string;
 				source: "POSTTU" | "FANSLY" | "ONLYFANS" | "FANVUE";
@@ -1535,6 +1549,22 @@ export type CreateMessage = {
 			}>;
 			order?: number;
 			permissions?: (Array<{
+				price?: number;
+				following?: boolean;
+				subscribed?: boolean;
+				subscription?: {
+					id: string;
+					name?: string;
+					before?: number;
+					after?: number;
+				};
+				list?: {
+					id: string;
+					label?: string;
+				};
+				validAfter?: number | null;
+				validBefore?: number | null;
+			}> | Array<{
 				id?: string;
 				flags: number;
 				verificationFlags?: number | null;
@@ -1543,39 +1573,10 @@ export type CreateMessage = {
 				validBefore?: number | null;
 				price?: number;
 				type?: number;
-			}> | Array<({
-				price?: number;
-				validAfter?: number | null;
-				validBefore?: number | null;
-				list?: {
-					id: string;
-					label: string;
-				};
-				subscription?: {
-					id?: string;
-					name?: string;
-					before?: number;
-					after?: number;
-				};
-				following?: boolean;
-				subscribed?: boolean;
-			} | Record<string, {
-				price?: number;
-				validAfter?: number | null;
-				validBefore?: number | null;
-				list?: {
-					id: string;
-					label: string;
-				};
-				subscription?: {
-					id?: string;
-					name?: string;
-					before?: number;
-					after?: number;
-				};
-				following?: boolean;
-				subscribed?: boolean;
-			}>)>);
+				accountId?: string;
+				accountMediaId?: string;
+				verificationMetadata?: string | null;
+			}>);
 		}>;
 	};
 	onlyfans?: {
@@ -2493,6 +2494,88 @@ export type FanslyChatMessagesResponse = {
 	data: FanslyGetMessage;
 };
 
+export type FanslyCommentData = {
+	media?: Array<{
+		item: {
+			id: string;
+			source?: "ONLYFANS" | "FANSLY" | "FANVUE" | "POSTTU";
+			previewId?: string | null;
+			coverId?: string | null;
+			sourceChannelId?: string;
+			isPreview?: boolean | null;
+			isCover?: boolean | null;
+		};
+		order?: number;
+	}>;
+	message?: string;
+	fansly?: {
+		lockedText?: Array<{
+			id?: string;
+			text: string;
+			permissions: (Array<{
+				price?: number;
+				following?: boolean;
+				subscribed?: boolean;
+				tipped?: number;
+			}> | Array<{
+				id?: string;
+				flags: number;
+				verificationFlags?: number | null;
+				metadata?: string | null;
+				validAfter?: number | null;
+				validBefore?: number | null;
+				price?: number;
+				type?: number;
+				accountId?: string;
+				accountMediaId?: string;
+				verificationMetadata?: string | null;
+			}>);
+		}>;
+		media?: Array<{
+			bundleId?: string;
+			items: Array<{
+				id: string;
+				source: "POSTTU" | "FANSLY" | "ONLYFANS" | "FANVUE";
+				previewId?: string | null;
+				coverId?: string | null;
+				sourceChannelId?: string | null;
+				isPreview?: boolean | null;
+				isCover?: boolean | null;
+			}>;
+			order?: number;
+			permissions?: (Array<{
+				price?: number;
+				following?: boolean;
+				subscribed?: boolean;
+				subscription?: {
+					id: string;
+					name?: string;
+					before?: number;
+					after?: number;
+				};
+				list?: {
+					id: string;
+					label?: string;
+				};
+				validAfter?: number | null;
+				validBefore?: number | null;
+			}> | Array<{
+				id?: string;
+				flags: number;
+				verificationFlags?: number | null;
+				metadata?: string | null;
+				validAfter?: number | null;
+				validBefore?: number | null;
+				price?: number;
+				type?: number;
+				accountId?: string;
+				accountMediaId?: string;
+				verificationMetadata?: string | null;
+			}>);
+		}>;
+	};
+};
+
 export type FanslyConversationsApiInput = {
 	channelId: string;
 	limit?: number;
@@ -2514,7 +2597,7 @@ export type FanslyCreateCommentApiInput = {
 	channelId: string;
 	externalCommentId?: string;
 	externalPostId?: string;
-	messageData: (CreateComment & unknown);
+	messageData: FanslyCommentData;
 	whitelist?: Array<{
 		accountId: string;
 		permissionFlags: number;
@@ -2583,7 +2666,13 @@ export type FanslyCreateReplyApiInput = {
 	inReplyTo: string;
 	quotedPostId?: string | null;
 	pinned?: number;
-	postReplyPermissionFlags?: Array<{
+	replyPermissions?: (Array<{
+		following?: boolean;
+		subscribed?: boolean;
+		tipped?: number;
+		followedByMe?: boolean;
+		mediaPurchases?: number;
+	}> | Array<{
 		id?: string;
 		flags: number;
 		verificationFlags?: number | null;
@@ -2592,8 +2681,30 @@ export type FanslyCreateReplyApiInput = {
 		validBefore?: number | null;
 		price?: number;
 		type?: number;
-	}>;
-	price?: number;
+		accountId?: string;
+		accountMediaId?: string;
+		verificationMetadata?: string | null;
+	}>);
+	postReplyPermissionFlags?: (Array<{
+		following?: boolean;
+		subscribed?: boolean;
+		tipped?: number;
+		followedByMe?: boolean;
+		mediaPurchases?: number;
+	}> | Array<{
+		id?: string;
+		flags: number;
+		verificationFlags?: number | null;
+		metadata?: string | null;
+		validAfter?: number | null;
+		validBefore?: number | null;
+		price?: number;
+		type?: number;
+		accountId?: string;
+		accountMediaId?: string;
+		verificationMetadata?: string | null;
+	}>);
+	price?: 0;
 };
 
 export type FanslyCreateReplyResponse = {
@@ -2820,7 +2931,13 @@ export type FanslyEditPostApiInput = {
 	inReplyTo?: string | null;
 	quotedPostId?: string | null;
 	pinned?: number;
-	postReplyPermissionFlags?: Array<{
+	replyPermissions?: (Array<{
+		following?: boolean;
+		subscribed?: boolean;
+		tipped?: number;
+		followedByMe?: boolean;
+		mediaPurchases?: number;
+	}> | Array<{
 		id?: string;
 		flags: number;
 		verificationFlags?: number | null;
@@ -2829,8 +2946,30 @@ export type FanslyEditPostApiInput = {
 		validBefore?: number | null;
 		price?: number;
 		type?: number;
-	}>;
-	price?: number;
+		accountId?: string;
+		accountMediaId?: string;
+		verificationMetadata?: string | null;
+	}>);
+	postReplyPermissionFlags?: (Array<{
+		following?: boolean;
+		subscribed?: boolean;
+		tipped?: number;
+		followedByMe?: boolean;
+		mediaPurchases?: number;
+	}> | Array<{
+		id?: string;
+		flags: number;
+		verificationFlags?: number | null;
+		metadata?: string | null;
+		validAfter?: number | null;
+		validBefore?: number | null;
+		price?: number;
+		type?: number;
+		accountId?: string;
+		accountMediaId?: string;
+		verificationMetadata?: string | null;
+	}>);
+	price?: 0;
 };
 
 export type FanslyEditPostResponse = {
@@ -3521,6 +3660,91 @@ export type FanslyMessageBroadcastStats = {
 	};
 } | null;
 
+export type FanslyMessageData = {
+	message?: string;
+	media?: Array<{
+		item: {
+			id: string;
+			source?: "ONLYFANS" | "FANSLY" | "FANVUE" | "POSTTU";
+			previewId?: string | null;
+			coverId?: string | null;
+			sourceChannelId?: string;
+			isPreview?: boolean | null;
+			isCover?: boolean | null;
+		};
+		order?: number;
+	}>;
+	scheduledFor?: (string | string);
+	replyTo?: string;
+	fansly?: {
+		lockedText?: Array<{
+			id?: string;
+			text: string;
+			permissions: (Array<{
+				price?: number;
+				following?: boolean;
+				subscribed?: boolean;
+				tipped?: number;
+			}> | Array<{
+				id?: string;
+				flags: number;
+				verificationFlags?: number | null;
+				metadata?: string | null;
+				validAfter?: number | null;
+				validBefore?: number | null;
+				price?: number;
+				type?: number;
+				accountId?: string;
+				accountMediaId?: string;
+				verificationMetadata?: string | null;
+			}>);
+		}>;
+		media?: Array<{
+			bundleId?: string;
+			items: Array<{
+				id: string;
+				source: "POSTTU" | "FANSLY" | "ONLYFANS" | "FANVUE";
+				previewId?: string | null;
+				coverId?: string | null;
+				sourceChannelId?: string | null;
+				isPreview?: boolean | null;
+				isCover?: boolean | null;
+			}>;
+			order?: number;
+			permissions?: (Array<{
+				price?: number;
+				following?: boolean;
+				subscribed?: boolean;
+				subscription?: {
+					id: string;
+					name?: string;
+					before?: number;
+					after?: number;
+				};
+				list?: {
+					id: string;
+					label?: string;
+				};
+				validAfter?: number | null;
+				validBefore?: number | null;
+			}> | Array<{
+				id?: string;
+				flags: number;
+				verificationFlags?: number | null;
+				metadata?: string | null;
+				validAfter?: number | null;
+				validBefore?: number | null;
+				price?: number;
+				type?: number;
+				accountId?: string;
+				accountMediaId?: string;
+				verificationMetadata?: string | null;
+			}>);
+		}>;
+	};
+	price?: 0;
+};
+
 export type FanslyMessageDeleteApiInput = {
 	channelId: string;
 	messageId: string;
@@ -3576,32 +3800,6 @@ export type FanslyNote = {
 	title?: string;
 	[key: string]: unknown;
 } | null;
-
-export type FanslyPermissionsInput = {
-	isFree?: boolean;
-	price?: number;
-	requireSubscription?: boolean;
-	subscriptionTierId?: string;
-	requireTipped?: boolean;
-	tipAmount?: number;
-	requireFollowing?: boolean;
-	requireFollowedByMe?: boolean;
-	requireMediaPurchases?: boolean;
-	mediaPurchasesAmount?: number;
-	validBefore?: (string | number);
-};
-
-export type FanslyPermissionsResponse = {
-	success: boolean;
-	error?: string;
-	data: Array<{
-		metadata: string | null;
-		price: number;
-		flags: number;
-		before?: number;
-		after?: number;
-	}> | null;
-};
 
 export type FanslyPost = {
 	id: string;
@@ -3685,7 +3883,13 @@ export type FanslySchedulePostApiInput = {
 	inReplyTo?: string | null;
 	quotedPostId?: string | null;
 	pinned?: number;
-	postReplyPermissionFlags?: Array<{
+	replyPermissions?: (Array<{
+		following?: boolean;
+		subscribed?: boolean;
+		tipped?: number;
+		followedByMe?: boolean;
+		mediaPurchases?: number;
+	}> | Array<{
 		id?: string;
 		flags: number;
 		verificationFlags?: number | null;
@@ -3694,8 +3898,30 @@ export type FanslySchedulePostApiInput = {
 		validBefore?: number | null;
 		price?: number;
 		type?: number;
-	}>;
-	price?: number;
+		accountId?: string;
+		accountMediaId?: string;
+		verificationMetadata?: string | null;
+	}>);
+	postReplyPermissionFlags?: (Array<{
+		following?: boolean;
+		subscribed?: boolean;
+		tipped?: number;
+		followedByMe?: boolean;
+		mediaPurchases?: number;
+	}> | Array<{
+		id?: string;
+		flags: number;
+		verificationFlags?: number | null;
+		metadata?: string | null;
+		validAfter?: number | null;
+		validBefore?: number | null;
+		price?: number;
+		type?: number;
+		accountId?: string;
+		accountMediaId?: string;
+		verificationMetadata?: string | null;
+	}>);
+	price?: 0;
 };
 
 export type FanslySchedulePostResponse = {
@@ -3742,7 +3968,8 @@ export type FanslySearchUsersResponse = {
 export type FanslySendMessageApiInput = {
 	channelId: string;
 	chatId: string;
-	messageData: CreateMessage;
+	platform?: "FANSLY";
+	messageData: FanslyMessageData;
 	whitelist?: Array<{
 		accountId: string;
 		permissionFlags: number;
@@ -4029,20 +4256,36 @@ export type FanslyUpdateMediaPermissionsApiInput = {
 	channelId: string;
 	id: string;
 	offerKind?: "media" | "bundle";
-	permissions: Array<{
-		id?: string;
-		accountId?: string;
-		accountMediaId?: string;
-		flags: number;
+	permissions: (Array<{
 		price?: number;
-		metadata?: string | null;
-		type?: number;
-		verificationFlags?: number | null;
+		following?: boolean;
+		subscribed?: boolean;
+		subscription?: {
+			id: string;
+			name?: string;
+			before?: number;
+			after?: number;
+		};
+		list?: {
+			id: string;
+			label?: string;
+		};
 		validAfter?: number | null;
 		validBefore?: number | null;
-		[key: string]: unknown;
-	}>;
-	price?: number;
+	}> | Array<{
+		id?: string;
+		flags: number;
+		verificationFlags?: number | null;
+		metadata?: string | null;
+		validAfter?: number | null;
+		validBefore?: number | null;
+		price?: number;
+		type?: number;
+		accountId?: string;
+		accountMediaId?: string;
+		verificationMetadata?: string | null;
+	}>);
+	price?: 0;
 	whitelist?: Array<{
 		accountId: string;
 		permissionFlags: number;
@@ -8869,14 +9112,13 @@ export type OtherPlatformSettings = {
 		contentDisclosure?: Array<string>;
 	};
 	FANSLY?: {
-		subscriptionTier?: string;
 		postToWalls?: Array<string>;
 		pinToWalls?: Array<string>;
-		permissionPresetId?: string;
 		postToFyp?: boolean;
 		fypOnly?: boolean;
 		tipgoal?: string | null;
 		media?: Array<{
+			bundleId?: string;
 			items: Array<{
 				id: string;
 				source: "POSTTU" | "FANSLY" | "ONLYFANS" | "FANVUE";
@@ -8888,6 +9130,22 @@ export type OtherPlatformSettings = {
 			}>;
 			order?: number;
 			permissions?: (Array<{
+				price?: number;
+				following?: boolean;
+				subscribed?: boolean;
+				subscription?: {
+					id: string;
+					name?: string;
+					before?: number;
+					after?: number;
+				};
+				list?: {
+					id: string;
+					label?: string;
+				};
+				validAfter?: number | null;
+				validBefore?: number | null;
+			}> | Array<{
 				id?: string;
 				flags: number;
 				verificationFlags?: number | null;
@@ -8896,43 +9154,20 @@ export type OtherPlatformSettings = {
 				validBefore?: number | null;
 				price?: number;
 				type?: number;
-			}> | Array<({
-				price?: number;
-				validAfter?: number | null;
-				validBefore?: number | null;
-				list?: {
-					id: string;
-					label: string;
-				};
-				subscription?: {
-					id?: string;
-					name?: string;
-					before?: number;
-					after?: number;
-				};
-				following?: boolean;
-				subscribed?: boolean;
-			} | Record<string, {
-				price?: number;
-				validAfter?: number | null;
-				validBefore?: number | null;
-				list?: {
-					id: string;
-					label: string;
-				};
-				subscription?: {
-					id?: string;
-					name?: string;
-					before?: number;
-					after?: number;
-				};
-				following?: boolean;
-				subscribed?: boolean;
-			}>)>);
+				accountId?: string;
+				accountMediaId?: string;
+				verificationMetadata?: string | null;
+			}>);
 		}>;
 		lockedText?: Array<{
+			id?: string;
 			text: string;
-			permissions?: (Array<{
+			permissions: (Array<{
+				price?: number;
+				following?: boolean;
+				subscribed?: boolean;
+				tipped?: number;
+			}> | Array<{
 				id?: string;
 				flags: number;
 				verificationFlags?: number | null;
@@ -8941,19 +9176,19 @@ export type OtherPlatformSettings = {
 				validBefore?: number | null;
 				price?: number;
 				type?: number;
-			}> | Array<({
-				price?: number;
-				tipped?: number;
-				following?: boolean;
-				subscribed?: boolean;
-			} | Record<string, {
-				price?: number;
-				tipped?: number;
-				following?: boolean;
-				subscribed?: boolean;
-			}>)>);
+				accountId?: string;
+				accountMediaId?: string;
+				verificationMetadata?: string | null;
+			}>);
 		}>;
 		pollPermissions?: (Array<{
+			following?: boolean;
+			subscribed?: boolean;
+			subscription?: {
+				id: string;
+				name?: string;
+			};
+		}> | Array<{
 			id?: string;
 			flags: number;
 			verificationFlags?: number | null;
@@ -8962,14 +9197,17 @@ export type OtherPlatformSettings = {
 			validBefore?: number | null;
 			price?: number;
 			type?: number;
-		}> | Array<({
-			following?: boolean;
-			subscribed?: boolean;
-		} | Record<string, {
-			following?: boolean;
-			subscribed?: boolean;
-		}>)>);
+			accountId?: string;
+			accountMediaId?: string;
+			verificationMetadata?: string | null;
+		}>);
 		replyPermissions?: (Array<{
+			following?: boolean;
+			subscribed?: boolean;
+			tipped?: number;
+			followedByMe?: boolean;
+			mediaPurchases?: number;
+		}> | Array<{
 			id?: string;
 			flags: number;
 			verificationFlags?: number | null;
@@ -8978,20 +9216,11 @@ export type OtherPlatformSettings = {
 			validBefore?: number | null;
 			price?: number;
 			type?: number;
-		}> | Array<({
-			mediaPurchases?: number;
-			followedByMe?: boolean;
-			tipped?: number;
-			following?: boolean;
-			subscribed?: boolean;
-		} | Record<string, {
-			mediaPurchases?: number;
-			followedByMe?: boolean;
-			tipped?: number;
-			following?: boolean;
-			subscribed?: boolean;
-		}>)>);
-		price?: number;
+			accountId?: string;
+			accountMediaId?: string;
+			verificationMetadata?: string | null;
+		}>);
+		price?: 0;
 		expiration?: number;
 	};
 	ONLYFANS?: {
@@ -14941,10 +15170,6 @@ export interface PosttuPaths {
 			platform?: "TWITTER" | "INSTAGRAM" | "REDDIT" | "ONLYFANS" | "FANSLY" | "FANVUE" | "TIKTOK" | "REDGIFS" | "THREADS" | "SNAPCHAT" | "BLUESKY" | "YOUTUBE" | "LINKEDIN" | "FACEBOOK" | "PINTEREST" | "MESSENGER" | "SLACK" | "TELEGRAM" | "DISCORD" | "GOOGLE_BUSINESS" | "MASTODON" | "HACKERNEWS" | "SUBSTACK";
 		};
 		response: ListeningAnalyticsResponse;
-	};
-	"POST /api/v1/fansly/account/permissions": {
-		body?: FanslyPermissionsInput;
-		response: FanslyPermissionsResponse;
 	};
 	"GET /api/v1/scrape/tiktok/profile": {
 		query?: {

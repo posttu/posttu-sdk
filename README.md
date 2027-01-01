@@ -191,8 +191,7 @@ await posttu.fansly.conversationsMessageSend({
   channelId: "ch_fansly_123",
   chatId: "chat_987654",
   messageData: {
-    message: "Thanks for subscribing! Here is your welcome gift.",
-    price: 10,
+    fansly: { lockedText: [{ text: "Welcome gift", permissions: [{ price: 10 }] }] },
   },
 });
 

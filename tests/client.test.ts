@@ -206,8 +206,7 @@ describe("Posttu client", () => {
 			channelId: "ch_fansly_1",
 			chatId: "chat_999",
 			messageData: {
-				message: "Thanks for subscribing!",
-				price: 10,
+				fansly: { lockedText: [{ text: "Welcome gift", permissions: [{ price: 10 }] }] },
 			},
 		});
 
@@ -261,8 +260,7 @@ describe("Posttu client", () => {
 			channelId: "ch_fansly_1",
 			chatId: "chat_999",
 			messageData: {
-				message: "Thanks for subscribing!",
-				price: 10,
+				fansly: { lockedText: [{ text: "Welcome gift", permissions: [{ price: 10 }] }] },
 			},
 		});
 
