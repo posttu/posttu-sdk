@@ -6,6 +6,7 @@ const POST_READS = new Set<string>([
 	"/api/v1/posts",
 	"/api/v1/calendar",
 	"/api/v1/inbox/message-history",
+	"/api/v1/inbox/search",
 	"/api/v1/profile/overview",
 	"/api/v1/bluesky/account/me",
 	"/api/v1/bluesky/posts/list",

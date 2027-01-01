@@ -381,6 +381,8 @@ export interface TagsNamespace {
 }
 
 export interface InboxNamespace {
+	/** Search inbox items (`POST /api/v1/inbox/search`) */
+	search: (body: PosttuPaths["POST /api/v1/inbox/search"]["body"], options?: PosttuRequestOptions) => Promise<PosttuPaths["POST /api/v1/inbox/search"]["response"]>;
 	/** List inbox items (`GET /api/v1/inbox`) */
 	list: (query?: PosttuPaths["GET /api/v1/inbox"]["query"], options?: PosttuRequestOptions) => Promise<PosttuPaths["GET /api/v1/inbox"]["response"]>;
 	/** Mark as read (`PATCH /api/v1/inbox/mark-read`) */
@@ -2545,6 +2547,7 @@ export function createPosttuNamespaces(exec: RawRequestExecutor): PosttuNamespac
 			updateItem: (body, options) => exec({ method: "PATCH", path: "/api/v1/tags/item", body, options }),
 		},
 		inbox: {
+			search: (body, options) => exec({ method: "POST", path: "/api/v1/inbox/search", body, options }),
 			list: (query, options) => exec({ method: "GET", path: "/api/v1/inbox", query, options }),
 			markRead: (body, options) => exec({ method: "PATCH", path: "/api/v1/inbox/mark-read", body, options }),
 			updatePin: (body, options) => exec({ method: "PATCH", path: "/api/v1/inbox/update-pin", body, options }),

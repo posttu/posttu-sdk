@@ -228,6 +228,19 @@ const created = await posttu.posts.create({
 console.log("Scheduled post IDs:", created.data);
 ```
 
+### Search the inbox
+
+Use `inbox:read` to [search stored items](https://docs.posttu.com/guides/searching-inbox) without marking them read. Keep the same query and use the returned offset until it is null.
+
+```ts
+const { data } = await posttu.inbox.search({
+  query: "is:unread since:7d refund",
+  type: ["COMMENT", "MESSAGE"],
+  limit: 20,
+});
+console.log(data.items, data.applied.warnings, data.nextOffset);
+```
+
 ### Social Listening
 
 ```ts

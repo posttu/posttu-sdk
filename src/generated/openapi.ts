@@ -14592,6 +14592,77 @@ export interface PosttuPaths {
 		body: UpdateTagOnItem;
 		response: TagUpdateItemResponse;
 	};
+	"POST /api/v1/inbox/search": {
+		body: {
+			query: string;
+			type?: Array<"MESSAGE" | "COMMENT" | "MENTION" | "REVIEW" | "KEYWORD">;
+			channelIds?: Array<string>;
+			sort?: "asc" | "desc";
+			limit?: number;
+			offset?: number;
+		};
+		response: {
+			success: true;
+			data: {
+				items: Array<{
+					id: string;
+					type: "MESSAGE" | "COMMENT" | "MENTION" | "REVIEW" | "KEYWORD";
+					platform: string;
+					channelId: string | null;
+					conversationId: string | null;
+					externalPostId: string | null;
+					keywordId: string | null;
+					keywordName: string | null;
+					withUser: {
+						id: string;
+						username: string;
+						displayName: string;
+					};
+					lastMessage: string;
+					updatedAt: number;
+					unread: boolean;
+					isPinned: boolean;
+					isArchived: boolean;
+					priority: "LOW" | "NORMAL" | "MEDIUM" | "HIGH" | "URGENT";
+					status: string;
+					responseStatus: string;
+					sentiment: string | null;
+					tags: Array<{
+						id: string;
+						name: string;
+					}>;
+					score: number | null;
+				}>;
+				applied: {
+					semanticText?: string;
+					phrases?: Array<string>;
+					fromHandles?: Array<string>;
+					platforms?: Array<"TWITTER" | "INSTAGRAM" | "REDDIT" | "ONLYFANS" | "FANSLY" | "TIKTOK" | "REDGIFS" | "YOUTUBE" | "SNAPCHAT" | "BLUESKY" | "THREADS" | "LINKEDIN" | "FACEBOOK" | "PINTEREST" | "MESSENGER" | "SLACK" | "TELEGRAM" | "DISCORD" | "GOOGLE_BUSINESS" | "MASTODON" | "FANVUE" | "HACKERNEWS" | "SUBSTACK">;
+					types?: Array<"MESSAGE" | "COMMENT" | "MENTION" | "REVIEW" | "KEYWORD">;
+					priorities?: Array<"LOW" | "NORMAL" | "MEDIUM" | "HIGH" | "URGENT">;
+					tags?: Array<string>;
+					since: string | null;
+					until: string | null;
+					isRead?: boolean | null;
+					isPinned?: boolean | null;
+					isArchived?: boolean | null;
+					isAiAssisted?: boolean | null;
+					replied?: "replied" | "unreplied" | null;
+					statuses?: Array<"OPEN" | "PENDING" | "SNOOZED" | "CLOSED">;
+					languages?: Array<string>;
+					intents?: Array<string>;
+					keywords?: Array<string>;
+					sentiments?: Array<string>;
+					responseStatus?: "WAITING_FOR_CUSTOMER" | "WAITING_FOR_TEAM" | "NEVER_RESPONDED" | null;
+					hasAttachments?: boolean | null;
+					assigned?: boolean | null;
+					isSpam?: boolean | null;
+					warnings?: Array<string>;
+				};
+				nextOffset: number | null;
+			};
+		};
+	};
 	"GET /api/v1/inbox": {
 		query?: {
 			type?: string;

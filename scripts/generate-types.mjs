@@ -61,6 +61,7 @@ const CORE_OPERATION_MAP = {
 	"PATCH /api/v1/tags/item": { ns: "tags", method: "updateItem" },
 
 	// inbox
+	"POST /api/v1/inbox/search": { ns: "inbox", method: "search" },
 	"GET /api/v1/inbox": { ns: "inbox", method: "list" },
 	"PATCH /api/v1/inbox/mark-read": { ns: "inbox", method: "markRead" },
 	"PATCH /api/v1/inbox/update-pin": { ns: "inbox", method: "updatePin" },
